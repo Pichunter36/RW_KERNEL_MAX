@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "f04_five_bar_tread_plate",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "formed_raised",
+    "revisionSha256": "ad1916fa7ade2dce3fbe26334ec112e1450148846f3caaebbb3b02422669bf03"
+  },
+  "tileSizeMm": [
+    100,
+    100
+  ],
+  "defaults": {
+    "periodMm": [
+      50,
+      50
+    ],
+    "featureSizeMm": [
+      20,
+      2.6
+    ],
+    "heightMm": 1.5,
+    "roughness": 0.42,
+    "periodicShape": "treadFive",
+    "bevelMm": 0.9
+  },
+  "presentation": {
+    "name": "Five Bar Tread Plate",
+    "category": "Formed & Embossed Sheets",
+    "description": "F04 · Alternating orthogonal groups, five bars each. Visual surface approximation; dimensions in mm."
+  }
+}

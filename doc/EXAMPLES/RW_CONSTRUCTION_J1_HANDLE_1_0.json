@@ -1,0 +1,354 @@
+{
+  "contract": "RW_CONSTRUCTION_JSON_1.0",
+  "source": {
+    "objectTypeId": "rw.geometry.swept_handle",
+    "providerId": "rw.provider.profiles"
+  },
+  "construction": {
+    "nextDynamicPortId": 6,
+    "nextParameterId": 1,
+    "outputNode": "output",
+    "interfaceParameters": [
+      {
+        "uid": "gp_handle_w",
+        "label": "Width",
+        "valueType": "length",
+        "unit": "mm",
+        "defaultValue": 120,
+        "min": 40,
+        "max": 10000,
+        "animatable": true,
+        "visibility": "public",
+        "editable": true,
+        "directHandle": {
+          "axis": 0,
+          "sign": 1,
+          "extentFactor": 1,
+          "dimensionAxes": [
+            0
+          ]
+        },
+        "bindings": []
+      },
+      {
+        "uid": "gp_handle_h",
+        "label": "Height",
+        "valueType": "length",
+        "unit": "mm",
+        "defaultValue": 45,
+        "min": 20,
+        "max": 10000,
+        "animatable": true,
+        "visibility": "public",
+        "editable": true,
+        "directHandle": {
+          "axis": 2,
+          "sign": 1,
+          "extentFactor": 1,
+          "dimensionAxes": [
+            2
+          ]
+        },
+        "bindings": []
+      },
+      {
+        "uid": "gp_handle_r",
+        "label": "Bend Radius",
+        "valueType": "length",
+        "unit": "mm",
+        "defaultValue": 12,
+        "min": 8,
+        "max": 1000,
+        "animatable": true,
+        "visibility": "public",
+        "editable": true,
+        "directHandle": null,
+        "bindings": []
+      },
+      {
+        "uid": "gp_handle_d",
+        "label": "Diameter",
+        "valueType": "length",
+        "unit": "mm",
+        "defaultValue": 14,
+        "min": 3,
+        "max": 1000,
+        "animatable": true,
+        "visibility": "public",
+        "editable": true,
+        "directHandle": null,
+        "bindings": []
+      }
+    ],
+    "dynamicPorts": [
+      {
+        "nodeId": "output",
+        "groupKey": "bodies",
+        "portUid": "port_0001",
+        "label": "Body 1"
+      },
+      {
+        "nodeId": "handle_path",
+        "groupKey": "values",
+        "portUid": "port_0002",
+        "label": "Width"
+      },
+      {
+        "nodeId": "handle_path",
+        "groupKey": "values",
+        "portUid": "port_0003",
+        "label": "Height"
+      },
+      {
+        "nodeId": "handle_path",
+        "groupKey": "values",
+        "portUid": "port_0004",
+        "label": "Bend Radius"
+      },
+      {
+        "nodeId": "handle_section",
+        "groupKey": "values",
+        "portUid": "port_0005",
+        "label": "Diameter"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "param_1",
+        "operationId": "rw.operation.input.parameter",
+        "parameters": {
+          "parameterUid": "gp_handle_w"
+        },
+        "position": [
+          30,
+          42
+        ]
+      },
+      {
+        "id": "param_2",
+        "operationId": "rw.operation.input.parameter",
+        "parameters": {
+          "parameterUid": "gp_handle_h"
+        },
+        "position": [
+          30,
+          132
+        ]
+      },
+      {
+        "id": "param_3",
+        "operationId": "rw.operation.input.parameter",
+        "parameters": {
+          "parameterUid": "gp_handle_r"
+        },
+        "position": [
+          30,
+          222
+        ]
+      },
+      {
+        "id": "param_4",
+        "operationId": "rw.operation.input.parameter",
+        "parameters": {
+          "parameterUid": "gp_handle_d"
+        },
+        "position": [
+          30,
+          312
+        ]
+      },
+      {
+        "id": "handle_path",
+        "operationId": "rw.operation.path.2d",
+        "parameters": {
+          "path2d": {
+            "contract": "RW_KERNEL_PATH2D_1.0",
+            "pathUid": "handle_path_0001",
+            "units": "mm",
+            "coordinateFrame": "LOCAL_UV",
+            "closed": false,
+            "mirror": {
+              "ruleUid": "mirror_handle_0001",
+              "axis": "U",
+              "coordinate": 0,
+              "enabled": true
+            },
+            "points": [
+              {
+                "pointUid": "handle_foot_left",
+                "u": {
+                  "op": "neg",
+                  "args": [
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "port_0002"
+                        },
+                        {
+                          "const": 2
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "v": 0,
+                "treatment": {
+                  "kind": "sharp"
+                }
+              },
+              {
+                "pointUid": "handle_bend_left",
+                "u": {
+                  "op": "neg",
+                  "args": [
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "port_0002"
+                        },
+                        {
+                          "const": 2
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "v": {
+                  "input": "port_0003"
+                },
+                "treatment": {
+                  "kind": "fillet",
+                  "radiusMm": {
+                    "input": "port_0004"
+                  }
+                }
+              },
+              {
+                "pointUid": "handle_seam",
+                "u": 0,
+                "v": {
+                  "input": "port_0003"
+                },
+                "treatment": {
+                  "kind": "sharp"
+                }
+              }
+            ]
+          }
+        },
+        "position": [
+          315,
+          64
+        ]
+      },
+      {
+        "id": "handle_section",
+        "operationId": "rw.operation.profile.2d",
+        "parameters": {
+          "profile2d": {
+            "contract": "RW_KERNEL_PROFILE2D_2.0",
+            "profileUid": "handle_section_0001",
+            "units": "mm",
+            "coordinateFrame": "LOCAL_UV",
+            "elements": [
+              {
+                "elementUid": "handle_section_add",
+                "operation": "ADD",
+                "loopUid": "handle_section_loop",
+                "points": [],
+                "shape": {
+                  "shapeUid": "handle_section_circle",
+                  "kind": "circle",
+                  "centerU": 0,
+                  "centerV": 0,
+                  "radius": {
+                    "op": "div",
+                    "args": [
+                      {
+                        "input": "port_0005"
+                      },
+                      {
+                        "const": 2
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "position": [
+          315,
+          260
+        ]
+      },
+      {
+        "id": "handle_sweep",
+        "operationId": "rw.operation.geometry.sweep",
+        "parameters": {
+          "segments": 32
+        },
+        "position": [
+          610,
+          140
+        ]
+      },
+      {
+        "id": "output",
+        "operationId": "rw.operation.output.geometry",
+        "parameters": {},
+        "position": [
+          890,
+          140
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "fromNode": "param_1",
+        "fromPort": "value",
+        "toNode": "handle_path",
+        "toPort": "port_0002"
+      },
+      {
+        "fromNode": "param_2",
+        "fromPort": "value",
+        "toNode": "handle_path",
+        "toPort": "port_0003"
+      },
+      {
+        "fromNode": "param_3",
+        "fromPort": "value",
+        "toNode": "handle_path",
+        "toPort": "port_0004"
+      },
+      {
+        "fromNode": "param_4",
+        "fromPort": "value",
+        "toNode": "handle_section",
+        "toPort": "port_0005"
+      },
+      {
+        "fromNode": "handle_path",
+        "fromPort": "path2d",
+        "toNode": "handle_sweep",
+        "toPort": "path2d"
+      },
+      {
+        "fromNode": "handle_section",
+        "fromPort": "profile2d",
+        "toNode": "handle_sweep",
+        "toPort": "profile2d"
+      },
+      {
+        "fromNode": "handle_sweep",
+        "fromPort": "geometry",
+        "toNode": "output",
+        "toPort": "port_0001"
+      }
+    ]
+  },
+  "parameterValues": {}
+}

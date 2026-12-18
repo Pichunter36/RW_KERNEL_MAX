@@ -1,0 +1,128 @@
+{
+  "contract": "rw.kernel.max.operation_graph/0.3.7",
+  "note": "Example graph fragment (not whole document)",
+  "outputNode": "output",
+  "nodes": [
+    {
+      "id": "profile",
+      "operationId": "rw.operation.profile.polyline",
+      "position": [
+        32,
+        48
+      ],
+      "parameters": {
+        "points": [
+          [
+            12,
+            -30
+          ],
+          [
+            12,
+            30
+          ],
+          [
+            8,
+            30
+          ],
+          [
+            8,
+            -30
+          ]
+        ]
+      }
+    },
+    {
+      "id": "revolve",
+      "operationId": "rw.operation.geometry.revolve",
+      "position": [
+        270,
+        48
+      ],
+      "parameters": {
+        "segments": 48
+      }
+    },
+    {
+      "id": "profile_2",
+      "operationId": "rw.operation.profile.polyline",
+      "position": [
+        32,
+        285
+      ],
+      "parameters": {
+        "points": [
+          [
+            9,
+            -10
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            -10
+          ]
+        ]
+      }
+    },
+    {
+      "id": "revolve_2",
+      "operationId": "rw.operation.geometry.revolve",
+      "position": [
+        270,
+        285
+      ],
+      "parameters": {
+        "segments": 32
+      }
+    },
+    {
+      "id": "output",
+      "operationId": "rw.operation.output.geometry",
+      "position": [
+        555,
+        105
+      ],
+      "parameters": {
+        "bodyPositions": {
+          "body_1": [
+            40,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "fromNode": "profile",
+      "fromPort": "profile",
+      "toNode": "revolve",
+      "toPort": "profile"
+    },
+    {
+      "fromNode": "revolve",
+      "fromPort": "geometry",
+      "toNode": "output",
+      "toPort": "geometry"
+    },
+    {
+      "fromNode": "profile_2",
+      "fromPort": "profile",
+      "toNode": "revolve_2",
+      "toPort": "profile"
+    },
+    {
+      "fromNode": "revolve_2",
+      "fromPort": "geometry",
+      "toNode": "output",
+      "toPort": "body_1"
+    }
+  ]
+}

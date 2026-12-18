@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "c01_smooth_industrial_paint",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "coating_finish",
+    "revisionSha256": "b623043259b3db9d1222341e271ec8794577a41bb5059430d6778522fbab7b10"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "molded",
+    "periodMm": [
+      0.5,
+      0.5
+    ],
+    "axis": "u",
+    "reliefMm": 0.002,
+    "colorLow": [
+      0.12,
+      0.22,
+      0.28
+    ],
+    "colorHigh": [
+      0.13,
+      0.23,
+      0.29
+    ],
+    "roughLow": 0.32,
+    "roughHigh": 0.38,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Smooth Industrial Paint",
+    "category": "Coatings & Treatments",
+    "description": "C01 · Low-relief smooth blue-grey painted surface. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

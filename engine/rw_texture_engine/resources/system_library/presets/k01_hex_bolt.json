@@ -1,0 +1,23 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k01_hex_bolt",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_hex",
+    "revisionSha256": "bcab48e498883b986cdc141b3fd9522a74cc4b01aa87b46f73749fb9f990de5e"
+  },
+  "tileSizeMm": [
+    24,
+    24
+  ],
+  "defaults": {
+    "radiusMm": 7,
+    "heightMm": 2.8,
+    "bevelMm": 0.7
+  },
+  "presentation": {
+    "name": "Hex Bolt",
+    "category": "Fasteners",
+    "description": "K01 · Hexagonal head, circumradius dimension. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

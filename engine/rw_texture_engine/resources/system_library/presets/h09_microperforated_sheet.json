@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "h09_microperforated_sheet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "sheet_perforation",
+    "revisionSha256": "4fa8cf3578dadf0432172d2494679de041445690270f4e7ec9c13bb35bf36e33"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "periodMm": [
+      1,
+      1
+    ],
+    "featureSizeMm": [
+      0.45,
+      0.45
+    ],
+    "heightMm": 0.2,
+    "roughness": 0.42,
+    "periodicShape": "circle",
+    "bevelMm": 0.06
+  },
+  "presentation": {
+    "name": "Microperforated Sheet",
+    "category": "Perforated Metal & Mesh",
+    "description": "H09 · Dense small apertures; adequate resolution required. Visual surface approximation; dimensions in mm."
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Perimeter Rivet Layout",
+  "moduleId": "panel_border_rivet",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_panel_border_rivet",
+    "tile": {
+      "defaultSizeMm": [
+        300,
+        200
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "headRadiusMm",
+        "type": "U.float",
+        "default": 3,
+        "label": "Head Radius",
+        "group": "Dimensions",
+        "min": 1,
+        "max": 8,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "headSpanMm",
+        "type": "U.vec2",
+        "default": [
+          240,
+          150
+        ],
+        "label": "Fastener Center Span",
+        "group": "Layout",
+        "unit": "mm"
+      },
+      {
+        "id": "headCounts",
+        "type": "U.ivec2",
+        "default": [
+          8,
+          5
+        ],
+        "label": "Perimeter Counts XY",
+        "group": "Layout"
+      }
+    ],
+    "dependencies": {
+      "source": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_7c1c2fac2db9c6935176a5f2c9bf7cf91bb52dbc64cae61cc20d8a0e3e51f613",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "source"
+          },
+          "p.center": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "p.radiusMm": {
+            "param": "headRadiusMm"
+          },
+          "p.heightMm": {
+            "value": 2
+          },
+          "p.bevelMm": {
+            "value": 0.6
+          },
+          "p.profileMode": {
+            "value": "smooth"
+          }
+        }
+      },
+      {
+        "id": "heads",
+        "op": "array.border@1",
+        "inputs": {
+          "shape": {
+            "node": "source",
+            "port": "shape"
+          },
+          "spanMm": {
+            "param": "headSpanMm"
+          },
+          "sourcePivotMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "rotationDeg": {
+            "value": 0
+          },
+          "arrayCounts": {
+            "param": "headCounts"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "heads",
+        "type": "S.shape2",
+        "source": {
+          "node": "heads",
+          "port": "shape"
+        }
+      }
+    ]
+  }
+}

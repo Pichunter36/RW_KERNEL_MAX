@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('portable typed material preparation retains pinned bytes, color/data and separate GPU staging ownership',()=>{
+ const core=read('engine/rw_material_system/src/prepare.rs'),sdk=read('sdk/rw_material_contracts_1_0/src/prepared.rs'),gpu=read('engine/rw_kernel_gpu/src/texture_input.rs');
+ assert.match(core,/resolve_texture_dependencies\(m,provider,max_encoded_bytes\)\?/);
+ assert.match(core,/decode_texture\(lease,remaining\)\?\.into_mip_chain\(remaining\)\?\.into_prepared\(\)/);
+ assert.match(core,/pub fn inspect_png/);assert.match(core,/decode_png\(bytes,&t,max_working_bytes\)\?/);
+ assert.match(core,/pub fn sample_prepared_input/);
+ assert.match(core,/Normal map requires data RGB \+Y/);assert.match(core,/Graph execution unavailable/);
+ assert.match(sdk,/pub pixels: Arc<Vec<\[f32;4\]>>/);assert.match(sdk,/enum TextureInterpretation \{ LinearColor, Data \}/);
+ assert.match(gpu,/images\[m\.image_index\]\.interpretation!=expected/);
+ assert.match(gpu,/row_pitch=align\(row_bytes,256\)\?;let offset=align\(size,512\)\?/);
+ assert.match(gpu,/total=total\.checked_add\(size\)\.filter\(\|n\|\*n<=max_upload_bytes\)/);
+ assert.match(gpu,/bytes\[at\.\.at\+4\]\.copy_from_slice\(&v\.to_le_bytes\(\)\)/);
+ assert.doesNotMatch(read('engine/rw_material_system/Cargo.toml'),/rw_kernel_gpu|rw_kernel\s*=|tauri/);
+ const manifest=read('engine/rw_kernel_gpu/Cargo.toml'),[runtime,dev]=manifest.split('[dev-dependencies]');
+ assert.match(runtime,/rw_material_contracts\s*=/);assert.doesNotMatch(runtime,/rw_material_system/);assert.match(dev,/rw_material_system\s*=/);
+});
+test('mesh mapping uses explicit metric UV and seam-safe expanded corners; integration fixture in existing gate',()=>{
+ const mesh=read('engine/rw_kernel_gpu/src/material_mesh.rs'),fixture=read('engine/rw_kernel_gpu/tests/reconstruction_public_api.rs');
+ assert.match(mesh,/dot\(delta,u_axis\)\*0\.001,dot\(delta,v_axis\)\*0\.001/);
+ assert.match(mesh,/corner_normals\.len\(\)!=indices\.len\(\)/);
+ assert.match(mesh,/dot\(cross\(n,ortho\),bit\)/);assert.match(mesh,/RW_GPU_MATERIAL_DEGENERATE_UV/);
+ assert.match(fixture,/fn material_texture_staging_and_metric_frame_public_api/);
+ assert.match(fixture,/compile_texture_packet\(&prepared,768\)/);assert.match(fixture,/compile_texture_packet\(&prepared,767\)\.is_err/);
+ assert.match(fixture,/mirrored/);
+ assert.match(read('engine/rw_material_system/tests/public_api.rs'),/fn prepare_typed_normal_and_color_from_actual_png/);
+ const batch=read('scripts/prepare_windows_release.bat');assert.match(batch,/cargo test[^\n]+--locked[^\n]+-p rw_kernel_gpu --test reconstruction_public_api/i);assert.match(batch,/cargo test[^\n]+--locked[^\n]+-p rw_material_system --test public_api/i);
+});

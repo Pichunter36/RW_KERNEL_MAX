@@ -1,0 +1,233 @@
+{
+  "note": "Contract fixtures only; these are authoring profiles, not yet complete Workpiece graphs.",
+  "contract": "RW_KERNEL_PROFILE2D_2.0",
+  "pipeProfile": {
+    "contract": "RW_KERNEL_PROFILE2D_2.0",
+    "profileUid": "profile_0001",
+    "units": "mm",
+    "coordinateFrame": "LOCAL_UV",
+    "elements": [
+      {
+        "elementUid": "element_outer_0001",
+        "operation": "ADD",
+        "loopUid": "outer_0001",
+        "points": [
+          {
+            "pointUid": "point_0001",
+            "u": 12,
+            "v": -30,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "point_0002",
+            "u": 12,
+            "v": 30,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "point_0003",
+            "u": 8,
+            "v": 30,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "point_0004",
+            "u": 8,
+            "v": -30,
+            "treatment": {
+              "kind": "corner"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "wallProfile": {
+    "contract": "RW_KERNEL_PROFILE2D_2.0",
+    "profileUid": "profile_wall_001",
+    "units": "mm",
+    "coordinateFrame": "LOCAL_UV",
+    "elements": [
+      {
+        "elementUid": "element_outer_wall_001",
+        "operation": "ADD",
+        "loopUid": "outer_wall_001",
+        "points": [
+          {
+            "pointUid": "wall_p1",
+            "u": -2000,
+            "v": -1500,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "wall_p2",
+            "u": 2000,
+            "v": -1500,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "wall_p3",
+            "u": 2000,
+            "v": 1500,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "wall_p4",
+            "u": -2000,
+            "v": 1500,
+            "treatment": {
+              "kind": "corner"
+            }
+          }
+        ]
+      },
+      {
+        "elementUid": "element_hole_0001",
+        "operation": "SUBTRACT",
+        "loopUid": "hole_0001",
+        "points": [
+          {
+            "pointUid": "hole_p1",
+            "u": 125,
+            "v": 0,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p2",
+            "u": 115.48494156391084,
+            "v": -47.835429045636225,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p3",
+            "u": 88.38834764831844,
+            "v": -88.38834764831843,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p4",
+            "u": 47.83542904563623,
+            "v": -115.48494156391084,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p5",
+            "u": 7.654042494670958e-15,
+            "v": -125,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p6",
+            "u": -47.83542904563622,
+            "v": -115.48494156391084,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p7",
+            "u": -88.38834764831843,
+            "v": -88.38834764831844,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p8",
+            "u": -115.48494156391084,
+            "v": -47.83542904563624,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p9",
+            "u": -125,
+            "v": -1.5308084989341916e-14,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p10",
+            "u": -115.48494156391085,
+            "v": 47.83542904563621,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p11",
+            "u": -88.38834764831846,
+            "v": 88.38834764831843,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p12",
+            "u": -47.83542904563629,
+            "v": 115.48494156391081,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p13",
+            "u": -2.2962127484012872e-14,
+            "v": 125,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p14",
+            "u": 47.83542904563625,
+            "v": 115.48494156391082,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p15",
+            "u": 88.38834764831842,
+            "v": 88.38834764831846,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "hole_p16",
+            "u": 115.48494156391081,
+            "v": 47.835429045636296,
+            "treatment": {
+              "kind": "corner"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

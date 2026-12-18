@@ -1,0 +1,244 @@
+{
+  "schema": "rw.scene.materialComposition/4",
+  "nodes": [
+    {
+      "id": "base",
+      "operation": {
+        "operator": "material.combine@1",
+        "channels": [
+          "baseColor",
+          "metalness",
+          "roughness",
+          "coatWeight",
+          "normal",
+          "emission"
+        ]
+      },
+      "locals": {
+        "baseColor": {
+          "type": "V.color3",
+          "value": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "top",
+      "operation": {
+        "operator": "material.combine@1",
+        "channels": [
+          "baseColor",
+          "metalness",
+          "roughness",
+          "coatWeight",
+          "normal",
+          "emission"
+        ]
+      },
+      "locals": {
+        "baseColor": {
+          "type": "V.color3",
+          "value": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "blend",
+      "operation": {
+        "operator": "material.blend@1"
+      },
+      "locals": {
+        "mask": {
+          "type": "V.mask",
+          "value": 0.5
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node": "operator/base",
+        "port": "material"
+      },
+      "to": {
+        "node": "operator/blend",
+        "port": "base"
+      }
+    },
+    {
+      "from": {
+        "node": "operator/top",
+        "port": "material"
+      },
+      "to": {
+        "node": "operator/blend",
+        "port": "top"
+      }
+    },
+    {
+      "from": {
+        "node": "operator/blend",
+        "port": "material"
+      },
+      "to": {
+        "node": "material/user:result",
+        "port": "bundle"
+      }
+    }
+  ],
+  "controls": {
+    "parameters": [
+      {
+        "id": "rough",
+        "type": "U.float",
+        "quantity": "scalar",
+        "visibility": "internal",
+        "default": 0.25
+      },
+      {
+        "id": "mix",
+        "type": "U.float",
+        "quantity": "coverage",
+        "visibility": "internal",
+        "default": 0.25,
+        "unit": "ratio"
+      },
+      {
+        "id": "tint",
+        "type": "U.color3",
+        "quantity": "linearColor",
+        "visibility": "internal",
+        "default": [
+          1,
+          0,
+          0
+        ],
+        "unit": "linear RGB"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "add",
+        "op": "control.add.scalar@1",
+        "inputs": {
+          "a": {
+            "control": {
+              "local": {
+                "kind": "literal",
+                "value": 0.1
+              },
+              "source": {
+                "kind": "param",
+                "paramId": "rough"
+              }
+            }
+          },
+          "b": {
+            "control": {
+              "local": {
+                "kind": "literal",
+                "value": 0.25
+              }
+            }
+          }
+        }
+      }
+    ],
+    "slots": [
+      {
+        "target": {
+          "nodeId": "blend",
+          "portId": "mask"
+        },
+        "control": {
+          "local": {
+            "kind": "literal",
+            "value": 0.5
+          },
+          "source": {
+            "kind": "param",
+            "paramId": "mix"
+          }
+        }
+      },
+      {
+        "target": {
+          "nodeId": "base",
+          "portId": "roughness"
+        },
+        "control": {
+          "local": {
+            "kind": "literal",
+            "value": 0.5
+          },
+          "source": {
+            "kind": "edge",
+            "nodeId": "add",
+            "portId": "out"
+          }
+        }
+      },
+      {
+        "target": {
+          "nodeId": "top",
+          "portId": "roughness"
+        },
+        "control": {
+          "local": {
+            "kind": "literal",
+            "value": 0.5
+          },
+          "source": {
+            "kind": "expr",
+            "language": "rw.quantity.ast/1",
+            "ast": {
+              "op": "add",
+              "args": [
+                {
+                  "input": "r"
+                },
+                {
+                  "const": 0.25
+                }
+              ]
+            },
+            "refs": {
+              "r": {
+                "kind": "param",
+                "paramId": "rough"
+              }
+            }
+          }
+        }
+      },
+      {
+        "target": {
+          "nodeId": "top",
+          "portId": "baseColor"
+        },
+        "control": {
+          "local": {
+            "kind": "literal",
+            "value": [
+              1,
+              0,
+              0
+            ]
+          },
+          "source": {
+            "kind": "param",
+            "paramId": "tint"
+          }
+        }
+      }
+    ]
+  }
+}

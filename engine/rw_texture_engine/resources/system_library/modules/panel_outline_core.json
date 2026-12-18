@@ -1,0 +1,75 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Panel Outline Core",
+  "moduleId": "panel_outline_core",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_panel_outline_core",
+    "tile": {
+      "defaultSizeMm": [
+        300,
+        200
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "sizeMm",
+        "type": "U.vec2",
+        "default": [
+          280,
+          180
+        ],
+        "label": "Panel Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "cornerRadiusMm",
+        "type": "U.float",
+        "default": 4,
+        "label": "Corner Radius",
+        "group": "Dimensions",
+        "unit": "mm",
+        "min": 0,
+        "max": 100,
+        "step": 0.1
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "outline",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "sizeMm": {
+            "param": "sizeMm"
+          },
+          "cornerRadiusMm": {
+            "param": "cornerRadiusMm"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "outline",
+          "port": "shape"
+        }
+      }
+    ]
+  }
+}

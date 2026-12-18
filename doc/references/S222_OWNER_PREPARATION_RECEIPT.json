@@ -1,0 +1,11 @@
+{
+  "sourceBuild": "0.7.0-dev.17/R8-RC358-S222_34",
+  "parentBuild": "0.7.0-dev.17/R8-RC358-S221_34",
+  "parentArchiveSHA256": "3614801218dec1f3fe43b176eff5d4312354fac106c13c3533dfe27568e8b829",
+  "ownerCheckpointSHA256": "2dfc8a4c987a3ab423dbaaba3d6b7c51f7b79bf1001518277f0900f3858d9da1",
+  "ownerCheckpointUTC": "2026-12-14T00:25:32.057Z",
+  "ownerEvidence": "S221 integration PASS 8/8; main application works user confirmed; hit bindings frame PASS; gpuAovProof=0",
+  "rayDxilSHA256": "d205ab22c01e2d6800d8d930b1a9670031a78f0cf642e862d4fb3e90a631a924",
+  "inheritedShaderReceiptSHA256": "5235c54c2a605683b4c8a1cbd06a9edceb3ef9e5779dc17446d7d9d1275506d0",
+  "change": "AD03 UMP owner completion source transfer; host assembly/validation retained; no HLSL change; Rust and Windows/GPU candidate unverified"
+}

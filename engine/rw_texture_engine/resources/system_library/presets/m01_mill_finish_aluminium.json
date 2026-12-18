@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m01_mill_finish_aluminium",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_directional",
+    "revisionSha256": "918f1d140488ee056d54f48cb318d8eff78a0e9bcd4ecfcad7ac7ff866908254"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "rolled",
+    "periodMm": [
+      2,
+      0.25
+    ],
+    "axis": "u",
+    "reliefMm": 0.003,
+    "colorLow": [
+      0.62,
+      0.65,
+      0.68
+    ],
+    "colorHigh": [
+      0.73,
+      0.76,
+      0.79
+    ],
+    "roughLow": 0.28,
+    "roughHigh": 0.37,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Mill Finish Aluminium",
+    "category": "Metals & Machining",
+    "description": "M01 · Subtle elongated rolling marks. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

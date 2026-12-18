@@ -1,0 +1,39 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s11_ablative_heat_shield_appearance",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "polymer_finish",
+    "revisionSha256": "2ba0af9eb5b66215bcb12fa663f60a010fb7dfc7fef4f07a12e722a648ab42e3"
+  },
+  "tileSizeMm": [
+    20,
+    20
+  ],
+  "defaults": {
+    "microMode": "molded",
+    "periodMm": [
+      1,
+      1
+    ],
+    "reliefMm": 0.06,
+    "colorLow": [
+      0.13,
+      0.075,
+      0.045
+    ],
+    "colorHigh": [
+      0.27,
+      0.18,
+      0.11
+    ],
+    "roughLow": 0.8,
+    "roughHigh": 0.95,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Ablative Heat Shield Appearance",
+    "category": "Spacecraft Surfaces",
+    "description": "S11 · Granular dark ablative-looking surface, not ablation simulation. Visual appearance only; not engineering simulation."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "f10_trapezoidal_corrugated_sheet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "formed_continuous",
+    "revisionSha256": "d9bf8a3abe12fe89986a2c252a1018ddc0846e1fb63434839b79b629f18c2fb4"
+  },
+  "tileSizeMm": [
+    120,
+    60
+  ],
+  "defaults": {
+    "periodMm": [
+      30,
+      30
+    ],
+    "featureSizeMm": [
+      10,
+      10
+    ],
+    "heightMm": 8,
+    "roughness": 0.42,
+    "periodicRelief": "trapezoidal"
+  },
+  "presentation": {
+    "name": "Trapezoidal Corrugated Sheet",
+    "category": "Formed & Embossed Sheets",
+    "description": "F10 · Flat top and valley with finite linear shoulders. Visual surface approximation; dimensions in mm."
+  }
+}

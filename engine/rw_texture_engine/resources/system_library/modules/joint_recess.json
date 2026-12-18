@@ -1,0 +1,187 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Recessed Seam Core",
+  "moduleId": "joint_recess",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_joint_recess",
+    "tile": {
+      "defaultSizeMm": [
+        60,
+        20
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          0
+        ],
+        "label": "Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "rotationDeg",
+        "type": "U.float",
+        "default": 0,
+        "label": "Rotation",
+        "group": "Placement",
+        "min": -360,
+        "max": 360,
+        "step": 1,
+        "unit": "deg"
+      },
+      {
+        "id": "lengthMm",
+        "type": "U.float",
+        "default": 40,
+        "label": "Length",
+        "group": "Dimensions",
+        "min": 1,
+        "max": 500,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "widthMm",
+        "type": "U.float",
+        "default": 4,
+        "label": "Width",
+        "group": "Dimensions",
+        "min": 0.1,
+        "max": 100,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 1,
+        "label": "Height / Depth",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "bevelMm",
+        "type": "U.float",
+        "default": 2,
+        "label": "Shoulder Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 50,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "profileMode",
+        "type": "U.enum",
+        "default": "smooth",
+        "label": "Cross-section",
+        "group": "Physical Profile",
+        "values": [
+          "linear",
+          "smooth",
+          "round"
+        ]
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "strip",
+        "op": "shape2.slot@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "lengthMm": {
+            "param": "lengthMm"
+          },
+          "widthMm": {
+            "param": "widthMm"
+          },
+          "rotationDeg": {
+            "param": "rotationDeg"
+          }
+        }
+      },
+      {
+        "id": "distance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "strip",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "section",
+        "op": "profile.recess@1",
+        "inputs": {
+          "sdf": {
+            "node": "distance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "heightMm"
+          },
+          "bevelWidthMm": {
+            "param": "bevelMm"
+          },
+          "profileMode": {
+            "param": "profileMode"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "strip",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "section",
+          "port": "height"
+        }
+      },
+      {
+        "id": "feature",
+        "type": "F.mask",
+        "source": {
+          "node": "section",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "edge",
+        "type": "F.mask",
+        "source": {
+          "node": "section",
+          "port": "edge"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+[package]
+name = "rw_expression_core"
+version = "0.1.0"
+edition = "2021"
+license = "LicenseRef-Renderworks-Internal"
+
+[dependencies]
+serde_json = "1"

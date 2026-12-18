@@ -1,0 +1,141 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "mask_distance_feather",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      80
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "feather",
+      "type": "U.float",
+      "default": 4,
+      "label": "Feather Width",
+      "min": 0,
+      "max": 20,
+      "unit": "mm",
+      "group": "Geometry"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "slot",
+      "op": "maskShape.slot@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "lengthMm": {
+          "value": 60
+        },
+        "widthMm": {
+          "value": 20
+        },
+        "rotationDeg": {
+          "value": 15
+        }
+      }
+    },
+    {
+      "id": "distance",
+      "op": "mask.distance@1",
+      "inputs": {
+        "mask": {
+          "node": "slot",
+          "port": "mask"
+        },
+        "threshold": {
+          "value": 0.5
+        }
+      }
+    },
+    {
+      "id": "soft",
+      "op": "sdf.mask@1",
+      "inputs": {
+        "sdf": {
+          "node": "distance",
+          "port": "sdf"
+        },
+        "featherMm": {
+          "param": "feather"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "soft",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "soft",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Mask Distance + Feather",
+    "description": "Direct capsule mask, signed texel-center distance, then SDF to Mask feather. The field is sampled, not analytic.",
+    "category": "Fundamentals",
+    "nodePositions": {
+      "slot": [
+        0,
+        80
+      ],
+      "distance": [
+        220,
+        80
+      ],
+      "soft": [
+        440,
+        80
+      ],
+      "color": [
+        660,
+        80
+      ]
+    }
+  }
+}

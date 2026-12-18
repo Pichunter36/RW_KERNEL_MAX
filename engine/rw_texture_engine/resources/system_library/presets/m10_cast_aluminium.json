@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m10_cast_aluminium",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_granular",
+    "revisionSha256": "04c30136c68148035d59748210f13e9e81d229f3b55f0e96716c3b26785abc0c"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "cast",
+    "periodMm": [
+      0.5,
+      0.5
+    ],
+    "axis": "u",
+    "reliefMm": 0.025,
+    "colorLow": [
+      0.42,
+      0.45,
+      0.48
+    ],
+    "colorHigh": [
+      0.64,
+      0.67,
+      0.7
+    ],
+    "roughLow": 0.51,
+    "roughHigh": 0.69,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Cast Aluminium",
+    "category": "Metals & Machining",
+    "description": "M10 · Granular cast appearance. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

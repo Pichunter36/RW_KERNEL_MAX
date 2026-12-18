@@ -1,0 +1,394 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "utility_gauge",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_utility_gauge",
+    "tile": {
+      "defaultSizeMm": [
+        100,
+        100
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "tickLengthMm",
+        "type": "U.float",
+        "default": 5,
+        "label": "Tick Length",
+        "group": "Dimensions",
+        "min": 1,
+        "max": 15,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "tickWidthMm",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Tick Width",
+        "group": "Dimensions",
+        "min": 0.1,
+        "max": 3,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "tickCount",
+        "type": "U.int",
+        "default": 24,
+        "label": "Ticks",
+        "group": "Layout",
+        "min": 1,
+        "max": 64,
+        "step": 1
+      },
+      {
+        "id": "tickPcdMm",
+        "type": "U.float",
+        "default": 75,
+        "label": "Tick PCD",
+        "group": "Layout",
+        "min": 20,
+        "max": 200,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "ringOuterMm",
+        "type": "U.float",
+        "default": 45,
+        "label": "Outer Ring Radius",
+        "group": "Dimensions",
+        "min": 10,
+        "max": 100,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "ringInnerMm",
+        "type": "U.float",
+        "default": 44,
+        "label": "Inner Ring Radius",
+        "group": "Dimensions",
+        "min": 1,
+        "max": 99,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "backgroundColor",
+        "type": "U.color3",
+        "default": [
+          0.13,
+          0.14,
+          0.15
+        ],
+        "label": "Background Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "featureColor",
+        "type": "U.color3",
+        "default": [
+          0.55,
+          0.58,
+          0.61
+        ],
+        "label": "Feature Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "roughness",
+        "type": "U.float",
+        "default": 0.42,
+        "label": "Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "metalness",
+        "type": "U.float",
+        "default": 1,
+        "label": "Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "tick",
+        "op": "shape2.slot@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "lengthMm": {
+            "param": "tickLengthMm"
+          },
+          "widthMm": {
+            "param": "tickWidthMm"
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "ticks",
+        "op": "array.radial@1",
+        "inputs": {
+          "shape": {
+            "node": "tick",
+            "port": "shape"
+          },
+          "arrayCount": {
+            "param": "tickCount"
+          },
+          "pcdMm": {
+            "param": "tickPcdMm"
+          },
+          "sourcePivotMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "startAngleDeg": {
+            "value": 0
+          },
+          "sweepDeg": {
+            "value": 360
+          },
+          "orientation": {
+            "value": "radial"
+          }
+        }
+      },
+      {
+        "id": "ring",
+        "op": "shape2.ring@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "outerRadiusMm": {
+            "param": "ringOuterMm"
+          },
+          "innerRadiusMm": {
+            "param": "ringInnerMm"
+          }
+        }
+      },
+      {
+        "id": "marks",
+        "op": "shape2.union@1",
+        "inputs": {
+          "a": {
+            "node": "ticks",
+            "port": "shape"
+          },
+          "b": {
+            "node": "ring",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "markDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "marks",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "mark",
+        "op": "sdf.mask@1",
+        "inputs": {
+          "sdf": {
+            "node": "markDistance",
+            "port": "sdf"
+          },
+          "featherMm": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "coverage",
+        "op": "mask.toScalar@1",
+        "inputs": {
+          "mask": {
+            "node": "mark",
+            "port": "mask"
+          }
+        }
+      },
+      {
+        "id": "height",
+        "op": "height.fromScalar@1",
+        "inputs": {
+          "source": {
+            "node": "coverage",
+            "port": "out"
+          },
+          "amplitudeMm": {
+            "value": 0.01
+          },
+          "baseMm": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "surfaceColor",
+        "op": "mask.colorize@1",
+        "inputs": {
+          "mask": {
+            "node": "mark",
+            "port": "mask"
+          },
+          "background": {
+            "param": "backgroundColor"
+          },
+          "foreground": {
+            "param": "featureColor"
+          }
+        }
+      },
+      {
+        "id": "roughness",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "roughness"
+          }
+        }
+      },
+      {
+        "id": "metalness",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "metalness"
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "height",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "height",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": 0
+          },
+          "maxHeightMm": {
+            "value": 0.1
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "surfaceColor",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "roughness",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metalness",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      },
+      {
+        "id": "featureMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "mark",
+          "port": "mask"
+        }
+      },
+      {
+        "id": "markingMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "mark",
+          "port": "mask"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

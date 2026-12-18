@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p09_molded_nylon",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "polymer_finish",
+    "revisionSha256": "2ba0af9eb5b66215bcb12fa663f60a010fb7dfc7fef4f07a12e722a648ab42e3"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "powder",
+    "periodMm": [
+      0.5,
+      0.5
+    ],
+    "axis": "u",
+    "reliefMm": 0.012,
+    "colorLow": [
+      0.19,
+      0.18,
+      0.15
+    ],
+    "colorHigh": [
+      0.23,
+      0.22,
+      0.19
+    ],
+    "roughLow": 0.45,
+    "roughHigh": 0.62,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Molded Nylon",
+    "category": "Composites & Polymers",
+    "description": "P09 · Fine granular technical polymer appearance. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

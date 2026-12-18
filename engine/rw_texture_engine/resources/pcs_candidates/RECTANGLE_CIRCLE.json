@@ -1,0 +1,173 @@
+{
+  "schema": "rw.texture.recipe/0.4",
+  "domain": "texture2d",
+  "id": "pcs_rect_circle",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "size",
+      "type": "U.float",
+      "quantity": "length",
+      "unit": "mm",
+      "visibility": "public",
+      "default": 60,
+      "min": 0
+    },
+    {
+      "id": "margin",
+      "type": "U.float",
+      "quantity": "length",
+      "unit": "mm",
+      "visibility": "internal",
+      "default": 5,
+      "min": 0
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "rect",
+      "op": "shape2.rectangle@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "default"
+            }
+          }
+        },
+        "sizeMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                40,
+                30
+              ]
+            },
+            "source": {
+              "kind": "components",
+              "items": {
+                "x": {
+                  "kind": "param",
+                  "paramId": "size"
+                },
+                "y": {
+                  "kind": "expr",
+                  "language": "rw.quantity.ast/1",
+                  "ast": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "input": "w"
+                      },
+                      {
+                        "const": 0.75
+                      }
+                    ]
+                  },
+                  "refs": {
+                    "w": {
+                      "kind": "param",
+                      "paramId": "size"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "circle",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "default"
+            }
+          }
+        },
+        "radiusMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 12
+            },
+            "source": {
+              "kind": "expr",
+              "language": "rw.quantity.ast/1",
+              "ast": {
+                "op": "sub",
+                "args": [
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "input": "h"
+                      },
+                      {
+                        "const": 2
+                      }
+                    ]
+                  },
+                  {
+                    "input": "m"
+                  }
+                ]
+              },
+              "refs": {
+                "h": {
+                  "kind": "input",
+                  "nodeId": "rect",
+                  "portId": "sizeMm",
+                  "component": "y"
+                },
+                "m": {
+                  "kind": "param",
+                  "paramId": "margin"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "rect",
+          "port": "shape"
+        },
+        "b": {
+          "node": "circle",
+          "port": "shape"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "cut",
+        "port": "shape",
+        "conversion": {
+          "policy": "shapeMask@1"
+        }
+      }
+    }
+  ]
+}

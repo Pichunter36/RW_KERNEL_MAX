@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>D18 authoring browser harness</title><link rel="stylesheet" href="../ui/tokens.css"><link rel="stylesheet" href="../ui/shell.css"><style>body{margin:0;padding:12px}.harness{position:relative;display:block;width:var(--harness-width);height:420px;overflow:hidden}.harness .rw-material-workspace-nav{display:flex}.harness-anchor{position:absolute;bottom:8px;right:8px}.harness-fields{padding:6px;max-width:100%;overflow:auto}</style></head><body><pre id="result">RUNNING</pre><script type="module">
+import {labelled,segments,btn,statusNote} from '../ui/material_editor/components/property_controls.js';
+import {compactProperty} from '../ui/graph_ui/compact_property.js';
+import {openEditorDialog,closeEditorDialog} from '../ui/material_editor/components/editor_dialog.js';
+import {browserSearchRow} from '../ui/material_editor/components/browser_chrome.js';
+const result=document.querySelector('#result'),checks=[];
+function check(condition,label){if(!condition)throw Error(label);checks.push(label);}
+const el=(tag,cls='')=>Object.assign(document.createElement(tag),{className:cls});
+function key(n,k){n.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));}
+try{
+ for(const width of [210,360,760]){
+  const owner=el('section','rw-material-workspace harness');owner.style.setProperty('--harness-width',width+'px');document.body.append(owner);
+  const nav=el('nav','rw-material-workspace-nav'),anchor=btn('Settings',()=>{});nav.append(anchor);owner.append(nav);
+  const fields=el('div','harness-fields'),slider=el('input'),value=el('input');slider.type='range';value.type='number';
+  const row=labelled('Physical mapping resolution',slider,value);fields.append(row,labelled('Addressing mode',segments(['Source','Repeat','Mirror','Clamp'],'Source',()=>{})));
+  const search=el('input');search.type='search';search.placeholder='Search generators';fields.append(browserSearchRow(search,...Array.from({length:5},(_,i)=>btn('Mode '+i,()=>{},false,'grid'))));owner.append(fields);
+  check(row.scrollWidth<=row.clientWidth+1,`${width}: property row fits`);check(fields.scrollWidth<=fields.clientWidth+1,`${width}: shared search and fields fit`);
+  check(value.getAttribute('aria-label')==='Physical mapping resolution value',`${width}: numeric control has accessible label`);
+  const lower=btn('Lower settings',()=>{});lower.classList.add('harness-anchor');owner.append(lower);lower.focus();let toggle,local,status;
+  const dialog=openEditorDialog(owner,'MATERIAL EDITOR SETTINGS',({body,actions,close})=>{
+   toggle=btn('Parameter options',()=>{});local=el('input');local.type='number';local.value='10';status=statusNote('Ready');
+   body.append(compactProperty({label:'Parameter',value:local,toggle,details:panel=>panel.append(labelled('Retained local',el('input')))}),status);actions.append(btn('Close',close));
+  },{anchor:lower});
+  check(dialog.style.bottom!=='auto'&&dialog.style.top==='auto',`${width}: lower anchor opens above`);
+  const d=dialog.getBoundingClientRect(),o=owner.getBoundingClientRect();check(d.left>=o.left-1&&d.right<=o.right+1&&d.top>=o.top-1&&d.bottom<=o.bottom+1,`${width}: anchored dialog stays in workspace`);
+  check(dialog.contains(document.activeElement),`${width}: focus enters dialog`);
+  toggle.click();key(toggle,'Escape');check(dialog.open&&toggle.getAttribute('aria-expanded')==='false',`${width}: Escape closes nested context first`);
+  key(toggle,'Escape');check(!dialog.open&&document.activeElement===lower,`${width}: Escape closes dialog and restores anchor focus`);
+  check(status.getAttribute('role')==='status',`${width}: status region labelled`);
+  closeEditorDialog(owner);owner.remove();
+ }
+ result.textContent='PASS '+checks.length+'\n'+checks.join('\n');
+}catch(e){result.textContent='FAIL '+e.message+'\n'+checks.join('\n');}
+</script></body></html>

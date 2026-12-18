@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "f07_diamond_embossed_sheet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "formed_raised",
+    "revisionSha256": "ad1916fa7ade2dce3fbe26334ec112e1450148846f3caaebbb3b02422669bf03"
+  },
+  "tileSizeMm": [
+    64,
+    48
+  ],
+  "defaults": {
+    "periodMm": [
+      16,
+      12
+    ],
+    "featureSizeMm": [
+      12,
+      8
+    ],
+    "heightMm": 0.8,
+    "roughness": 0.42,
+    "periodicShape": "diamond",
+    "bevelMm": 2.2
+  },
+  "presentation": {
+    "name": "Diamond Embossed Sheet",
+    "category": "Formed & Embossed Sheets",
+    "description": "F07 · Broad diamond embossing. Visual surface approximation; dimensions in mm."
+  }
+}

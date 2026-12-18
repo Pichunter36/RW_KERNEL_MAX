@@ -1,0 +1,22 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i03_recessed_cover",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_recessed",
+    "revisionSha256": "2ee583ffd4e872538beddfca4d043d73e4b596792df7a070c0d2fde5fb494505"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelHeightMm": 2,
+    "panelBevelMm": 3
+  },
+  "presentation": {
+    "name": "Recessed Cover",
+    "category": "Industrial Panels",
+    "description": "I03 · Recessed cover seat. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

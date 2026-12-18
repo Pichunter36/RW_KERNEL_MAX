@@ -1,0 +1,49 @@
+{
+  "schema": "rw.texture.recipe/0.3",
+  "domain": "texture2d",
+  "id": "lesson_e05",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "gradient",
+      "op": "pattern.gradient@1",
+      "inputs": {
+        "mode": {
+          "value": "linear"
+        },
+        "axis": {
+          "value": "u"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "value",
+      "semantic": "data",
+      "encoding": "data16.r",
+      "source": {
+        "node": "gradient",
+        "port": "out"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Gradient",
+    "category": "Examples / Foundation",
+    "nodePositions": {
+      "gradient": [
+        0,
+        0
+      ]
+    }
+  }
+}

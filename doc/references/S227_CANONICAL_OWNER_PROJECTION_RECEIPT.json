@@ -1,0 +1,54 @@
+{
+  "schema": "rw.s227.canonicalOwnerProjection/1",
+  "sourceBuild": "0.7.0-dev.17/R8-RC358-S227A_36",
+  "parentBuild": "0.7.0-dev.17/R8-RC358-S226_35",
+  "parentSourcePinSHA256": "d5e479818757a188bfd0996214b8a6a548dc0031393aad2810cf79a9876d73ec",
+  "parentSourceZipSHA256": "ef226869495e8022088c72d36f831a020a16e6184f4c18f19e3431d9bfe9564b",
+  "parentIntegrationLogSHA256": "0324e082d132a440466d426f59dbf71904d20d448d54d5ddd1e09f278923e1bc",
+  "parentIntegration": "8/8 PASS; user reports application launched successfully",
+  "parentIntegrationUTC": "2026-12-14T19:21:48.211Z",
+  "rayDxilSHA256": "1e1a1fd85f6b76e37162ac1699dd71b82870c34c5b0d79bd71d79f357821547d",
+  "shaderPolicy": "UNCHANGED all 56 S226 shader sources; exact 23 ray closure",
+  "currentLinkedGate": "NOT_RUN",
+  "fullAcceptance": "OPEN",
+  "scope": "AD01/04: canonical admission separated; native owner projection shared; reduced canonical carriers rederived; six-slot compatibility retained",
+  "localEvidence": {
+    "fastPreflight": "22/22 PASS",
+    "fullJS": {
+      "pass": 1392,
+      "fail": 0,
+      "skippedWindowsOnly": 2
+    },
+    "portable": "RC305 canonical/legacy exact, mixed/reduced, actual packet 100 rejection cases, TA.2c, TA.2e, PASS",
+    "rustUnit": "NOT_RUN",
+    "windowsLinked": "NOT_RUN",
+    "fullSourcePreflight": "NOT_RUN",
+    "logsSHA256": {
+      "fast": "05b2a37349df87fb93a759378738289467ea04e3247753cf097b853456eff223",
+      "fullJS": "0812ef78298357168effbf73397a0a0b4bfede99052c640d068adad58e35f767",
+      "ta2c": "54ca49b475009249a7f2c077227c6d551f4c5ac554c4533cf444743177f48213",
+      "ta2e": "07095911bb133e66410daa43a45aad08f19bce298355df408a331ae432009c3e"
+    },
+    "scope": "historical S227 source candidate; not a new S227A test run"
+  },
+  "priorS227Failure": {
+    "sourceBuild": "0.7.0-dev.17/R8-RC358-S227_36",
+    "sourceZipSHA256": "ef0fa767d8309cd72ee709426da39e115200ff73d28d46afc648ff7cd7797669",
+    "checkpointSHA256": "4eff34a3041f4d78acbe6fd7fdca668f21b36e39a6029151e71dda812c45d350",
+    "utc": "2026-12-15T10:03:34.762Z",
+    "sourceIdentity": "2049 PASS",
+    "portableMSVC": "PASS",
+    "fastPreflight": "22/22 PASS",
+    "rustIndexedTable": "8 PASS / 1 FAIL: inherited bad_type_rate_reference_rejected",
+    "linkedGPU": "NOT_RUN",
+    "finalIdentity": "NOT_RUN"
+  },
+  "correction": {
+    "scope": "cfg(test) only; preserve production code",
+    "expectedIndexedTableTests": 10,
+    "rustUnit": "NOT_RUN",
+    "windowsLinked": "NOT_RUN",
+    "fastPreflight": "22/22 PASS",
+    "fastPreflightLogSHA256": "7f58b65e644d9f3b3a8a0745ed069a2b3b8cdc8bad1a789abc291da167177a51"
+  }
+}

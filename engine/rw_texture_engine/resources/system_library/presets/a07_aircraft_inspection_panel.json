@@ -1,0 +1,30 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a07_aircraft_inspection_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_inspection",
+    "revisionSha256": "e76eba4f1a2a38d1ab62aca46464f413dd2ec3e8732895b35df53a431a4b55e7"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelHeightMm": 0.2,
+    "headHeightMm": 0.15,
+    "detailHeightMm": 0.4,
+    "detailColor": [
+      0.5,
+      0.52,
+      0.54
+    ],
+    "detailMetalness": 1,
+    "panelCornerRadiusMm": 18
+  },
+  "presentation": {
+    "name": "Aircraft Inspection Panel",
+    "category": "Aviation Surfaces",
+    "description": "A07 · Recessed inspection plate, shallow metallic fasteners. Visual appearance only; not engineering simulation."
+  }
+}

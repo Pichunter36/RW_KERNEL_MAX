@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p02_carbon_fiber_2_2_twill",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fiber_finish",
+    "revisionSha256": "425000af2861e9c774367c3d7e18193155c2e85e97379816ff748c1b3854b7e6"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "weaveTwill",
+    "periodMm": [
+      4,
+      4
+    ],
+    "axis": "u",
+    "reliefMm": 0.03,
+    "colorLow": [
+      0.018,
+      0.02,
+      0.025
+    ],
+    "colorHigh": [
+      0.065,
+      0.07,
+      0.08
+    ],
+    "roughLow": 0.25,
+    "roughHigh": 0.42,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Carbon Fiber — 2×2 Twill",
+    "category": "Composites & Polymers",
+    "description": "P02 · Four-tow repeat with two-over two-under diagonal phases. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

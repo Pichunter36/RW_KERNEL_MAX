@@ -1,0 +1,28 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "service_hatch_large",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "service_hatch",
+    "revisionSha256": "718e7dcaffd21c06ae80246985431f16a4c6d45f8939b2d2a818b40451b359d1"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelSize": [
+      280,
+      180
+    ],
+    "fastenerSpan": [
+      260,
+      160
+    ]
+  },
+  "presentation": {
+    "name": "Service Hatch · Large",
+    "category": "Industrial Panels",
+    "description": "PSL-0 metric context reference. Four socket heads with absolute radius, height and center span; panel dimensions independent."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a11_acoustic_liner_surface",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "sheet_perforation",
+    "revisionSha256": "4fa8cf3578dadf0432172d2494679de041445690270f4e7ec9c13bb35bf36e33"
+  },
+  "tileSizeMm": [
+    40,
+    40
+  ],
+  "defaults": {
+    "periodicShape": "circleStaggered",
+    "periodMm": [
+      2,
+      4
+    ],
+    "featureSizeMm": [
+      0.8,
+      0.8
+    ],
+    "heightMm": 0.3,
+    "bevelMm": 0.1,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Acoustic Liner Surface",
+    "category": "Aviation Surfaces",
+    "description": "A11 · Dense staggered face-sheet perforation; no acoustic response model. Visual appearance only; not engineering simulation."
+  }
+}

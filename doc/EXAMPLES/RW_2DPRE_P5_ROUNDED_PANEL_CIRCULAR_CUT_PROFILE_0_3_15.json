@@ -1,0 +1,39 @@
+{
+  "contract": "RW_KERNEL_PROFILE2D_2.0",
+  "profileUid": "p5_rounded_panel_profile",
+  "units": "mm",
+  "coordinateFrame": "LOCAL_UV",
+  "elements": [
+    {
+      "elementUid": "p5_panel_add",
+      "operation": "ADD",
+      "loopUid": "p5_panel_outline",
+      "points": [],
+      "shape": {
+        "shapeUid": "p5_panel_rectangle",
+        "kind": "rectangle",
+        "centerU": 0,
+        "centerV": 0,
+        "width": 120,
+        "height": 80
+      },
+      "cornerTreatment": {
+        "kind": "fillet",
+        "radiusMm": 8
+      }
+    },
+    {
+      "elementUid": "p5_hole_subtract",
+      "operation": "SUBTRACT",
+      "loopUid": "p5_hole_contour",
+      "points": [],
+      "shape": {
+        "shapeUid": "p5_hole_circle",
+        "kind": "circle",
+        "centerU": 24,
+        "centerV": 0,
+        "radius": 14
+      }
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Hex Nut Face Core",
+  "moduleId": "fastener_nut",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_fastener_nut",
+    "tile": {
+      "defaultSizeMm": [
+        24,
+        24
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          0
+        ],
+        "label": "Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "radiusMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Head Circumradius",
+        "group": "Dimensions",
+        "min": 4,
+        "max": 60,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "rotationDeg",
+        "type": "U.float",
+        "default": 0,
+        "label": "Rotation",
+        "group": "Placement",
+        "min": -360,
+        "max": 360,
+        "step": 1,
+        "unit": "deg"
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 2,
+        "label": "Relief Height",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "bevelMm",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Shoulder Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 10,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "profileMode",
+        "type": "U.enum",
+        "default": "smooth",
+        "label": "Cross-section",
+        "group": "Physical Profile",
+        "values": [
+          "linear",
+          "smooth",
+          "round"
+        ]
+      },
+      {
+        "id": "innerRadiusMm",
+        "type": "U.float",
+        "default": 2.5,
+        "label": "Central Opening Radius",
+        "group": "Dimensions",
+        "min": 0.25,
+        "max": 3,
+        "step": 0.05,
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "outer",
+        "op": "shape2.polygon@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "radiusMm": {
+            "param": "radiusMm"
+          },
+          "sides": {
+            "value": 6
+          },
+          "rotationDeg": {
+            "param": "rotationDeg"
+          }
+        }
+      },
+      {
+        "id": "hole",
+        "op": "shape2.circle@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "radiusMm": {
+            "param": "innerRadiusMm"
+          }
+        }
+      },
+      {
+        "id": "solid",
+        "op": "shape2.difference@1",
+        "inputs": {
+          "a": {
+            "node": "outer",
+            "port": "shape"
+          },
+          "b": {
+            "node": "hole",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "headDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "solid",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "body",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "headDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "heightMm"
+          },
+          "bevelWidthMm": {
+            "param": "bevelMm"
+          },
+          "profileMode": {
+            "param": "profileMode"
+          },
+          "allowApproximate": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "holeDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "hole",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "opening",
+        "op": "sdf.mask@1",
+        "inputs": {
+          "sdf": {
+            "node": "holeDistance",
+            "port": "sdf"
+          },
+          "featherMm": {
+            "value": 0
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "solid",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "body",
+          "port": "height"
+        }
+      },
+      {
+        "id": "feature",
+        "type": "F.mask",
+        "source": {
+          "node": "body",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "edge",
+        "type": "F.mask",
+        "source": {
+          "node": "body",
+          "port": "edge"
+        }
+      },
+      {
+        "id": "holeShape",
+        "type": "S.shape2",
+        "source": {
+          "node": "hole",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "innerMask",
+        "type": "F.mask",
+        "source": {
+          "node": "opening",
+          "port": "mask"
+        }
+      }
+    ]
+  }
+}

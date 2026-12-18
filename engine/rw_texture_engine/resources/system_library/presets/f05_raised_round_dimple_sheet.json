@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "f05_raised_round_dimple_sheet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "formed_raised",
+    "revisionSha256": "ad1916fa7ade2dce3fbe26334ec112e1450148846f3caaebbb3b02422669bf03"
+  },
+  "tileSizeMm": [
+    48,
+    48
+  ],
+  "defaults": {
+    "periodMm": [
+      12,
+      12
+    ],
+    "featureSizeMm": [
+      8,
+      8
+    ],
+    "heightMm": 1.2,
+    "roughness": 0.42,
+    "periodicShape": "circle",
+    "bevelMm": 3
+  },
+  "presentation": {
+    "name": "Raised Round Dimple Sheet",
+    "category": "Formed & Embossed Sheets",
+    "description": "F05 · Round raised stamp, broad shoulders. Visual surface approximation; dimensions in mm."
+  }
+}

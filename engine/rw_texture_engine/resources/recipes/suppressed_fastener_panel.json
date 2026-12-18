@@ -1,0 +1,227 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "suppressed_fastener_panel",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "omit",
+      "type": "U.int",
+      "default": 3,
+      "label": "Suppress Local ID",
+      "group": "Array",
+      "min": 1,
+      "max": 6
+    },
+    {
+      "id": "radius",
+      "type": "U.float",
+      "default": 3,
+      "label": "Hole Radius",
+      "group": "Array",
+      "min": 1,
+      "max": 5,
+      "unit": "mm"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.roundedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            90,
+            54
+          ]
+        },
+        "cornerRadiusMm": {
+          "value": 4
+        }
+      }
+    },
+    {
+      "id": "element",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "radiusMm": {
+          "param": "radius"
+        }
+      }
+    },
+    {
+      "id": "array",
+      "op": "array.linear@1",
+      "inputs": {
+        "shape": {
+          "node": "element",
+          "port": "shape"
+        },
+        "arrayCount": {
+          "value": 6
+        },
+        "pitchOrExtentMm": {
+          "value": 13
+        },
+        "rotationDeg": {
+          "value": 0
+        },
+        "spacingMode": {
+          "value": "pitch"
+        },
+        "alignment": {
+          "value": "center"
+        }
+      }
+    },
+    {
+      "id": "filtered",
+      "op": "instance.suppress@1",
+      "inputs": {
+        "instances": {
+          "node": "array",
+          "port": "instances"
+        },
+        "instanceId": {
+          "param": "omit"
+        }
+      }
+    },
+    {
+      "id": "filtered_shape",
+      "op": "instance.toShape@1",
+      "inputs": {
+        "instances": {
+          "node": "filtered",
+          "port": "instances"
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "filtered_shape",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "mask",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "cut",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "mask",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "mask",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Instance Suppression · Fastener Panel",
+    "description": "Remove one mounting hole by local ID without renumbering the other instances.",
+    "category": "Hard-Surface Components",
+    "nodePositions": {
+      "panel": [
+        0,
+        0
+      ],
+      "element": [
+        220,
+        0
+      ],
+      "array": [
+        440,
+        0
+      ],
+      "filtered": [
+        660,
+        0
+      ],
+      "filtered_shape": [
+        0,
+        180
+      ],
+      "cut": [
+        220,
+        180
+      ],
+      "mask": [
+        440,
+        180
+      ],
+      "color": [
+        660,
+        180
+      ]
+    }
+  }
+}

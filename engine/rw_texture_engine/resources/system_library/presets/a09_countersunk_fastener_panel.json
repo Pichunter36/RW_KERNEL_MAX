@@ -1,0 +1,23 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a09_countersunk_fastener_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "aircraft_countersunk",
+    "revisionSha256": "c0b5c67b6882d0cbf394edece0dbddf1b4e2992e16782d9e76061031222eff4b"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelHeightMm": 0.4,
+    "headHeightMm": 0.1,
+    "driveDepthMm": 0.3
+  },
+  "presentation": {
+    "name": "Countersunk Fastener Panel",
+    "category": "Aviation Surfaces",
+    "description": "A09 · Projected tapered seat and socket recess. Visual appearance only; not engineering simulation."
+  }
+}

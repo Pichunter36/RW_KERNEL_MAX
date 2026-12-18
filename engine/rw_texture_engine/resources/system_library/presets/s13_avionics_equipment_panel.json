@@ -1,0 +1,35 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s13_avionics_equipment_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_service",
+    "revisionSha256": "669d5f81344c23f1f9a87366d4fbbaf1fdd6da82a7a526c1506bd016170628a6"
+  },
+  "tileSizeMm": [
+    200,
+    140
+  ],
+  "defaults": {
+    "panelSizeMm": [
+      180,
+      120
+    ],
+    "headSpanMm": [
+      148,
+      88
+    ],
+    "panelColor": [
+      0.1,
+      0.12,
+      0.14
+    ],
+    "metalness": 0,
+    "headHeightMm": 0.8
+  },
+  "presentation": {
+    "name": "Avionics Equipment Panel",
+    "category": "Spacecraft Surfaces",
+    "description": "S13 · Compact avionics enclosure face and socket head mounts. Visual appearance only; not engineering simulation."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p07_aramid_fabric",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fiber_finish",
+    "revisionSha256": "425000af2861e9c774367c3d7e18193155c2e85e97379816ff748c1b3854b7e6"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "weaveTwill",
+    "periodMm": [
+      4,
+      4
+    ],
+    "axis": "u",
+    "reliefMm": 0.05,
+    "colorLow": [
+      0.32,
+      0.22,
+      0.055
+    ],
+    "colorHigh": [
+      0.65,
+      0.5,
+      0.13
+    ],
+    "roughLow": 0.56,
+    "roughHigh": 0.75,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Aramid Fabric",
+    "category": "Composites & Polymers",
+    "description": "P07 · Golden technical fabric with tow crossover height. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

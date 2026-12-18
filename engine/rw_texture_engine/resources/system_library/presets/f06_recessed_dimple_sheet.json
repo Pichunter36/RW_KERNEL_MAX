@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "f06_recessed_dimple_sheet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "formed_recessed",
+    "revisionSha256": "14ed82cd3c6de5656cdb3d91d6666a8f4e22aaa0eeec02aed61b2f3370580869"
+  },
+  "tileSizeMm": [
+    48,
+    48
+  ],
+  "defaults": {
+    "periodMm": [
+      12,
+      12
+    ],
+    "featureSizeMm": [
+      8,
+      8
+    ],
+    "heightMm": 1.2,
+    "roughness": 0.42,
+    "periodicShape": "circle",
+    "bevelMm": 3
+  },
+  "presentation": {
+    "name": "Recessed Dimple Sheet",
+    "category": "Formed & Embossed Sheets",
+    "description": "F06 · Closed depression, no opening mask. Visual surface approximation; dimensions in mm."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s02_silver_mli_blanket",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "thermal_blanket",
+    "revisionSha256": "10bd72c3207dca19827dc4cf098596200f78ab961105ffd13298ccee66e9ed27"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "foilDark": [
+      0.32,
+      0.34,
+      0.36
+    ],
+    "foilLight": [
+      0.76,
+      0.78,
+      0.8
+    ],
+    "foldAmplitudeMm": 1.5
+  },
+  "presentation": {
+    "name": "Silver MLI Blanket",
+    "category": "Spacecraft Surfaces",
+    "description": "S02 · Silver reflective foil appearance. Visual appearance only; not engineering simulation."
+  }
+}

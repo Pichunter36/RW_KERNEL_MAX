@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "h01_round_perforation_straight",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "sheet_perforation",
+    "revisionSha256": "4fa8cf3578dadf0432172d2494679de041445690270f4e7ec9c13bb35bf36e33"
+  },
+  "tileSizeMm": [
+    40,
+    40
+  ],
+  "defaults": {
+    "periodMm": [
+      10,
+      10
+    ],
+    "featureSizeMm": [
+      5,
+      5
+    ],
+    "heightMm": 1,
+    "roughness": 0.42,
+    "periodicShape": "circle",
+    "bevelMm": 0.5
+  },
+  "presentation": {
+    "name": "Round Perforation — Straight",
+    "category": "Perforated Metal & Mesh",
+    "description": "H01 · Square lattice round openings. Visual surface approximation; dimensions in mm."
+  }
+}

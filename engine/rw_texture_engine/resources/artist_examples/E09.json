@@ -1,0 +1,106 @@
+{
+  "schema": "rw.texture.recipe/0.3",
+  "domain": "texture2d",
+  "id": "lesson_e09",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "stripe",
+      "op": "pattern.stripe@2",
+      "inputs": {
+        "count": {
+          "value": 8
+        },
+        "duty": {
+          "value": 0.5
+        },
+        "axis": {
+          "value": "u"
+        }
+      }
+    },
+    {
+      "id": "colorize",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "stripe",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.03,
+            0.03,
+            0.03
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "color",
+      "semantic": "color",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "colorize",
+        "port": "out"
+      }
+    },
+    {
+      "id": "luminance",
+      "semantic": "data",
+      "encoding": "data16.r",
+      "source": {
+        "node": "colorize",
+        "port": "out",
+        "conversion": {
+          "policy": "colorValue@1",
+          "channel": "y"
+        }
+      }
+    },
+    {
+      "id": "colorMask",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "colorize",
+        "port": "out",
+        "conversion": {
+          "policy": "colorMask@1",
+          "channel": "g"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Mask Colorize",
+    "category": "Examples / Foundation",
+    "nodePositions": {
+      "stripe": [
+        0,
+        0
+      ],
+      "colorize": [
+        280,
+        0
+      ]
+    }
+  }
+}

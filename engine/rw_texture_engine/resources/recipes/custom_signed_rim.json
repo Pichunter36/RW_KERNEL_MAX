@@ -1,0 +1,268 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "custom_signed_rim",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "knot0",
+      "type": "U.vec2",
+      "default": [
+        -8,
+        -2
+      ],
+      "label": "Knot 1 \u00b7 Distance / Height (mm)",
+      "group": "Cross-section"
+    },
+    {
+      "id": "knot1",
+      "type": "U.vec2",
+      "default": [
+        -4,
+        -2
+      ],
+      "label": "Knot 2 \u00b7 Distance / Height (mm)",
+      "group": "Cross-section"
+    },
+    {
+      "id": "knot2",
+      "type": "U.vec2",
+      "default": [
+        -2,
+        1.5
+      ],
+      "label": "Knot 3 \u00b7 Distance / Height (mm)",
+      "group": "Cross-section"
+    },
+    {
+      "id": "knot3",
+      "type": "U.vec2",
+      "default": [
+        0,
+        1.5
+      ],
+      "label": "Knot 4 \u00b7 Distance / Height (mm)",
+      "group": "Cross-section"
+    },
+    {
+      "id": "knot4",
+      "type": "U.vec2",
+      "default": [
+        3,
+        0
+      ],
+      "label": "Knot 5 \u00b7 Distance / Height (mm)",
+      "group": "Cross-section"
+    },
+    {
+      "id": "interpolation",
+      "type": "U.enum",
+      "default": "linear",
+      "values": [
+        "linear",
+        "smooth"
+      ],
+      "label": "Interpolation",
+      "group": "Cross-section"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "shape",
+      "op": "shape2.roundedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            74,
+            44
+          ]
+        },
+        "cornerRadiusMm": {
+          "value": 7
+        }
+      }
+    },
+    {
+      "id": "distance",
+      "op": "shape2.distance@1",
+      "inputs": {
+        "shape": {
+          "node": "shape",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "op": "profile.custom@1",
+      "inputs": {
+        "sdf": {
+          "node": "distance",
+          "port": "sdf"
+        },
+        "allowApproximate": {
+          "value": false
+        },
+        "customInterpolation": {
+          "param": "interpolation"
+        },
+        "knot0": {
+          "param": "knot0"
+        },
+        "knot1": {
+          "param": "knot1"
+        },
+        "knot2": {
+          "param": "knot2"
+        },
+        "knot3": {
+          "param": "knot3"
+        },
+        "knot4": {
+          "param": "knot4"
+        }
+      }
+    },
+    {
+      "id": "normal",
+      "op": "height.normal@1",
+      "inputs": {
+        "height": {
+          "node": "profile",
+          "port": "height"
+        }
+      }
+    },
+    {
+      "id": "encode",
+      "op": "height.encode@1",
+      "inputs": {
+        "height": {
+          "node": "profile",
+          "port": "height"
+        },
+        "minHeightMm": {
+          "value": -4
+        },
+        "maxHeightMm": {
+          "value": 4
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "profile",
+          "port": "feature"
+        },
+        "background": {
+          "value": [
+            0.08,
+            0.08,
+            0.08
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.45,
+            0.45,
+            0.45
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "normalTS",
+      "semantic": "normalTS",
+      "encoding": "normal8.rgb",
+      "source": {
+        "node": "normal",
+        "port": "out"
+      }
+    },
+    {
+      "id": "height",
+      "semantic": "height",
+      "encoding": "data16.r",
+      "source": {
+        "node": "encode",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "profile",
+        "port": "feature"
+      }
+    },
+    {
+      "id": "edge",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "profile",
+        "port": "edge"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Custom Profile \u00b7 Recess + Rim",
+    "description": "Five signed distance/height knots in mm. Physical height range [-4,4] mm; edit knots in order. Outer endpoint height zero.",
+    "category": "Hard-Surface Components",
+    "nodePositions": {
+      "shape": [
+        0,
+        0
+      ],
+      "distance": [
+        220,
+        0
+      ],
+      "profile": [
+        440,
+        0
+      ],
+      "normal": [
+        0,
+        180
+      ],
+      "encode": [
+        220,
+        180
+      ],
+      "color": [
+        440,
+        180
+      ]
+    }
+  }
+}

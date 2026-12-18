@@ -1,0 +1,24 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k12_hex_nut",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_nut",
+    "revisionSha256": "aa2bd5d2be63661dd9c3ef135108a8e93604d2d328df4b2c50f8785f1abe4f82"
+  },
+  "tileSizeMm": [
+    24,
+    24
+  ],
+  "defaults": {
+    "radiusMm": 7.5,
+    "innerRadiusMm": 3,
+    "heightMm": 3,
+    "bevelMm": 0.7
+  },
+  "presentation": {
+    "name": "Hex Nut",
+    "category": "Fasteners",
+    "description": "K12 · Hexagonal face with nominal central opening. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

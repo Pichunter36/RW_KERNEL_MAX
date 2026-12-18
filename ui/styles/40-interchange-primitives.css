@@ -1,0 +1,119 @@
+/* J1 Construction transfer: quiet, compact SVG-first, no dropdown of editing modes. */
+.construction-transfer{position:relative;display:flex;align-items:center}
+.construction-actions .construction-transfer-button{gap:6px;white-space:nowrap;padding:3px 9px;font-size:9px;letter-spacing:.025em}
+.construction-transfer-menu{position:absolute;right:0;top:calc(100% + 3px);z-index:150;min-width:148px;padding:3px;background:var(--rw-raised);border:1px solid var(--rw-line);box-shadow:0 5px 18px rgba(0,0,0,.24);display:flex;flex-direction:column;gap:1px}
+.construction-transfer-menu.hidden{display:none}
+.construction-actions .construction-transfer-menu button{width:100%;height:28px;justify-content:flex-start;border:0;background:transparent;padding:4px 8px;color:var(--rw-text);font-size:11px;gap:9px;text-transform:none}
+.construction-actions .construction-transfer-menu button:hover,.construction-actions .construction-transfer-menu button:focus-visible{background:var(--rw-active);color:var(--rw-text)}
+.construction-transfer-menu svg{flex:0 0 15px}
+
+/* Review before destructive JSON replacement. Native Rust still owns validation/commit. */
+.construction-import-review{position:absolute;z-index:180;top:35px;right:10px;width:min(420px,calc(100% - 20px));padding:14px;background:var(--rw-panel);border:1px solid var(--rw-line);box-shadow:0 8px 25px rgba(0,0,0,.3);font-size:12px;color:var(--rw-text)}
+.construction-import-review-title{font-weight:650;font-size:11px;letter-spacing:.05em}
+.construction-import-review p{line-height:1.55;margin:10px 0}
+.construction-import-review .construction-import-review-source{font-size:10px;color:var(--rw-dim);overflow-wrap:anywhere}
+.construction-import-review-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:14px}
+.construction-import-review-actions button{border:1px solid var(--rw-line);background:var(--rw-raised);color:var(--rw-text);font-size:10px;padding:7px 12px}
+.construction-import-review-actions button.primary{border-color:var(--rw-active);color:var(--rw-text)}
+.construction-import-review-actions button:focus-visible{outline:2px solid var(--rw-focus);outline-offset:1px}
+
+/* F0.2 compact tabbed CREATE; one existing stylesheet, Quiet Industrial tokens. */
+.create-grid{display:flex;flex-direction:column;padding:0;min-height:0;overflow:hidden;gap:0}
+.rw-create-tabs{display:flex;align-items:stretch;flex-wrap:nowrap;overflow-x:auto;flex:0 0 auto;border-bottom:1px solid var(--rw-line);gap:0;padding:0 5px}
+.create-grid .rw-create-tab{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;min-width:0;min-height:29px;white-space:nowrap;padding:5px 7px;color:var(--rw-dim);font-size:11px;font-weight:600;letter-spacing:.025em}
+.create-grid .rw-create-tab.is-active{color:var(--rw-text);border-bottom-color:var(--rw-active)}
+.create-grid .rw-create-tab:focus-visible,.rw-create-entry:focus-visible{outline:2px solid var(--rw-focus);outline-offset:-2px}
+.rw-create-items{min-height:0;overflow-y:auto;scrollbar-width:thin;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;align-content:start;padding:7px}
+.create-grid .rw-create-entry{border:0;border-radius:0;min-width:0;min-height:49px;padding:5px 2px;gap:3px;font-size:11px;line-height:1.2;color:var(--rw-dim);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.create-grid .rw-create-entry:hover{background:var(--rw-raised);color:var(--rw-text)}
+.create-grid .rw-create-entry .rw-tool-svg{width:19px;height:19px;display:block;flex:none;margin:0;color:var(--rw-text)}
+.create-grid .rw-create-entry span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 0.5 F0.3 — Geometry Parameter Outline. Existing Quiet Industrial tokens only. */
+.rw-inspector-outline{display:flex;flex-direction:column;gap:5px;min-width:0}
+.rw-inspector-param-group{border:1px solid var(--rw-line);background:var(--rw-panel);min-width:0}
+.rw-inspector-group-head{display:flex;align-items:center;gap:6px;min-width:0;min-height:28px;padding:3px 6px;background:var(--rw-raised);color:var(--rw-text);font-size:10px;font-weight:600;letter-spacing:.03em;cursor:pointer;user-select:none;list-style:none}
+.rw-inspector-group-head::-webkit-details-marker{display:none}
+.rw-inspector-group-head::marker{content:''}
+.rw-inspector-group-head:focus-visible{outline:1px solid var(--rw-focus);outline-offset:-1px}
+.rw-inspector-group-head .rw-tool-svg{width:14px;height:14px;flex:none;color:var(--rw-dim)}
+.rw-inspector-group-head>span.rw-inspector-owner-name,.rw-inspector-group-static>span{flex:1;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.rw-inspector-group-head>small{margin-left:auto;font-size:9px;font-weight:400;color:var(--rw-dim)}
+.rw-inspector-fold{display:inline-flex;align-items:center;justify-content:center;width:12px;flex:none;transition:transform .12s ease}
+.rw-inspector-param-group[open] .rw-inspector-fold{transform:rotate(90deg)}
+.rw-inspector-group-rows{padding:0 6px 2px 8px;min-width:0}
+.rw-inspector-outline .rw-inspector-parameter{min-height:27px;gap:4px}
+.rw-inspector-outline .rw-inspector-param-label{font-size:10px}
+.rw-inspector-outline .rw-inspector-param-value{flex:0 0 105px;gap:3px}
+.rw-inspector-outline .rw-inspector-param-value input[type=number]{width:68px;height:22px}
+.rw-inspector-outline .rw-inspector-parameter.is-driven .rw-inspector-param-label{color:var(--rw-low)}
+.rw-inspector-outline .rw-inspector-parameter.is-driven input{opacity:.55;cursor:not-allowed}
+.rw-inspector-locked{display:inline-flex;align-items:center;color:var(--rw-dim);flex:none}
+.rw-inspector-locked .rw-tool-svg{width:13px;height:13px}
+.rw-param-node-summary[data-scrub-label]{cursor:ew-resize;touch-action:none;user-select:none}
+.rw-param-node-summary input[type=number]{min-width:0;width:59px;height:22px;margin-left:auto;text-align:right;padding:0 2px;background:var(--rw-bg);border:1px solid var(--rw-line);color:var(--rw-text);font-size:10px;font-variant-numeric:tabular-nums}
+.rw-param-node-summary input:disabled{opacity:.5;cursor:not-allowed}
+.rw-param-node-summary small{font-size:9px;color:var(--rw-dim)}
+.rw-owned-anchor{flex:none;width:5px;height:5px;border:1px solid var(--rw-dim);background:var(--rw-panel);box-sizing:border-box}
+.rw-owned-presentation-wire{stroke:var(--rw-dim);stroke-dasharray:5 3;stroke-opacity:.8}
+.rw-owned-presentation-wire.is-selected{stroke:var(--rw-focus);stroke-width:2.5;stroke-opacity:1}
+
+.rw-inspector-group-head .rw-inspector-owner-id{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--rw-low)}
+
+/* N1 / 0.5 — universal, dense, typed node rows. Reuses Quiet Industrial tokens.
+   No operation-specific layout. Existing ports and command-bound controls are
+   physically moved into rows, never cloned or represented by inert proxies. */
+.construction-node.rw-n1-node{width:232px;min-height:0;background:var(--rw-raised);border-color:var(--rw-line);box-shadow:0 3px 9px rgba(0,0,0,.22)}
+.construction-node.rw-n1-node.rw-param-expanded{width:232px!important}
+.rw-n1-node .construction-node-head{height:27px;padding:0 6px;gap:6px;background:var(--rw-hover);font-size:11px;font-weight:500;justify-content:flex-start;text-transform:none}
+.rw-n1-node .construction-node-head>span:not(.rw-n1-header-icon){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rw-n1-header-icon{display:flex;flex:none;color:var(--rw-dim)}
+.rw-n1-header-icon .rw-tool-svg{width:14px;height:14px}
+.rw-n1-header-action{width:22px;min-width:22px;height:22px;display:grid;place-items:center;color:var(--rw-dim);background:transparent;border:0;padding:2px}
+.rw-n1-header-action .rw-tool-svg{width:15px;height:15px;stroke:currentColor;fill:none}
+.rw-n1-header-action:hover{background:var(--rw-selected);color:var(--rw-text)}
+.rw-n1-rows{display:flex;flex-direction:column;gap:1px;padding:3px 5px 4px;min-width:0}
+.rw-n1-row{position:relative;display:flex;align-items:center;gap:3px;min-height:26px;min-width:0;font-size:10px;color:var(--rw-dim)}
+.rw-n1-row> .rw-n1-port-name{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--rw-dim)}
+.rw-n1-node .rw-n1-port{flex:0 0 13px;width:13px;min-width:13px;height:23px;padding:0;margin:0;position:relative;color:var(--rw-dim);font-size:0;background:transparent;border:0}
+.rw-n1-node .rw-n1-port::before{top:8px;width:8px;height:8px;border:1px solid var(--rw-line);background:var(--rw-low)}
+.rw-n1-node .rw-n1-port-input::before{left:-9px}
+.rw-n1-node .rw-n1-port-output::before{right:-9px}
+.rw-n1-node .rw-n1-port:hover::before,.rw-n1-node .rw-n1-port:focus-visible::before{background:var(--rw-focus)}
+.rw-n1-node .rw-n1-field{display:flex;align-items:center;gap:3px;min-width:0;flex:1;padding:0;color:var(--rw-dim);font-size:10px;white-space:nowrap;cursor:ew-resize;touch-action:none;user-select:none}
+.rw-n1-field input[type=number]{min-width:42px;flex:1;width:42px;max-width:80px;height:22px;margin:0;padding:1px 3px;background:var(--rw-bg);border:1px solid var(--rw-line);color:var(--rw-text);font-size:10px;text-align:right;font-variant-numeric:tabular-nums}
+.rw-n1-field input:disabled{opacity:.56;color:var(--rw-low)}
+.rw-n1-node .rw-n1-field .rw-expose-button{flex:0 0 20px;width:20px;min-width:20px;height:21px;padding:1px;border:0;color:var(--rw-dim);background:transparent}
+.rw-n1-field .rw-expose-button:hover{color:var(--rw-text);background:var(--rw-hover)}
+.rw-n1-field .rw-expose-button .rw-tool-svg{width:14px;height:14px;display:block;margin:auto}
+.rw-n1-node .rw-exposed-label{display:flex;align-items:center;flex:none;color:var(--rw-low);letter-spacing:0}
+.rw-n1-node .rw-exposed-label .rw-tool-svg{width:13px;height:13px}
+.rw-n1-output{display:inline-flex;align-items:center;justify-content:flex-end;gap:2px;flex:none;margin-left:auto;min-width:23px;height:23px;color:var(--rw-dim)}
+.rw-n1-output-icon{display:flex;flex:none;opacity:.72}
+.rw-n1-output-icon .rw-tool-svg{width:13px;height:13px;stroke:currentColor;fill:none}
+.rw-n1-icon-action{width:21px;min-width:21px;height:21px;display:grid;place-items:center;background:transparent;border:0;margin:0 0 0 auto;color:var(--rw-dim);padding:2px}
+.rw-n1-icon-action .rw-tool-svg{width:13px;height:13px}
+.rw-n1-icon-action:hover{color:var(--rw-text);background:var(--rw-hover)}
+.rw-n1-node .rw-n1-add-row{min-height:23px}
+.rw-n1-node .rw-n1-add-port{display:inline-flex;align-items:center;justify-content:flex-start;gap:4px;width:auto;min-height:21px;height:21px;padding:1px 4px;margin:0;border:1px dashed var(--rw-line);background:transparent;color:var(--rw-dim);font-size:10px;text-transform:none}
+.rw-n1-add-port .rw-tool-svg{width:13px;height:13px}
+.rw-n1-node .rw-param-node-card{border:0;padding:0 5px 3px;min-width:0}
+.rw-n1-node .rw-param-node-summary{display:flex;gap:4px;min-height:26px;align-items:center;min-width:0}
+.rw-n1-node .rw-param-node-summary span:first-child{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:20px}
+.rw-n1-node .rw-param-node-summary input[type=number]{width:59px;min-width:40px;flex:0 1 59px;margin:0;height:22px;text-align:right}
+.rw-n1-node .rw-param-node-summary small{font-size:9px}
+.rw-n1-node .rw-n1-disclosure{display:flex;align-items:center;justify-content:flex-start;width:23px;height:16px;margin:0;padding:0;color:var(--rw-low);background:transparent;letter-spacing:0;border:0}
+.rw-n1-disclosure .rw-tool-svg{width:12px;height:12px;stroke:currentColor;fill:none}
+.rw-n1-node .rw-param-node-settings{border-top:1px solid var(--rw-line);padding:4px 0 2px}
+.rw-n1-node .construction-profile-editor{padding:4px 5px 6px;border-top:1px solid var(--rw-line)}
+.rw-n1-node .construction-profile-caption{font-size:10px;text-transform:none}
+.rw-n1-rows:empty{display:none}
+.rw-n1-node .rw-n1-field{flex-wrap:nowrap}
+
+/* F1.3 — compact polygon size-mode controls, existing Quiet Industrial tokens. */
+.rw-n1-node .rw-n1-size-mode{display:flex;align-items:center;gap:2px;flex:1;justify-content:center;min-width:0}
+.rw-n1-node .rw-n1-size-mode-button{width:24px;height:22px;display:grid;place-items:center;flex:none;padding:2px;border:1px solid var(--rw-line);background:transparent;color:var(--rw-dim);border-radius:0}
+.rw-n1-node .rw-n1-size-mode-button:hover{background:var(--rw-hover);color:var(--rw-text)}
+.rw-n1-node .rw-n1-size-mode-button.is-active{border-color:var(--rw-focus);color:var(--rw-text);background:var(--rw-selected)}
+.rw-n1-node .rw-n1-size-mode-button .rw-tool-svg{width:14px;height:14px}
+.rw-n1-node .rw-n1-size-mode-button:focus-visible{outline:1px solid var(--rw-focus);outline-offset:1px}

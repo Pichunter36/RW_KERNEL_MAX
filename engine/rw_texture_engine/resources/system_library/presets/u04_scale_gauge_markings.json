@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "u04_scale_gauge_markings",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "utility_gauge",
+    "revisionSha256": "083592ee0c9b81066631cff40d30c8e23da4e4c3395eca517179ef192dda0958"
+  },
+  "tileSizeMm": [
+    100,
+    100
+  ],
+  "defaults": {
+    "backgroundColor": [
+      0.035,
+      0.04,
+      0.045
+    ],
+    "featureColor": [
+      0.8,
+      0.82,
+      0.84
+    ],
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Scale & Gauge Markings",
+    "category": "Utility & Markings",
+    "description": "U04 · Radial gauge ticks and annulus, no generated numerals. Visual appearance only; not engineering simulation."
+  }
+}

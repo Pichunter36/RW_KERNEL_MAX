@@ -1,0 +1,24 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k06_six_lobe_socket",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_lobes",
+    "revisionSha256": "8b22c367741c040863f00e9d35e6d42139ed92918897fe32cfd9f7bc2b9b2739"
+  },
+  "tileSizeMm": [
+    24,
+    24
+  ],
+  "defaults": {
+    "radiusMm": 6,
+    "heightMm": 2.2,
+    "driveRadiusMm": 2.7,
+    "driveDepthMm": 0.8
+  },
+  "presentation": {
+    "name": "Six-Lobe Socket",
+    "category": "Fasteners",
+    "description": "K06 · Six rounded lobes and center recess; stylized geometry. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "j08_spot_weld_row",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "joint_round_row",
+    "revisionSha256": "9dd486cb238a79ef05cb472a929a803da5ed400a46f007712b4cf2d1b4c489b1"
+  },
+  "tileSizeMm": [
+    100,
+    24
+  ],
+  "defaults": {
+    "count": 9,
+    "pitchMm": 10,
+    "radiusMm": 4,
+    "heightMm": 0.25,
+    "bevelMm": 2,
+    "profileMode": "smooth",
+    "featureColor": [
+      0.48,
+      0.5,
+      0.52
+    ],
+    "featureRoughness": 0.55
+  },
+  "presentation": {
+    "name": "Spot Weld Row",
+    "category": "Joints, Seams & Seals",
+    "description": "J08 · Finite row of round marks with low relief. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

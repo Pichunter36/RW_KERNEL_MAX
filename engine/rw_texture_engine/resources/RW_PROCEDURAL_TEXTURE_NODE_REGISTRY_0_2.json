@@ -1,0 +1,4756 @@
+{
+  "schema": "rw.texture.nodeRegistry/0.2",
+  "status": "mixed-registry-executable-capabilities-filtered-by-native",
+  "domain": "texture2d",
+  "typeNotation": {
+    "U": "uniform",
+    "F": "sampled 2D field",
+    "dynamic": "resolved from pinned recipe",
+    "S": "immutable analytic shape handle; no raster buffer",
+    "F.mask": "normalized coverage [0,1]; no implicit conversion to scalar",
+    "F.sdf2": "sampled signed distance-like field in mm; may be implicit after Boolean; no exact-distance guarantee",
+    "F.id": "Exact integer local instance key; 0 background; no direct texture encoding.",
+    "S.instances2": "Immutable finite placement descriptor with shared source geometry; direct array or filtered instance layout. Not a raster field.",
+    "F.height": "Signed physical height in millimetres, not normalized. Explicit encoding required for texture output."
+  },
+  "operators": [
+    {
+      "id": "coord.uv@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.vec2"
+        }
+      ],
+      "semantics": "Центры texel: ((x+0.5)/W,(y+0.5)/H); V растёт по строкам вниз."
+    },
+    {
+      "id": "coord.transform@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "scale",
+          "type": "U.vec2"
+        },
+        {
+          "id": "rotationRad",
+          "type": "U.float"
+        },
+        {
+          "id": "offset",
+          "type": "U.vec2"
+        },
+        {
+          "id": "pivot",
+          "type": "U.vec2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.vec2"
+        }
+      ],
+      "semantics": "pivot + R(rotationRad) * ((uv-pivot)*scale) + offset; scale > 0 по обеим осям; без автоматического fract."
+    },
+    {
+      "id": "coord.wrap@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.vec2"
+        }
+      ],
+      "semantics": "fract покомпонентно, включая отрицательные координаты."
+    },
+    {
+      "id": "coord.split@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "u",
+          "type": "F.float"
+        },
+        {
+          "id": "v",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Компоненты x,y без преобразования."
+    },
+    {
+      "id": "coord.combine@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "u",
+          "type": "F.float"
+        },
+        {
+          "id": "v",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.vec2"
+        }
+      ],
+      "semantics": "Вектор (u,v)."
+    },
+    {
+      "id": "field.constant.float@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "value",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Явный broadcast uniform на всю сетку."
+    },
+    {
+      "id": "field.constant.vec2@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "value",
+          "type": "U.vec2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.vec2"
+        }
+      ],
+      "semantics": "Явный broadcast uniform на всю сетку."
+    },
+    {
+      "id": "field.constant.vec3@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "value",
+          "type": "U.vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.vec3"
+        }
+      ],
+      "semantics": "Явный broadcast uniform на всю сетку."
+    },
+    {
+      "id": "field.constant.color3@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "value",
+          "type": "U.color3"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "Явный broadcast uniform на всю сетку."
+    },
+    {
+      "id": "field.constant.color4@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "value",
+          "type": "U.color4"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color4"
+        }
+      ],
+      "semantics": "Явный broadcast uniform на всю сетку."
+    },
+    {
+      "id": "field.resample.float@1",
+      "stage": "PT.1B",
+      "executionClass": "sample",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.float"
+        },
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "interpolation",
+          "type": "U.enum"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Ресемплинг готового поля через uv; nearest|bilinear, wrap|clamp; не повторная аналитическая оценка upstream."
+    },
+    {
+      "id": "field.resample.color3@1",
+      "stage": "PT.1B",
+      "executionClass": "sample",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.color3"
+        },
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "interpolation",
+          "type": "U.enum"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "Как float, в linear-sRGB по компонентам."
+    },
+    {
+      "id": "field.resample.color4@1",
+      "stage": "PT.3",
+      "executionClass": "sample",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.color4"
+        },
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "interpolation",
+          "type": "U.enum"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color4"
+        }
+      ],
+      "semantics": "Nearest либо bilinear с premultiply/unpremultiply RGB; alpha=0 => RGB=0; straight alpha на выходе."
+    },
+    {
+      "id": "pattern.checker@2",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "cells",
+          "type": "U.ivec2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "floor(u*cx)+floor(v*cy) mod 2; cells 2..4096; для wrap обе чётные."
+    },
+    {
+      "id": "pattern.stripe@2",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "count",
+          "type": "U.int"
+        },
+        {
+          "id": "duty",
+          "type": "U.float"
+        },
+        {
+          "id": "axis",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "fract(coord*count)<duty; axis=u|v; count 1..4096; duty 0..1."
+    },
+    {
+      "id": "pattern.grid@2",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "cells",
+          "type": "U.ivec2"
+        },
+        {
+          "id": "lineFraction",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "1 если min(fract(q),1-fract(q)) по любой оси < lineFraction/2; q=uv*cells; cells 1..4096; lineFraction 0..1."
+    },
+    {
+      "id": "pattern.gradient@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "mode",
+          "type": "U.enum"
+        },
+        {
+          "id": "axis",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "axis=u|v; mode=linear (clamp(coord,0,1)), saw (fract), triangle (1-abs(2*fract-1)); linear не гарантирует бесшовность."
+    },
+    {
+      "id": "pattern.brick@2",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "columns",
+          "type": "U.int"
+        },
+        {
+          "id": "rows",
+          "type": "U.int"
+        },
+        {
+          "id": "mortar",
+          "type": "U.float"
+        },
+        {
+          "id": "stagger",
+          "type": "U.bool"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        },
+        {
+          "id": "cellId",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "row=floor(v*rows); q=(u*columns+0.5*(row mod 2) при stagger,v*rows); mask=1 внутри [mortar/2,1-mortar/2) обеих локальных осей; mortar 0..0.95; counts 1..4096; stagger+wrap требует чётных rows; cellId = нормализованный 24-bit node hash от индексов ячейки (wrapped только при wrap)."
+    },
+    {
+      "id": "pattern.dot@2",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "cells",
+          "type": "U.ivec2"
+        },
+        {
+          "id": "radius",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "length(fract(uv*cells)-0.5)<radius; radius 0..0.5 в cell units; cells 1..4096. Для физических окружностей использовать shape.circle."
+    },
+    {
+      "id": "noise.value@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "cells",
+          "type": "U.ivec2"
+        },
+        {
+          "id": "seedOffset",
+          "type": "U.int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Lattice value noise (periodic при wrap): hash углов, quintic fade 6t^5-15t^4+10t^3, bilinear interpolation; cells 1..4096."
+    },
+    {
+      "id": "noise.fbm@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "cells",
+          "type": "U.ivec2"
+        },
+        {
+          "id": "octaves",
+          "type": "U.int"
+        },
+        {
+          "id": "lacunarity",
+          "type": "U.int"
+        },
+        {
+          "id": "gain",
+          "type": "U.float"
+        },
+        {
+          "id": "seedOffset",
+          "type": "U.int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Нормированная сумма value noise; octaves 1..8; integer lacunarity 2..4; gain 0..1; частота каждого octave <=4096; независимый hash по octave."
+    },
+    {
+      "id": "noise.worley@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "cells",
+          "type": "U.ivec2"
+        },
+        {
+          "id": "jitter",
+          "type": "U.float"
+        },
+        {
+          "id": "seedOffset",
+          "type": "U.int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "f1",
+          "type": "F.float"
+        },
+        {
+          "id": "f2",
+          "type": "F.float"
+        },
+        {
+          "id": "cellId",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Одна feature point на ячейку, jitter 0..1 вокруг центра, Euclidean distance в cell units; точные F1/F2, поиск offsets [-3,3]², tie по лексикографическим индексам; wrapped IDs при wrap; cells 2..4096."
+    },
+    {
+      "id": "noise.gradient@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "cells",
+          "type": "U.ivec2"
+        },
+        {
+          "id": "seedOffset",
+          "type": "U.int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "2D lattice gradient noise с фиксированным набором 8 единичных направлений, quintic interpolation; signed output, без скрытого remap; cells 1..4096."
+    },
+    {
+      "id": "math.add@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "a+b; без implicit clamp."
+    },
+    {
+      "id": "math.subtract@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "a-b; без implicit clamp."
+    },
+    {
+      "id": "math.multiply@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "a*b; без implicit clamp."
+    },
+    {
+      "id": "math.divide@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "a/b; нулевой b => ошибка всего job; без implicit clamp."
+    },
+    {
+      "id": "math.min@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "min(a,b); без implicit clamp."
+    },
+    {
+      "id": "math.max@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "max(a,b); без implicit clamp."
+    },
+    {
+      "id": "math.pow@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "pow(a,b); undefined real result => ошибка; без implicit clamp."
+    },
+    {
+      "id": "math.abs@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "abs(x)"
+    },
+    {
+      "id": "math.negate@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "-x"
+    },
+    {
+      "id": "math.oneMinus@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "1-x"
+    },
+    {
+      "id": "math.fract@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "x-floor(x)"
+    },
+    {
+      "id": "math.floor@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "floor(x)"
+    },
+    {
+      "id": "math.sqrt@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "sqrt(x); x<0 => ошибка"
+    },
+    {
+      "id": "math.scaleBias@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        },
+        {
+          "id": "scale",
+          "type": "U.float"
+        },
+        {
+          "id": "bias",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "x*scale+bias; без clamp."
+    },
+    {
+      "id": "math.clamp@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        },
+        {
+          "id": "low",
+          "type": "U.float"
+        },
+        {
+          "id": "high",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "min(max(x,low),high); low<=high."
+    },
+    {
+      "id": "math.mix@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        },
+        {
+          "id": "t",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "a+(b-a)*clamp(t,0,1)."
+    },
+    {
+      "id": "math.remap@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        },
+        {
+          "id": "inMin",
+          "type": "U.float"
+        },
+        {
+          "id": "inMax",
+          "type": "U.float"
+        },
+        {
+          "id": "outMin",
+          "type": "U.float"
+        },
+        {
+          "id": "outMax",
+          "type": "U.float"
+        },
+        {
+          "id": "clamp",
+          "type": "U.bool"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "outMin+(outMax-outMin)*t, t=(x-inMin)/(inMax-inMin); inMin<inMax; clamp t только если явно включён."
+    },
+    {
+      "id": "math.smoothstep@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        },
+        {
+          "id": "low",
+          "type": "U.float"
+        },
+        {
+          "id": "high",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "t=clamp((x-low)/(high-low),0,1); t*t*(3-2*t); low<high."
+    },
+    {
+      "id": "math.threshold@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        },
+        {
+          "id": "threshold",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "1 если x>=threshold, иначе 0."
+    },
+    {
+      "id": "vector.add2@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.vec2"
+        },
+        {
+          "id": "b",
+          "type": "F.vec2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.vec2"
+        }
+      ],
+      "semantics": "Покомпонентное сложение."
+    },
+    {
+      "id": "vector.scale2@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "v",
+          "type": "F.vec2"
+        },
+        {
+          "id": "scale",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.vec2"
+        }
+      ],
+      "semantics": "v*scale."
+    },
+    {
+      "id": "vector.length2@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "v",
+          "type": "F.vec2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Euclidean length."
+    },
+    {
+      "id": "color.mix@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.color3"
+        },
+        {
+          "id": "b",
+          "type": "F.color3"
+        },
+        {
+          "id": "t",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "Linear-sRGB lerp с clamp(t,0,1)."
+    },
+    {
+      "id": "color.multiply@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.color3"
+        },
+        {
+          "id": "b",
+          "type": "F.color3"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "Покомпонентное умножение linear RGB."
+    },
+    {
+      "id": "color.scaleBias@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "color",
+          "type": "F.color3"
+        },
+        {
+          "id": "scale",
+          "type": "U.float"
+        },
+        {
+          "id": "bias",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "Покомпонентно rgb*scale+bias, без clamp."
+    },
+    {
+      "id": "color.ramp@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "x",
+          "type": "F.float"
+        },
+        {
+          "id": "stops",
+          "type": "U.ramp"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "2..64 строго возрастающих stops в [0,1], linear interpolation linear-sRGB, clamp endpoints."
+    },
+    {
+      "id": "color.luminance@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "color",
+          "type": "F.color3"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "dot(rgb,[0.2126,0.7152,0.0722]); явное преобразование."
+    },
+    {
+      "id": "color.saturation@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "color",
+          "type": "F.color3"
+        },
+        {
+          "id": "amount",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "Y+(rgb-Y)*amount, amount 0..4, без clamp."
+    },
+    {
+      "id": "color.gamma@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "color",
+          "type": "F.color3"
+        },
+        {
+          "id": "gamma",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "pow(rgb,1/gamma), gamma>0; отрицательная компонента => ошибка; не encoding sRGB."
+    },
+    {
+      "id": "color.over@1",
+      "stage": "PT.3",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "foreground",
+          "type": "F.color4"
+        },
+        {
+          "id": "background",
+          "type": "F.color4"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color4"
+        }
+      ],
+      "semantics": "Porter-Duff source-over; промежуточно premultiplied, выход straight, alpha0 => RGB0."
+    },
+    {
+      "id": "channel.splitRGB@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "color",
+          "type": "F.color3"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "r",
+          "type": "F.float"
+        },
+        {
+          "id": "g",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Явное извлечение линейных RGB-компонент."
+    },
+    {
+      "id": "channel.combineRGB@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "r",
+          "type": "F.float"
+        },
+        {
+          "id": "g",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "Явная интерпретация скаляров как linear RGB."
+    },
+    {
+      "id": "channel.packData@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "r",
+          "type": "F.float"
+        },
+        {
+          "id": "g",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.vec3"
+        }
+      ],
+      "semantics": "Пакует data без цветовой трансформации; ORM — preset, не отдельный op."
+    },
+    {
+      "id": "channel.splitData@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "data",
+          "type": "F.vec3"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "r",
+          "type": "F.float"
+        },
+        {
+          "id": "g",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Распаковка data RGB."
+    },
+    {
+      "id": "channel.withAlpha@1",
+      "stage": "PT.3",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "rgb",
+          "type": "F.color3"
+        },
+        {
+          "id": "alpha",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color4"
+        }
+      ],
+      "semantics": "Straight RGBA, alpha 0..1; не premultiply."
+    },
+    {
+      "id": "channel.splitRGBA@1",
+      "stage": "PT.3",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "rgba",
+          "type": "F.color4"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "rgb",
+          "type": "F.color3"
+        },
+        {
+          "id": "alpha",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Разделение straight RGBA."
+    },
+    {
+      "id": "warp.displace@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "displacement",
+          "type": "F.vec2"
+        },
+        {
+          "id": "strength",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.vec2"
+        }
+      ],
+      "semantics": "uv+displacement*strength; displacement в UV cycles; ресемплинг поля — отдельный op."
+    },
+    {
+      "id": "filter.blur@1",
+      "stage": "PT.1B",
+      "executionClass": "neighborhood",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.float"
+        },
+        {
+          "id": "sigmaPx",
+          "type": "U.float"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Separable normalized Gaussian, radius=ceil(3*sigmaPx), sigmaPx 0..32, zero identity; boundary wrap|clamp."
+    },
+    {
+      "id": "filter.blurColor@1",
+      "stage": "PT.1B",
+      "executionClass": "neighborhood",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.color3"
+        },
+        {
+          "id": "sigmaPx",
+          "type": "U.float"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "Как filter.blur, покомпонентно linear RGB."
+    },
+    {
+      "id": "filter.dilate@1",
+      "stage": "PT.1B",
+      "executionClass": "neighborhood",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.float"
+        },
+        {
+          "id": "radiusPx",
+          "type": "U.int"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Max в квадратном окне [-r,r]^2; radius 0..64; boundary wrap|clamp."
+    },
+    {
+      "id": "filter.erode@1",
+      "stage": "PT.1B",
+      "executionClass": "neighborhood",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.float"
+        },
+        {
+          "id": "radiusPx",
+          "type": "U.int"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Min в квадратном окне [-r,r]^2; radius 0..64; boundary wrap|clamp."
+    },
+    {
+      "id": "filter.levels@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.float"
+        },
+        {
+          "id": "black",
+          "type": "U.float"
+        },
+        {
+          "id": "white",
+          "type": "U.float"
+        },
+        {
+          "id": "gamma",
+          "type": "U.float"
+        },
+        {
+          "id": "outLow",
+          "type": "U.float"
+        },
+        {
+          "id": "outHigh",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "pow(clamp((x-black)/(white-black),0,1),1/gamma) remap outLow..outHigh; black<white, gamma>0."
+    },
+    {
+      "id": "filter.normalize@1",
+      "stage": "PT.3",
+      "executionClass": "global",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Global min/max, constant field => 0, deterministic reduction; не per-tile normalization."
+    },
+    {
+      "id": "normal.fromHeight@1",
+      "stage": "PT.1A",
+      "executionClass": "neighborhood",
+      "inputs": [
+        {
+          "id": "height",
+          "type": "F.float"
+        },
+        {
+          "id": "amplitudeMm",
+          "type": "U.float"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.normalTS"
+        }
+      ],
+      "semantics": "h=height*amplitudeMm; central differences в mm, dx=tileSizeMm.x/W, dy=tileSizeMm.y/H; n=normalize(-dh/du_mm,-dh/dv_mm,1); amplitudeMm>=0; wrap|clamp."
+    },
+    {
+      "id": "normal.flat@1",
+      "stage": "PT.1A",
+      "executionClass": "point",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.normalTS"
+        }
+      ],
+      "semantics": "(0,0,1)."
+    },
+    {
+      "id": "normal.strength@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "normal",
+          "type": "F.normalTS"
+        },
+        {
+          "id": "strength",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.normalTS"
+        }
+      ],
+      "semantics": "normalize(nx*strength,ny*strength,nz); strength 0..4; reject degenerate."
+    },
+    {
+      "id": "normal.flipGreen@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "normal",
+          "type": "F.normalTS"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.normalTS"
+        }
+      ],
+      "semantics": "(nx,-ny,nz); явное изменение tangent convention, не color correction."
+    },
+    {
+      "id": "normal.combine@1",
+      "stage": "PT.1B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "base",
+          "type": "F.normalTS"
+        },
+        {
+          "id": "detail",
+          "type": "F.normalTS"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.normalTS"
+        }
+      ],
+      "semantics": "Reoriented normal mapping: t=base+(0,0,1), u=detail*(-1,-1,1), normalize(t*dot(t,u)/t.z-u); reject t.z<=epsilon/degenerate."
+    },
+    {
+      "id": "image.sampleColor@1",
+      "stage": "PT.3",
+      "executionClass": "sample",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "U.imageRef"
+        },
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "interpolation",
+          "type": "U.enum"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "Pinned decoded COLOR image, sRGB decode prior to sampling, RGB no alpha; nearest|bilinear; wrap|clamp; no arbitrary file."
+    },
+    {
+      "id": "image.sampleData@1",
+      "stage": "PT.3",
+      "executionClass": "sample",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "U.imageRef"
+        },
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "interpolation",
+          "type": "U.enum"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.vec3"
+        }
+      ],
+      "semantics": "Pinned DATA RGB image, raw normalized values; nearest|bilinear; wrap|clamp."
+    },
+    {
+      "id": "image.sampleScalar@1",
+      "stage": "PT.3",
+      "executionClass": "sample",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "U.imageRef"
+        },
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "channel",
+          "type": "U.enum"
+        },
+        {
+          "id": "interpolation",
+          "type": "U.enum"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Pinned DATA image, channel=r|g|b|a must exist; nearest|bilinear; wrap|clamp."
+    },
+    {
+      "id": "image.sampleNormal@1",
+      "stage": "PT.3",
+      "executionClass": "sample",
+      "inputs": [
+        {
+          "id": "image",
+          "type": "U.imageRef"
+        },
+        {
+          "id": "uv",
+          "type": "F.vec2"
+        },
+        {
+          "id": "interpolation",
+          "type": "U.enum"
+        },
+        {
+          "id": "boundary",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.normalTS"
+        }
+      ],
+      "semantics": "Pinned NORMAL RGB image, decode 2*rgb-1, sample components and normalize; reject degenerate or negative Z; nearest|bilinear, wrap|clamp."
+    },
+    {
+      "id": "recipe.call@1",
+      "stage": "PT.4",
+      "executionClass": "composite",
+      "inputs": [
+        {
+          "id": "recipe",
+          "type": "U.recipeRef"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "dynamic",
+          "type": "dynamic"
+        }
+      ],
+      "semantics": "Динамические typed ports выводятся только из pinned Recipe; uniform exposed parameters и outputs; namespace seed by call path; expansion acyclic and bounded; same grid/physical domain; нельзя принимать произвольный code."
+    },
+    {
+      "id": "filter.curves@1",
+      "stage": "T5.B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.float"
+        },
+        {
+          "id": "y0",
+          "type": "U.float"
+        },
+        {
+          "id": "y1",
+          "type": "U.float"
+        },
+        {
+          "id": "y2",
+          "type": "U.float"
+        },
+        {
+          "id": "y3",
+          "type": "U.float"
+        },
+        {
+          "id": "y4",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Five fixed-input points, clamped normalized domain, shared Image Tools curve kernel; no intermediate quantization."
+    },
+    {
+      "id": "color.curves@1",
+      "stage": "T5.B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.color3"
+        },
+        {
+          "id": "y0",
+          "type": "U.float"
+        },
+        {
+          "id": "y1",
+          "type": "U.float"
+        },
+        {
+          "id": "y2",
+          "type": "U.float"
+        },
+        {
+          "id": "y3",
+          "type": "U.float"
+        },
+        {
+          "id": "y4",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "Five fixed-input points, clamped normalized domain, shared Image Tools curve kernel; no intermediate quantization."
+    },
+    {
+      "id": "math.blend@1",
+      "stage": "T5.B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.float"
+        },
+        {
+          "id": "b",
+          "type": "F.float"
+        },
+        {
+          "id": "mask",
+          "type": "F.float"
+        },
+        {
+          "id": "opacity",
+          "type": "U.float"
+        },
+        {
+          "id": "blendMode",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "A+(mode(A,B)-A)*clamp(mask,0,1)*opacity; mix/multiply/screen/add/subtract/min/max; linear RGB or scalar; no implicit output clamp."
+    },
+    {
+      "id": "color.blend@1",
+      "stage": "T5.B",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.color3"
+        },
+        {
+          "id": "b",
+          "type": "F.color3"
+        },
+        {
+          "id": "mask",
+          "type": "F.float"
+        },
+        {
+          "id": "opacity",
+          "type": "U.float"
+        },
+        {
+          "id": "blendMode",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "A+(mode(A,B)-A)*clamp(mask,0,1)*opacity; mix/multiply/screen/add/subtract/min/max; linear RGB or scalar; no implicit output clamp."
+    },
+    {
+      "id": "shape2.circle@1",
+      "stage": "SC-0",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "radiusMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Metric analytic circle; finite tile only."
+    },
+    {
+      "id": "shape2.rectangle@1",
+      "stage": "SC-0",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sizeMm",
+          "type": "U.vec2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Metric analytic rectangle; finite tile only."
+    },
+    {
+      "id": "shape2.union@1",
+      "stage": "SC-0",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "S.shape2"
+        },
+        {
+          "id": "b",
+          "type": "S.shape2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Analytic union; implicit distance after Boolean."
+    },
+    {
+      "id": "shape2.intersection@1",
+      "stage": "SC-0",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "S.shape2"
+        },
+        {
+          "id": "b",
+          "type": "S.shape2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Analytic intersection; implicit distance after Boolean."
+    },
+    {
+      "id": "shape2.difference@1",
+      "stage": "SC-0",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "S.shape2"
+        },
+        {
+          "id": "b",
+          "type": "S.shape2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Analytic difference; implicit distance after Boolean."
+    },
+    {
+      "id": "shape2.coverage@1",
+      "stage": "SC-0",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Rasterize finite analytic shape with 2x2 subpixel coverage."
+    },
+    {
+      "id": "mask.colorize@1",
+      "stage": "SC-0",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        },
+        {
+          "id": "background",
+          "type": "U.color3"
+        },
+        {
+          "id": "foreground",
+          "type": "U.color3"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.color3"
+        }
+      ],
+      "semantics": "Mix linear RGB colors by coverage."
+    },
+    {
+      "id": "mask.toScalar@1",
+      "stage": "SC-0",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Explicit coverage to dimensionless scalar for Math / legacy scalar-based processing; not required for Mask Output."
+    },
+    {
+      "id": "mask.constant@1",
+      "stage": "SC-0b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "value",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Uniform coverage in [0,1]; reject invalid values."
+    },
+    {
+      "id": "mask.fromScalar@1",
+      "stage": "SC-0b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Explicitly clamp finite scalar to [0,1]."
+    },
+    {
+      "id": "mask.threshold@1",
+      "stage": "SC-0b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.float"
+        },
+        {
+          "id": "threshold",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Binary coverage; source >= threshold."
+    },
+    {
+      "id": "mask.union@1",
+      "stage": "SC-0b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.mask"
+        },
+        {
+          "id": "b",
+          "type": "F.mask"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "max(A,B)."
+    },
+    {
+      "id": "mask.intersection@1",
+      "stage": "SC-0b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.mask"
+        },
+        {
+          "id": "b",
+          "type": "F.mask"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "min(A,B)."
+    },
+    {
+      "id": "mask.difference@1",
+      "stage": "SC-0b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.mask"
+        },
+        {
+          "id": "b",
+          "type": "F.mask"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "max(A-B,0)."
+    },
+    {
+      "id": "mask.xor@1",
+      "stage": "SC-0b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.mask"
+        },
+        {
+          "id": "b",
+          "type": "F.mask"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "abs(A-B)."
+    },
+    {
+      "id": "mask.multiply@1",
+      "stage": "SC-0b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.mask"
+        },
+        {
+          "id": "b",
+          "type": "F.mask"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "A*B (soft coverage product)."
+    },
+    {
+      "id": "mask.add@1",
+      "stage": "SC-0b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.mask"
+        },
+        {
+          "id": "b",
+          "type": "F.mask"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "min(A+B,1)."
+    },
+    {
+      "id": "mask.invert@1",
+      "stage": "SC-0b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "1-A."
+    },
+    {
+      "id": "shape2.roundedRect@1",
+      "stage": "SC-0c",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sizeMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "cornerRadiusMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Metric rounded rectangle. Full size; corner radius <= half the smaller side. Finite clamp."
+    },
+    {
+      "id": "shape2.polygon@1",
+      "stage": "SC-0c",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "radiusMm",
+          "type": "U.float"
+        },
+        {
+          "id": "sides",
+          "type": "U.int"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Regular convex polygon; circumradius in mm; 3–64 sides; rotation in degrees clockwise in Y-down coordinates."
+    },
+    {
+      "id": "shape2.slot@1",
+      "stage": "SC-0c",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "lengthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "widthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Capsule with overall length >= width; rotation clockwise in degrees."
+    },
+    {
+      "id": "shape2.ring@1",
+      "stage": "SC-0c",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "outerRadiusMm",
+          "type": "U.float"
+        },
+        {
+          "id": "innerRadiusMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Annulus with 0 < inner radius < outer radius, mm."
+    },
+    {
+      "id": "shape2.distance@1",
+      "stage": "SC-0c",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        }
+      ],
+      "semantics": "Sample shape at pixel centers in mm; negative inside. Boolean distances are implicit, not guaranteed exact. No output encoding."
+    },
+    {
+      "id": "sdf.mask@1",
+      "stage": "SC-0c",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        },
+        {
+          "id": "featherMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Convert sampled signed distance to mask; zero feather gives binary threshold; positive feather is nominal full transition width in mm, not a guaranteed metric width for implicit distance."
+    },
+    {
+      "id": "maskShape.circle@1",
+      "stage": "SC-1a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "radiusMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Direct coverage of canonical metric analytic primitive; same 2x2 sampling as Shape to Mask; clamp only."
+    },
+    {
+      "id": "maskShape.rectangle@1",
+      "stage": "SC-1a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sizeMm",
+          "type": "U.vec2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Direct coverage of canonical metric analytic primitive; same 2x2 sampling as Shape to Mask; clamp only."
+    },
+    {
+      "id": "maskShape.roundedRect@1",
+      "stage": "SC-1a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sizeMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "cornerRadiusMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Direct coverage of canonical metric analytic primitive; same 2x2 sampling as Shape to Mask; clamp only."
+    },
+    {
+      "id": "maskShape.polygon@1",
+      "stage": "SC-1a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "radiusMm",
+          "type": "U.float"
+        },
+        {
+          "id": "sides",
+          "type": "U.int"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Direct coverage of canonical metric analytic primitive; same 2x2 sampling as Shape to Mask; clamp only."
+    },
+    {
+      "id": "maskShape.slot@1",
+      "stage": "SC-1a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "lengthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "widthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Direct coverage of canonical metric analytic primitive; same 2x2 sampling as Shape to Mask; clamp only."
+    },
+    {
+      "id": "maskShape.ring@1",
+      "stage": "SC-1a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "outerRadiusMm",
+          "type": "U.float"
+        },
+        {
+          "id": "innerRadiusMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Direct coverage of canonical metric analytic primitive; same 2x2 sampling as Shape to Mask; clamp only."
+    },
+    {
+      "id": "mask.distance@1",
+      "stage": "SC-1a",
+      "executionClass": "global",
+      "inputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        },
+        {
+          "id": "threshold",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        }
+      ],
+      "semantics": "Thresholded metric texel-center EDT, inherited tile boundary. Signed nearest opposite-class sample; uniform tile sentinel +/-1000000 mm. Distance field; not analytic contour."
+    },
+    {
+      "id": "mask.dilate@1",
+      "stage": "SC-1a",
+      "executionClass": "global",
+      "inputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        },
+        {
+          "id": "threshold",
+          "type": "U.float"
+        },
+        {
+          "id": "distanceMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Thresholded metric texel-center EDT, inherited tile boundary. Signed nearest opposite-class sample; uniform tile sentinel +/-1000000 mm. Radius or feather width in mm; binary morphology except Feather."
+    },
+    {
+      "id": "mask.erode@1",
+      "stage": "SC-1a",
+      "executionClass": "global",
+      "inputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        },
+        {
+          "id": "threshold",
+          "type": "U.float"
+        },
+        {
+          "id": "distanceMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Thresholded metric texel-center EDT, inherited tile boundary. Signed nearest opposite-class sample; uniform tile sentinel +/-1000000 mm. Radius or feather width in mm; binary morphology except Feather."
+    },
+    {
+      "id": "mask.outline@1",
+      "stage": "SC-1a",
+      "executionClass": "global",
+      "inputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        },
+        {
+          "id": "threshold",
+          "type": "U.float"
+        },
+        {
+          "id": "distanceMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Thresholded metric texel-center EDT, inherited tile boundary. Signed nearest opposite-class sample; uniform tile sentinel +/-1000000 mm. Radius or feather width in mm; binary morphology except Feather."
+    },
+    {
+      "id": "mask.feather@1",
+      "stage": "SC-1a",
+      "executionClass": "global",
+      "inputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        },
+        {
+          "id": "threshold",
+          "type": "U.float"
+        },
+        {
+          "id": "distanceMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Thresholded metric texel-center EDT, inherited tile boundary. Signed nearest opposite-class sample; uniform tile sentinel +/-1000000 mm. Radius or feather width in mm; binary morphology except Feather."
+    },
+    {
+      "id": "shape2.chamferedRect@1",
+      "stage": "SC-1b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sizeMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "chamferMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Size is full width/height; chamfer is equal inset on both sides of each corner. Finite clamp only."
+    },
+    {
+      "id": "maskShape.chamferedRect@1",
+      "stage": "SC-1b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sizeMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "chamferMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Size is full width/height; chamfer is equal inset on both sides of each corner. Finite clamp only. Shared analytic kernel with 2x2 coverage."
+    },
+    {
+      "id": "shape2.ellipse@1",
+      "stage": "SC-1b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sizeMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Full width/height and rotation in degrees; zero contour is analytic, signed value is conservative implicit, not exact metric distance. Finite clamp only."
+    },
+    {
+      "id": "maskShape.ellipse@1",
+      "stage": "SC-1b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sizeMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Full width/height and rotation in degrees; zero contour is analytic, signed value is conservative implicit, not exact metric distance. Finite clamp only. Shared analytic kernel with 2x2 coverage."
+    },
+    {
+      "id": "shape2.line@1",
+      "stage": "SC-1b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "lengthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "widthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Round-ended line; lengthMm is centerline length (overall length = length + width), rotation in degrees. Finite clamp only."
+    },
+    {
+      "id": "maskShape.line@1",
+      "stage": "SC-1b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "lengthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "widthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Round-ended line; lengthMm is centerline length (overall length = length + width), rotation in degrees. Finite clamp only. Shared analytic kernel with 2x2 coverage."
+    },
+    {
+      "id": "shape2.arc@1",
+      "stage": "SC-1b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "radiusMm",
+          "type": "U.float"
+        },
+        {
+          "id": "widthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        },
+        {
+          "id": "sweepDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Round-ended arc stroke; radiusMm is centerline radius, widthMm < 2*radiusMm; rotation is central direction, sweep in (0,360] degrees. Distance is implicit at self-overlap. Finite clamp only."
+    },
+    {
+      "id": "maskShape.arc@1",
+      "stage": "SC-1b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "radiusMm",
+          "type": "U.float"
+        },
+        {
+          "id": "widthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        },
+        {
+          "id": "sweepDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Round-ended arc stroke; radiusMm is centerline radius, widthMm < 2*radiusMm; rotation is central direction, sweep in (0,360] degrees. Distance is implicit at self-overlap. Finite clamp only. Shared analytic kernel with 2x2 coverage."
+    },
+    {
+      "id": "shape2.sector@1",
+      "stage": "SC-1b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "radiusMm",
+          "type": "U.float"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        },
+        {
+          "id": "sweepDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Filled circular sector; rotation is central direction, sweep in (0,360] degrees; 360 is a disk. Finite clamp only."
+    },
+    {
+      "id": "maskShape.sector@1",
+      "stage": "SC-1b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "radiusMm",
+          "type": "U.float"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        },
+        {
+          "id": "sweepDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Filled circular sector; rotation is central direction, sweep in (0,360] degrees; 360 is a disk. Finite clamp only. Shared analytic kernel with 2x2 coverage."
+    },
+    {
+      "id": "mask.innerEdge@1",
+      "stage": "SC-1b",
+      "executionClass": "global",
+      "inputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        },
+        {
+          "id": "threshold",
+          "type": "U.float"
+        },
+        {
+          "id": "distanceMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Inside threshold region, distance to opposite-class texel centers <= radius."
+    },
+    {
+      "id": "mask.outerEdge@1",
+      "stage": "SC-1b",
+      "executionClass": "global",
+      "inputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        },
+        {
+          "id": "threshold",
+          "type": "U.float"
+        },
+        {
+          "id": "distanceMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Outside threshold region, distance to opposite-class texel centers <= radius."
+    },
+    {
+      "id": "mask.range@1",
+      "stage": "SC-1b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.float"
+        },
+        {
+          "id": "low",
+          "type": "U.float"
+        },
+        {
+          "id": "high",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Binary inclusive [low,high] range, finite bounds low <= high."
+    },
+    {
+      "id": "mask.blend@1",
+      "stage": "SC-1b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.mask"
+        },
+        {
+          "id": "b",
+          "type": "F.mask"
+        },
+        {
+          "id": "mask",
+          "type": "F.mask"
+        },
+        {
+          "id": "opacity",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Linear interpolation A to B with weight mask * opacity, both normalized."
+    },
+    {
+      "id": "shape2.translate@1",
+      "stage": "SC-2a",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "translationMm",
+          "type": "U.vec2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Rigid translation in metric tile coordinates; inverse query, no raster. Clamp only."
+    },
+    {
+      "id": "shape2.rotate@1",
+      "stage": "SC-2a",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "pivotMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Rotate around explicit metric pivot, positive angle +X toward +Y. Clamp only."
+    },
+    {
+      "id": "shape2.scale@1",
+      "stage": "SC-2a",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "pivotMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "scaleFactor",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Uniform positive scale 0.25..4 around pivot; distance scales too. Clamp only."
+    },
+    {
+      "id": "shape2.mirror@1",
+      "stage": "SC-2a",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "pivotMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Reflect across axis through pivot, axis angle from +X; replaces, does not duplicate. Clamp only."
+    },
+    {
+      "id": "shape2.offset@1",
+      "stage": "SC-2a",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "offsetMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Signed field level shift d-offset. Positive expands; metric exact only where input distance is valid; output quality conservative. Clamp only."
+    },
+    {
+      "id": "shape2.outline@1",
+      "stage": "SC-2a",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "widthMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Centered band abs(d)-width/2; width is total thickness, positive. Metric width only for valid distance. Clamp only."
+    },
+    {
+      "id": "shape2.smoothUnion@1",
+      "stage": "SC-2a",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "S.shape2"
+        },
+        {
+          "id": "b",
+          "type": "S.shape2"
+        },
+        {
+          "id": "blendMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Polynomial smooth min; blend=0 hard boolean, otherwise implicit distance. Clamp only."
+    },
+    {
+      "id": "shape2.smoothIntersection@1",
+      "stage": "SC-2a",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "S.shape2"
+        },
+        {
+          "id": "b",
+          "type": "S.shape2"
+        },
+        {
+          "id": "blendMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Polynomial smooth max; blend=0 hard boolean. Clamp only."
+    },
+    {
+      "id": "shape2.smoothDifference@1",
+      "stage": "SC-2a",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "S.shape2"
+        },
+        {
+          "id": "b",
+          "type": "S.shape2"
+        },
+        {
+          "id": "blendMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Polynomial smooth max of A and -B; blend=0 hard boolean. Clamp only."
+    },
+    {
+      "id": "shape2.invert@1",
+      "stage": "SC-2b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Complement of analytic shape; preserves distance quality. Clamp only."
+    },
+    {
+      "id": "shape2.chamferUnion@1",
+      "stage": "SC-2b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "S.shape2"
+        },
+        {
+          "id": "b",
+          "type": "S.shape2"
+        },
+        {
+          "id": "blendMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Chamfer min of signed fields; zero width hard union; implicit distance. Clamp only."
+    },
+    {
+      "id": "shape2.chamferIntersection@1",
+      "stage": "SC-2b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "S.shape2"
+        },
+        {
+          "id": "b",
+          "type": "S.shape2"
+        },
+        {
+          "id": "blendMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Dual chamfer max; zero width hard intersection; implicit distance. Clamp only."
+    },
+    {
+      "id": "shape2.chamferDifference@1",
+      "stage": "SC-2b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "S.shape2"
+        },
+        {
+          "id": "b",
+          "type": "S.shape2"
+        },
+        {
+          "id": "blendMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Chamfer max of A and -B; zero width hard difference; implicit distance. Clamp only."
+    },
+    {
+      "id": "sdf.redistance@1",
+      "stage": "SC-2b",
+      "executionClass": "global",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        }
+      ],
+      "semantics": "Reinitialize sampled sign region by metric EDT to opposite-class texel centers. Zero is inside; finite sentinel for empty/full. Not analytic/subpixel contour distance."
+    },
+    {
+      "id": "sdf.offset@1",
+      "stage": "SC-2b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        },
+        {
+          "id": "offsetMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        }
+      ],
+      "semantics": "Sampled level shift d-offsetMm. Not exact geometric offset; may need Redistance."
+    },
+    {
+      "id": "sdf.outline@1",
+      "stage": "SC-2b",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        },
+        {
+          "id": "widthMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        }
+      ],
+      "semantics": "Sampled level band abs(d)-widthMm/2. Full width. Not exact geometric outline."
+    },
+    {
+      "id": "array.linear@1",
+      "stage": "SC-3a",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "arrayCount",
+          "type": "U.int"
+        },
+        {
+          "id": "pitchOrExtentMm",
+          "type": "U.float"
+        },
+        {
+          "id": "spacingMode",
+          "type": "U.enum"
+        },
+        {
+          "id": "alignment",
+          "type": "U.enum"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "semantics": "Finite translated shape union along a rotated line. Count 1..128; pitch or first-to-last center span in mm; alignment start/center/end. Clamp only. Instances output shares the immutable direct array descriptor; no raster field."
+    },
+    {
+      "id": "array.rectangular@1",
+      "stage": "SC-3a",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "arrayCounts",
+          "type": "U.ivec2"
+        },
+        {
+          "id": "pitchOrExtentXYMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "spacingMode",
+          "type": "U.enum"
+        },
+        {
+          "id": "alignment",
+          "type": "U.enum"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "semantics": "Finite translated shape union on a rotated rectangular lattice. Total copies <=128; spacing is pitch or center span per axis. Alignment start/center/end. Clamp only. Instances output shares the immutable direct array descriptor; no raster field."
+    },
+    {
+      "id": "array.radial@1",
+      "stage": "SC-3b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "arrayCount",
+          "type": "U.int"
+        },
+        {
+          "id": "pcdMm",
+          "type": "U.float"
+        },
+        {
+          "id": "sourcePivotMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "startAngleDeg",
+          "type": "U.float"
+        },
+        {
+          "id": "sweepDeg",
+          "type": "U.float"
+        },
+        {
+          "id": "orientation",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "semantics": "Finite circular array. Source pivot placed on PCD; full circle excludes duplicate end; partial sweep includes endpoints for count > 1. Fixed/radial/tangential orientation; +X reference. Clamp only. Instances output shares the immutable direct array descriptor; no raster field."
+    },
+    {
+      "id": "array.staggered@1",
+      "stage": "SC-3b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "arrayCounts",
+          "type": "U.ivec2"
+        },
+        {
+          "id": "pitchXYMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "rowShift",
+          "type": "U.float"
+        },
+        {
+          "id": "alignment",
+          "type": "U.enum"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "semantics": "Finite staggered lattice, odd rows shifted by fraction of X pitch (0..1). Alignment uses local placement bounds. Pitch only; total <=128. Clamp only. Instances output shares the immutable direct array descriptor; no raster field."
+    },
+    {
+      "id": "array.concentric@1",
+      "stage": "SC-3b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "arrayCount",
+          "type": "U.int"
+        },
+        {
+          "id": "pcdMm",
+          "type": "U.float"
+        },
+        {
+          "id": "sourcePivotMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "startAngleDeg",
+          "type": "U.float"
+        },
+        {
+          "id": "sweepDeg",
+          "type": "U.float"
+        },
+        {
+          "id": "orientation",
+          "type": "U.enum"
+        },
+        {
+          "id": "ringCount",
+          "type": "U.int"
+        },
+        {
+          "id": "ringPitchMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "semantics": "Finite concentric rings, same count and angles per ring; PCD is first ring diameter, ring pitch is radial step. Total <=128; query budget also applies. Clamp only. Instances output shares the immutable direct array descriptor; no raster field."
+    },
+    {
+      "id": "array.mirror@1",
+      "stage": "SC-3b",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "pivotMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        },
+        {
+          "id": "mirrorAxes",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "semantics": "Union of original and reflections across rotated local X, Y or both axes through pivot. Two or four copies. Clamp only. Instances output shares the immutable direct array descriptor; no raster field."
+    },
+    {
+      "id": "array.border@1",
+      "stage": "SC-3c1",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "arrayCounts",
+          "type": "U.ivec2"
+        },
+        {
+          "id": "spanMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sourcePivotMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "semantics": "Finite rectangular perimeter of pivot positions. Counts per full edge include corners; corners once. Span is center span, not geometry bounds. Rotation affects placement only. Instances output shares the immutable direct array descriptor; no raster field."
+    },
+    {
+      "id": "array.corner@1",
+      "stage": "SC-3c1",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "spanMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sourcePivotMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "semantics": "Four corner placements; same perimeter kernel as Border Array with 2×2 counts. Instances output shares the immutable direct array descriptor; no raster field."
+    },
+    {
+      "id": "array.scatter@1",
+      "stage": "SC-3c1",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "arrayCount",
+          "type": "U.int"
+        },
+        {
+          "id": "spanMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sourcePivotMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "centerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "rotationDeg",
+          "type": "U.float"
+        },
+        {
+          "id": "scatterSeed",
+          "type": "U.int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "semantics": "Uniform seeded scatter of pivot positions inside rotated rectangle. Overlaps permitted. No minimum separation; explicit scatterSeed. Instances output shares the immutable direct array descriptor; no raster field."
+    },
+    {
+      "id": "array.instanceData@2",
+      "stage": "SC-3c2",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        },
+        {
+          "id": "seedOffset",
+          "type": "U.int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "id",
+          "type": "F.id"
+        },
+        {
+          "id": "random",
+          "type": "F.float"
+        },
+        {
+          "id": "localUV",
+          "type": "F.vec2"
+        }
+      ],
+      "semantics": "Center-sampled outermost instance ownership from explicit S.instances2; minimum child field, lower key on ties. ID is exact local integer in F.id; Random and Local UV share owner. Zero outside; Local UV uses source coordinate normalized by tile, may exceed [0,1]. No direct texture encoding for ID."
+    },
+    {
+      "id": "instance.select@1",
+      "stage": "SC-3c1",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "id",
+          "type": "F.id"
+        },
+        {
+          "id": "instanceId",
+          "type": "U.int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "mask",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Select one positive local ID (1..16384) at pixel centers; zero outside."
+    },
+    {
+      "id": "instance.visualize@1",
+      "stage": "SC-3c1",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "id",
+          "type": "F.id"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Deterministic grayscale diagnostic of local ID, background zero; not an ID encoding."
+    },
+    {
+      "id": "array.path@1",
+      "stage": "SC-3c2",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "arrayCount",
+          "type": "U.int"
+        },
+        {
+          "id": "pathStartMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "pathCornerMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "pathEndMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "sourcePivotMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "pathOrientation",
+          "type": "U.enum"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        },
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "semantics": "Open three-point polyline, equally spaced by total arc length; count=1 starts at first point; count>1 includes endpoints. Fixed or tangent orientation (+X follows outgoing segment at corner). Clamp only, both segments nonzero."
+    },
+    {
+      "id": "instance.suppress@1",
+      "stage": "SC-3c2",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        },
+        {
+          "id": "instanceId",
+          "type": "U.int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "semantics": "Remove one existing local key, preserving remaining keys and poses. Missing key or removal of last instance rejected. Chain to remove multiple instances; budgets rechecked."
+    },
+    {
+      "id": "instance.toShape@1",
+      "stage": "SC-3c2",
+      "executionClass": "analytic",
+      "inputs": [
+        {
+          "id": "instances",
+          "type": "S.instances2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "shape",
+          "type": "S.shape2"
+        }
+      ],
+      "semantics": "Explicitly access union geometry of instance descriptor; immutable alias, no rasterization."
+    },
+    {
+      "id": "profile.raised@1",
+      "stage": "SC-4a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        },
+        {
+          "id": "heightMm",
+          "type": "U.float"
+        },
+        {
+          "id": "bevelWidthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "profileMode",
+          "type": "U.enum"
+        },
+        {
+          "id": "allowApproximate",
+          "type": "U.bool"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        },
+        {
+          "id": "feature",
+          "type": "F.mask"
+        },
+        {
+          "id": "edge",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "raised interior cross-section in mm, linear or smoothstep. Zero outside, signed height; feature and bevel masks center-sampled. Exact sampled distance required unless explicitly opted into approximate. Round: elliptical quarter-arc ramp (circular only if width equals height magnitude)."
+    },
+    {
+      "id": "profile.recess@1",
+      "stage": "SC-4a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        },
+        {
+          "id": "heightMm",
+          "type": "U.float"
+        },
+        {
+          "id": "bevelWidthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "profileMode",
+          "type": "U.enum"
+        },
+        {
+          "id": "allowApproximate",
+          "type": "U.bool"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        },
+        {
+          "id": "feature",
+          "type": "F.mask"
+        },
+        {
+          "id": "edge",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "recess interior cross-section in mm, linear or smoothstep. Zero outside, signed height; feature and bevel masks center-sampled. Exact sampled distance required unless explicitly opted into approximate. Round: elliptical quarter-arc ramp."
+    },
+    {
+      "id": "height.fromScalar@1",
+      "stage": "SC-4a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "source",
+          "type": "F.float"
+        },
+        {
+          "id": "amplitudeMm",
+          "type": "U.float"
+        },
+        {
+          "id": "baseMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        }
+      ],
+      "semantics": "Explicit scalar*amplitudeMm+baseMm, signed millimetres."
+    },
+    {
+      "id": "height.add@1",
+      "stage": "SC-4a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.height"
+        },
+        {
+          "id": "b",
+          "type": "F.height"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        }
+      ],
+      "semantics": "Add signed physical heights, no normalization."
+    },
+    {
+      "id": "height.encode@1",
+      "stage": "SC-4a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        },
+        {
+          "id": "minHeightMm",
+          "type": "U.float"
+        },
+        {
+          "id": "maxHeightMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Explicit affine normalized scalar encoding; no silent clamp; existing encoder clipping policy. Range remains in recipe, not standalone PNG."
+    },
+    {
+      "id": "height.normal@1",
+      "stage": "SC-4a",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.normalTS"
+        }
+      ],
+      "semantics": "Physical finite-difference normal with tile spacing and recipe boundary. No second amplitude."
+    },
+    {
+      "id": "profile.vGroove@1",
+      "stage": "SC-4b1",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        },
+        {
+          "id": "heightMm",
+          "type": "U.float"
+        },
+        {
+          "id": "widthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "allowApproximate",
+          "type": "U.bool"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        },
+        {
+          "id": "feature",
+          "type": "F.mask"
+        },
+        {
+          "id": "edge",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Signed contour-centered band, full width in mm. Linear V-shaped recess. Center-sampled feature and transition masks; explicit approximate distance consent required."
+    },
+    {
+      "id": "profile.uGroove@1",
+      "stage": "SC-4b1",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        },
+        {
+          "id": "heightMm",
+          "type": "U.float"
+        },
+        {
+          "id": "widthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "coreFraction",
+          "type": "U.float"
+        },
+        {
+          "id": "allowApproximate",
+          "type": "U.bool"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        },
+        {
+          "id": "feature",
+          "type": "F.mask"
+        },
+        {
+          "id": "edge",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Signed contour-centered band, full width in mm. Smoothstep shoulders, flat core fraction [0,0.95]. Recessed. Center-sampled feature and transition masks; explicit approximate distance consent required."
+    },
+    {
+      "id": "profile.rim@1",
+      "stage": "SC-4b1",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        },
+        {
+          "id": "heightMm",
+          "type": "U.float"
+        },
+        {
+          "id": "widthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "coreFraction",
+          "type": "U.float"
+        },
+        {
+          "id": "allowApproximate",
+          "type": "U.bool"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        },
+        {
+          "id": "feature",
+          "type": "F.mask"
+        },
+        {
+          "id": "edge",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Signed contour-centered band, full width in mm. Smoothstep shoulders, flat core fraction [0,0.95]. Raised. Center-sampled feature and transition masks; explicit approximate distance consent required."
+    },
+    {
+      "id": "profile.countersink@1",
+      "stage": "SC-4b1",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        },
+        {
+          "id": "heightMm",
+          "type": "U.float"
+        },
+        {
+          "id": "bevelWidthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "stepHeightMm",
+          "type": "U.float"
+        },
+        {
+          "id": "shelfWidthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "innerWidthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "allowApproximate",
+          "type": "U.bool"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        },
+        {
+          "id": "feature",
+          "type": "F.mask"
+        },
+        {
+          "id": "edge",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Two finite interior ramps separated by shelf; stepHeightMm <= heightMm. Recessed countersink, not a through hole. Center-sampled feature and transition masks; explicit approximate distance consent required."
+    },
+    {
+      "id": "profile.stepped@1",
+      "stage": "SC-4b1",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        },
+        {
+          "id": "heightMm",
+          "type": "U.float"
+        },
+        {
+          "id": "bevelWidthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "stepHeightMm",
+          "type": "U.float"
+        },
+        {
+          "id": "shelfWidthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "innerWidthMm",
+          "type": "U.float"
+        },
+        {
+          "id": "allowApproximate",
+          "type": "U.bool"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        },
+        {
+          "id": "feature",
+          "type": "F.mask"
+        },
+        {
+          "id": "edge",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Two finite interior ramps separated by shelf; stepHeightMm <= heightMm. Raised two-level relief. Center-sampled feature and transition masks; explicit approximate distance consent required."
+    },
+    {
+      "id": "height.min@1",
+      "stage": "SC-4b1",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.height"
+        },
+        {
+          "id": "b",
+          "type": "F.height"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        }
+      ],
+      "semantics": "Signed lower envelope (minimum)."
+    },
+    {
+      "id": "height.max@1",
+      "stage": "SC-4b1",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.height"
+        },
+        {
+          "id": "b",
+          "type": "F.height"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        }
+      ],
+      "semantics": "Signed upper envelope (maximum)."
+    },
+    {
+      "id": "height.blend@1",
+      "stage": "SC-4b1",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "a",
+          "type": "F.height"
+        },
+        {
+          "id": "b",
+          "type": "F.height"
+        },
+        {
+          "id": "mask",
+          "type": "F.mask"
+        },
+        {
+          "id": "opacity",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        }
+      ],
+      "semantics": "Mask-weighted affine blend of physical heights; no normalization or clamping."
+    },
+    {
+      "id": "profile.custom@1",
+      "stage": "SC-4b2",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        },
+        {
+          "id": "knot0",
+          "type": "U.vec2"
+        },
+        {
+          "id": "knot1",
+          "type": "U.vec2"
+        },
+        {
+          "id": "knot2",
+          "type": "U.vec2"
+        },
+        {
+          "id": "knot3",
+          "type": "U.vec2"
+        },
+        {
+          "id": "knot4",
+          "type": "U.vec2"
+        },
+        {
+          "id": "customInterpolation",
+          "type": "U.enum"
+        },
+        {
+          "id": "allowApproximate",
+          "type": "U.bool"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        },
+        {
+          "id": "feature",
+          "type": "F.mask"
+        },
+        {
+          "id": "edge",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Five strictly ascending signed distance/height knots in mm; exterior endpoint zero, interior hold; linear or smoothstep interpolation; signed physical height, nonzero relief mask and active ramp mask. Explicit approximate distance consent."
+    },
+    {
+      "id": "surface.microstructure@1",
+      "stage": "PSL-1",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "microMode",
+          "type": "U.enum"
+        },
+        {
+          "id": "periodMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "axis",
+          "type": "U.enum"
+        },
+        {
+          "id": "seedOffset",
+          "type": "U.int"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "type": "F.float"
+        }
+      ],
+      "semantics": "Centered metric repeat cell, bounded procedural microstructure; Wrap requires integral periods on both axes; resolution-dependent attenuation of unresolved detail; not BRDF anisotropy."
+    },
+    {
+      "id": "surface.periodicDistance@1",
+      "stage": "PSL-2",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "periodicShape",
+          "type": "U.enum"
+        },
+        {
+          "id": "periodMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "featureSizeMm",
+          "type": "U.vec2"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "sdf",
+          "type": "F.sdf2"
+        }
+      ],
+      "semantics": "Metric full repeat cell XY, bounded neighboring motif queries, sampled implicit distance in mm (negative inside). Non-overlap constraints. Wrap requires integer complete cells. No shape instance expansion."
+    },
+    {
+      "id": "surface.periodicRelief@1",
+      "stage": "PSL-2",
+      "executionClass": "point",
+      "inputs": [
+        {
+          "id": "periodicRelief",
+          "type": "U.enum"
+        },
+        {
+          "id": "periodMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "featureSizeMm",
+          "type": "U.vec2"
+        },
+        {
+          "id": "heightMm",
+          "type": "U.float"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "height",
+          "type": "F.height"
+        },
+        {
+          "id": "feature",
+          "type": "F.mask"
+        },
+        {
+          "id": "opening",
+          "type": "F.mask"
+        }
+      ],
+      "semantics": "Metric continuous sheet or projected mesh profile. Height [0,heightMm], center-sampled feature/opening masks. Opening is not opacity or geometry. Wrap requires integer complete cells."
+    }
+  ]
+}

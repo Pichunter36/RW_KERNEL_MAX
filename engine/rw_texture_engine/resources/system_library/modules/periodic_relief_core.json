@@ -1,0 +1,122 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Metric Periodic Relief Core",
+  "moduleId": "periodic_relief_core",
+  "version": "1.0.0",
+  "contextPolicy": "metricPeriodic",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_periodic_relief_core",
+    "tile": {
+      "defaultSizeMm": [
+        40,
+        40
+      ],
+      "boundary": "wrap"
+    },
+    "parameters": [
+      {
+        "id": "periodicRelief",
+        "type": "U.enum",
+        "default": "sinusoidal",
+        "label": "Motif",
+        "group": "Construction",
+        "values": [
+          "sinusoidal",
+          "trapezoidal",
+          "rib",
+          "bead",
+          "straightKnurl",
+          "diamondKnurl",
+          "expandedMesh",
+          "wovenMesh",
+          "weldedGrid"
+        ]
+      },
+      {
+        "id": "periodMm",
+        "type": "U.vec2",
+        "default": [
+          20,
+          20
+        ],
+        "label": "Full Repeat Cell XY",
+        "group": "Construction",
+        "unit": "mm",
+        "tooltip": "Full rectangular repeat cell; staggered and alternating motifs have subcells. Wrap requires integer cells."
+      },
+      {
+        "id": "featureSizeMm",
+        "type": "U.vec2",
+        "default": [
+          8,
+          8
+        ],
+        "label": "Feature Size / Width XY",
+        "group": "Construction",
+        "unit": "mm",
+        "tooltip": "Full physical spans (circle diameter XY, slot length/width, bar length/width, or profile band widths)."
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 2,
+        "label": "Relief / Depth",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 20,
+        "step": 0.05,
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "relief",
+        "op": "surface.periodicRelief@1",
+        "inputs": {
+          "periodicRelief": {
+            "param": "periodicRelief"
+          },
+          "periodMm": {
+            "param": "periodMm"
+          },
+          "featureSizeMm": {
+            "param": "featureSizeMm"
+          },
+          "heightMm": {
+            "param": "heightMm"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "relief",
+          "port": "height"
+        }
+      },
+      {
+        "id": "feature",
+        "type": "F.mask",
+        "source": {
+          "node": "relief",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "opening",
+        "type": "F.mask",
+        "source": {
+          "node": "relief",
+          "port": "opening"
+        }
+      }
+    ]
+  }
+}

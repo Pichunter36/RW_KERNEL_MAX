@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a13_isogrid_structural_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "aero_isogrid",
+    "revisionSha256": "fa04e03044e8e6d53f3982c5c71b6dc11ed8152c7cc8bd53bccfc599932778f9"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Isogrid Structural Panel",
+    "category": "Aviation Surfaces",
+    "description": "A13 · Three intersecting 60-degree rib families, finite clipped panel. Visual appearance only; not engineering simulation."
+  }
+}

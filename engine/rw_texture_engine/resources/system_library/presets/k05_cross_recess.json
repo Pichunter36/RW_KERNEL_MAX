@@ -1,0 +1,24 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k05_cross_recess",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_cross",
+    "revisionSha256": "87549cdce6824075ee0ca76fadccae763854d00b77608412c11a87f1c8be3ab8"
+  },
+  "tileSizeMm": [
+    20,
+    20
+  ],
+  "defaults": {
+    "radiusMm": 5,
+    "heightMm": 1.6,
+    "driveRadiusMm": 2.8,
+    "driveDepthMm": 0.7
+  },
+  "presentation": {
+    "name": "Cross Recess",
+    "category": "Fasteners",
+    "description": "K05 · Orthogonal rounded cross drive; approximate CSG distance. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "f12_stiffening_bead_sheet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "formed_continuous",
+    "revisionSha256": "d9bf8a3abe12fe89986a2c252a1018ddc0846e1fb63434839b79b629f18c2fb4"
+  },
+  "tileSizeMm": [
+    80,
+    40
+  ],
+  "defaults": {
+    "periodMm": [
+      20,
+      20
+    ],
+    "featureSizeMm": [
+      8,
+      8
+    ],
+    "heightMm": 2,
+    "roughness": 0.42,
+    "periodicRelief": "bead"
+  },
+  "presentation": {
+    "name": "Stiffening Bead Sheet",
+    "category": "Formed & Embossed Sheets",
+    "description": "F12 · Rounded longitudinal stamped bead. Visual surface approximation; dimensions in mm."
+  }
+}

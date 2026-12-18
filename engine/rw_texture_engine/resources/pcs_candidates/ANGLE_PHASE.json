@@ -1,0 +1,144 @@
+{
+  "schema": "rw.texture.recipe/0.4",
+  "domain": "texture2d",
+  "id": "pcs_angle_phase",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "angle",
+      "op": "control.angle@1",
+      "inputs": {
+        "value": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 45
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phase",
+      "op": "control.add.angle@1",
+      "inputs": {
+        "a": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 45
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "angle",
+              "portId": "out"
+            }
+          }
+        },
+        "b": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "correction",
+      "op": "control.sub.angle@1",
+      "inputs": {
+        "a": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 60
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "phase",
+              "portId": "out"
+            }
+          }
+        },
+        "b": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "polygon",
+      "op": "shape2.polygon@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "radiusMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 28
+            }
+          }
+        },
+        "sides": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 5
+            }
+          }
+        },
+        "rotationDeg": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 50
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "correction",
+              "portId": "out"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "polygon",
+        "port": "shape",
+        "conversion": {
+          "policy": "shapeMask@1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "c08_hard_anodized_aluminium",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "conversion_finish",
+    "revisionSha256": "2b06131aea544cbc7e8b6733264d447c0666b6ab89c54be1bb8983fb8a43df3b"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "blast",
+    "periodMm": [
+      0.25,
+      0.25
+    ],
+    "axis": "u",
+    "reliefMm": 0.007,
+    "colorLow": [
+      0.08,
+      0.09,
+      0.075
+    ],
+    "colorHigh": [
+      0.14,
+      0.15,
+      0.12
+    ],
+    "roughLow": 0.45,
+    "roughHigh": 0.58,
+    "metalness": 0.45
+  },
+  "presentation": {
+    "name": "Hard Anodized Aluminium",
+    "category": "Coatings & Treatments",
+    "description": "C08 · Dark hard-anodized appearance; layered optical model deferred. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

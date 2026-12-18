@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createPreviewLightingStore} from '../ui/preview_lighting.js';
+import {createPreviewMaterialStore} from '../ui/preview_materials.js';
+import {createNativeBeautyAppearance} from '../ui/native_beauty_bridge.js';
+import {validateNativeBeautyAppearance} from '../ui/renderer/native_beauty_input.js';
+import {exportProjectAppearance,normalizeProjectAppearance,PROJECT_APPEARANCE_CONTRACT} from '../ui/project_appearance.js';
+import {validateStudioLightPoses,legacyLightingToDocument,studioLightPosesDefault} from '../ui/modules/rw-lighting/index.js';
+const source=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const setPose=(l,index,offsetR,rotationDegXYZ)=>{
+ const poses=l.getLighting().studioLightPoses;
+ poses[index]={offsetR,rotationDegXYZ};l.setLighting({studioLightPoses:poses});
+};
+test('LIGHT-2B: v1/v2 persisted unchanged and v3 appears only after actual pose edit',()=>{
+ const l=createPreviewLightingStore(),m=createPreviewMaterialStore();
+ const old=exportProjectAppearance(m,l,[]);
+ assert.equal(old.contract,PROJECT_APPEARANCE_CONTRACT);
+ assert.equal(Object.hasOwn(old.lighting,'studioLightPoses'),true);
+ const details=l.getLighting().studioLightDetails;details[0].widthScale=1.75;
+ l.setLighting({studioLightDetails:details});
+ const v2=exportProjectAppearance(m,l,[]);
+ assert.equal(v2.contract,PROJECT_APPEARANCE_CONTRACT);
+ assert.equal(Object.hasOwn(v2.lighting,'studioLightPoses'),true);
+ setPose(l,1,[.25,-.5,1],[10,20,-30]);
+ const v3=exportProjectAppearance(m,l,[]);
+ assert.equal(v3.contract,PROJECT_APPEARANCE_CONTRACT);
+ assert.deepEqual(v3.lighting.studioLightPoses[1],{offsetR:[.25,-.5,1],rotationDegXYZ:[10,20,-30]});
+ const l2=createPreviewLightingStore();l2.loadProjectState(normalizeProjectAppearance(v3,[]).lighting);
+ assert.deepEqual(exportProjectAppearance(m,l2,[]),v3);
+ assert.equal(normalizeProjectAppearance(v2,[]).contract,PROJECT_APPEARANCE_CONTRACT);
+ assert.throws(()=>normalizeProjectAppearance({...v2,lighting:{...v2.lighting,unexpected:studioLightPosesDefault()}},[]),/PROJECT_LIGHTING_FIELDS_INVALID/);
+ assert.throws(()=>normalizeProjectAppearance({...v3,lighting:{...v3.lighting,studioLightPoses:undefined}},[]),/RW_LIGHT2B_POSES_INVALID/);
+});
+test('LIGHT-2B: pose is per-light, bounded, immutable through getLighting, preserves presets',()=>{
+ const l=createPreviewLightingStore();const before=l.getLighting().studioLightPoses;
+ before[0].offsetR[0]=2;
+ assert.equal(l.getLighting().studioLightPoses[0].offsetR[0],0);
+ setPose(l,0,[.5,0,0],[0,15,0]);
+ l.setPreset('Soft');
+ assert.equal(l.getLighting().studioLightPoses[0].offsetR[0],.5);
+ const doc=legacyLightingToDocument(l.getLighting());
+ assert.equal(doc.lights[0].studioPose.offsetR[0],.5);
+ assert.equal(doc.lights[1].studioPose,undefined);
+ assert.throws(()=>validateStudioLightPoses([{offsetR:[5,0,0],rotationDegXYZ:[0,0,0]},...studioLightPosesDefault().slice(1)]),/POSE_VALUE_INVALID/);
+});
+test('LIGHT-2B: native transient DTO validates input independent from saved appearance',()=>{
+ const l=createPreviewLightingStore(),m=createPreviewMaterialStore();setPose(l,2,[0,0,-.25],[45,0,0]);
+ const out=createNativeBeautyAppearance(l,m);
+ assert.equal(validateNativeBeautyAppearance(out),out);
+ assert.deepEqual(out.lighting.studioLightPoses[2].rotationDegXYZ,[45,0,0]);
+ out.lighting.studioLightPoses[2].offsetR[0]=Number.POSITIVE_INFINITY;
+ assert.throws(()=>validateNativeBeautyAppearance(out),/LIGHTING_INVALID/);
+});
+test('LIGHT-2B: V5 224 B, same V4 prefix and independent DXR pose after authored rig and rectangle sizes',()=>{
+ const h=source('engine/rw_kernel_gpu/backends/d3d12_raster/rw_raster_backend_abi.h');
+ const rust=source('src-tauri/src/rw_gpu_scene_pod.rs');
+ const dc=source('engine/rw_kernel_gpu/runtime/dcomp/rw_gpu_dcomp_session.cpp');
+ const gpu=source('engine/rw_kernel_gpu/backends/rt_beauty/rt1b_shared_device.h');
+ assert.match(h,/sizeof\(RwRasterBeautyRequestRt6V4\)==152/);
+ assert.match(h,/sizeof\(RwRasterBeautyRequestRt6V5\)==224/);
+ assert.match(h,/offsetof\(RwRasterBeautyRequestRt6V5,poses\)==152/);
+ assert.match(rust,/size_of::<Beauty>\(\)==304/);
+ assert.match(rust,/0x0008061B/);
+ assert.match(dc,/g->beauty\.v11\.v10\.v9\.v8\.v7\.poses\[i\]=p/);
+ assert.match(gpu,/add\(rt6V5->poses,sizeof\(rt6V5->poses\)\)/);
+ assert.match(gpu,/apply_light_poses\(rig,effectiveFrame,poses\)/);
+ const panel=source('ui/modules/rw-lighting/panel.js');
+ assert.match(panel,/positionAxisSliders\(details,name,pose\.offsetR/);
+ assert.match(panel,/input\.type='range'/);
+ assert.match(panel,/input\.min='-3';input\.max='3';input\.step='0\.05'/);
+ assert.match(panel,/input\.addEventListener\('input'/);
+ assert.doesNotMatch(panel,/vec3Row|ROTATION · Local degrees/);
+ assert.match(panel,/Legacy orientation active/);
+ assert.match(panel,/rotationDegXYZ:\[0,0,0\]/);
+
+});

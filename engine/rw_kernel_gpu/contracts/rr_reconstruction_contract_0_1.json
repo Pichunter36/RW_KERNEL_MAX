@@ -1,0 +1,23 @@
+{
+  "contract": "RW_KERNEL_GPU_DLSS_RR_INPUT_0.1",
+  "revision": "RR-1A",
+  "universality": ["editor", "game", "preview", "headless-renderer"],
+  "feature": "sl::kFeatureDLSS_RR",
+  "backendReady": false,
+  "source": "single coherent RT primary frame before RELAX/REBLUR",
+  "quality": {"PERFORMANCE": "eMaxPerformance", "BALANCED": "eBalanced", "QUALITY": "eMaxQuality"},
+  "resolution": "query slDLSSDGetOptimalSettings at fixed output size; do not infer a ratio",
+  "requiredGuides": [
+    "noisy linear HDR", "linear diffuse albedo", "view-dependent specular albedo",
+    "shading normal", "linear roughness", "linear or hardware depth",
+    "dense per-pixel motion including sky and objects", "specular hit distance or specular motion"
+  ],
+  "invariants": [
+    "identical frame token and viewport for set tag/constants/options/evaluate",
+    "consistent sample offset across color guides depth and motion",
+    "no NRD or second TAA/DLAA on RR output",
+    "no arbitrary 65504 motion sentinels",
+    "no silent RR fallback, no fake frame acceptance",
+    "NVIDIA runtime from verified shared RW_PILOT/NVIDIA package"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i18_equipment_mount_plate",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_ports",
+    "revisionSha256": "02a59046366c372ecdc72472f55f7c0b0261564cbbdb63e121121f02965085a9"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "portCounts": [
+      2,
+      2
+    ],
+    "portPitchMm": [
+      120,
+      65
+    ],
+    "portRadiusMm": 8,
+    "detailHeightMm": 2,
+    "headHeightMm": 0.9
+  },
+  "presentation": {
+    "name": "Equipment Mount Plate",
+    "category": "Industrial Panels",
+    "description": "I18 · Four mounting bores on a wider pitch. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

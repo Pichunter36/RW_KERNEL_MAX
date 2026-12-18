@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RW_KERNEL_MAX · Render Viewer</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="render_viewer/viewer.css">
+</head><body>
+<div class="rv-root" id="rv-root">
+ <header class="rv-toolbar" role="toolbar" aria-label="Render Viewer tools">
+  <div class="rv-group" role="group" aria-label="Capture">
+   <button data-icon="rv-capture" id="rv-capture" title="Capture GPU viewport · SDR" aria-label="Capture GPU SDR"></button>
+   <button data-icon="rv-screen" id="rv-screen" title="Capture visible screen · SDR" aria-label="Capture visible screen"></button>
+   <button data-icon="rv-hdr-full" id="rv-hdr-full" title="HDR RAW · Physical FP32 accumulation · Progressive" aria-label="Capture HDR RAW"></button>
+   <button data-icon="rv-hdr-beauty" id="rv-hdr-beauty" title="HDR BEAUTY · Post-RELAX linear FP32, before tonemapping" aria-label="Capture HDR BEAUTY"></button>
+   <button data-icon="rv-hdr" id="rv-hdr-roi" title="Pick GPU HDR ROI · Progressive" aria-label="Pick HDR ROI" disabled></button>
+  </div>
+  <div class="rv-group" role="group" aria-label="Select A and B">
+   <button class="rv-symbol" id="rv-assign-a" title="Assign selected SDR / HDR frame as A" aria-label="Assign image A" disabled>A</button>
+   <button class="rv-symbol" id="rv-assign-b" title="Assign selected SDR / HDR frame as B" aria-label="Assign image B" disabled>B</button>
+  </div>
+  <div class="rv-group" role="group" aria-label="Compare modes">
+   <button data-icon="rv-wipe" title="Wipe" aria-label="Wipe compare" disabled></button>
+   <button data-icon="view-split" title="Split" aria-label="Split compare" disabled></button>
+   <button data-icon="rv-blink" title="Blink" aria-label="Blink compare" disabled></button>
+   <button data-icon="rv-overlay" title="Overlay" aria-label="Overlay compare" disabled></button>
+   <button data-icon="rv-diff" title="Display-space SDR difference (HDR uses tone-mapped preview; not EXR FP32 difference)" aria-label="Display-space difference compare" disabled></button>
+  </div>
+  <div class="rv-group" role="group" aria-label="Image navigation">
+   <button data-icon="rv-fit" title="Fit image" aria-label="Fit image" disabled></button>
+   <button data-icon="rv-one" title="Preview 1:1" aria-label="Preview 1:1" disabled></button>
+  </div>
+  <div class="rv-group rv-file-group" role="group" aria-label="Image files">
+   <button data-icon="rv-import" id="rv-import" title="Import PNG / JPEG / WebP" aria-label="Import image"></button>
+   <button data-icon="rv-copy" id="rv-copy" title="Copy PNG · HDR uses display preview" aria-label="Copy image" disabled></button>
+   <button data-icon="rv-save" id="rv-save" title="Save original image · HDR exports EXR" aria-label="Save image" disabled></button>
+  </div>
+  <div class="rv-group rv-utilities" role="group" aria-label="Viewer panels">
+   <button data-icon="rv-scope" id="rv-inspector-toggle" title="Toggle Inspector / Image Scopes" aria-label="Toggle Inspector and Scopes" aria-pressed="false"></button>
+   <button data-icon="rv-history" id="rv-history-toggle" title="Toggle History" aria-label="Toggle History" aria-pressed="true"></button>
+  </div>
+ </header>
+ <div class="rv-workspace">
+  <main class="rv-canvas" aria-label="Render image canvas">
+   <canvas class="rv-image-canvas" id="rv-final-live-canvas" aria-label="Live final render preview" hidden></canvas>
+   <div id="rv-final-live-bar" class="rv-final-live-bar" hidden role="status"><span id="rv-final-live-label">QUEUED</span><progress id="rv-final-live-progress" max="1" value="0" aria-label="Final render progress"></progress><button type="button" id="rv-final-live-cancel" disabled>CANCEL</button></div>
+   <canvas class="rv-image-canvas" id="rv-image-canvas" aria-label="Render canvas · wheel zoom · middle drag pan" hidden></canvas><img class="rv-image" id="rv-image" alt="Captured render" hidden><div class="rv-empty-state" id="rv-empty-state"><span class="rv-empty-icon" data-empty-icon="rv-viewer" aria-hidden="true"></span><strong>RENDER VIEWER</strong><span>Capture the live GPU viewport or import an image</span><small>Capturing does not create another GPU renderer</small></div>
+  </main>
+  <aside class="rv-inspector" id="rv-inspector" aria-label="Render Viewer Inspector" hidden>
+   <div class="rv-inspector-header">INSPECTOR</div>
+   <div class="rv-property"><span>Source</span><strong>RW08 · MAIN</strong></div>
+   <div class="rv-property"><span>Capture</span><strong id="rv-source">—</strong></div>
+   <div class="rv-property"><span>Resolution</span><strong id="rv-dimensions">—</strong></div><div class="rv-property"><span>Compare</span><strong id="rv-compare-state">—</strong></div>
+   <div class="rv-scope-section" id="rv-final-metadata" hidden>
+    <div class="rv-inspector-header">FINAL · RENDER METADATA</div>
+    <div id="rv-final-metadata-rows"></div>
+   </div>
+   <div class="rv-scope-section" id="rv-sdr-scope-section">
+    <div class="rv-inspector-header">SDR PIXEL / ROI</div>
+    <div class="rv-property"><span>Pixel</span><strong id="rv-pixel-pos">—</strong></div>
+    <div class="rv-property"><span>RGBA8</span><strong id="rv-pixel-rgba">—</strong></div>
+    <div class="rv-property"><span>ROI</span><strong id="rv-sdr-stat">—</strong></div>
+    <canvas id="rv-sdr-histogram" class="rv-histogram" width="218" height="66" aria-label="SDR luminance histogram"></canvas>
+    <div class="rv-property"><span>Size</span><span class="rv-roi-sizes"><button data-roi-size="64" aria-pressed="false">64</button><button data-roi-size="128" aria-pressed="true">128</button><button data-roi-size="256" aria-pressed="false">256</button></span></div>
+    <div class="rv-scope-hint">SDR · display-encoded RGBA8. Hover to inspect; click to pin.</div>
+   </div>
+   <div class="rv-scope-section">
+    <div class="rv-inspector-header">HDR · EXR / LIVE ROI</div>
+    <div class="rv-exposure" id="rv-hdr-exposure-row"><span>HDR preview exposure (EV)</span><input type="range" id="rv-hdr-exposure" min="-8" max="8" step="0.5" value="0" disabled aria-label="HDR preview exposure"><strong id="rv-hdr-exposure-value">0.0 EV</strong></div>
+    <div class="rv-property"><span>State</span><strong id="rv-hdr-status">Not captured</strong></div>
+    <div class="rv-property"><span>Range</span><strong id="rv-hdr-range">—</strong></div>
+    <div class="rv-property"><span>p95 / p99</span><strong id="rv-hdr-percentiles">—</strong></div>
+    <div class="rv-property"><span>Nonfinite / &gt;1</span><strong id="rv-hdr-invalid">—</strong></div>
+    <div class="rv-property"><span>Source</span><strong id="rv-hdr-source">—</strong></div>
+    <canvas id="rv-hdr-histogram" class="rv-histogram" width="218" height="66" aria-label="Log2 scene-linear HDR histogram"></canvas>
+    <div class="rv-scope-hint">HDR ROI 64/128/256 or Full internal DXR frame · real scene-linear FP32. Exposure affects preview only, never EXR.</div>
+    <div class="rv-property"><span>EXR Pixel</span><strong id="rv-full-pixel">—</strong></div>
+    <div class="rv-scope-hint">With HDR EXR selected, click its tone-mapped preview to read the exact FP32 pixel. Display preview uses ACES-fitted sRGB; original EXR remains linear. A/B compares SDR display previews with the same EV for HDR sources; Difference is not FP32 HDR difference. Matching dimensions do not guarantee camera/time registration.</div>
+    <button id="rv-export-exr" class="rv-export-exr" disabled>EXPORT ROI EXR</button>
+   </div>
+  </aside>
+ </div>
+ <section class="rv-history" id="rv-history" aria-label="Render History">
+  <div class="rv-history-label">HISTORY <span id="rv-history-count">0</span></div>
+  <div class="rv-history-strip" id="rv-history-strip"><div class="rv-history-empty">No captured frames</div></div>
+ </section>
+ <footer class="rv-status"><span id="rv-status">VIEW-0A · WINDOW READY</span><span class="rv-status-right" id="rv-status-right">NO IMAGE · — × — · SDR</span></footer>
+<div id="rv-thumb-menu" class="rv-thumb-menu" role="menu" aria-label="Snapshot actions" hidden>
+ <button type="button" role="menuitem" data-action="select">Open</button>
+ <button type="button" role="menuitem" data-action="a">Set as A</button>
+ <button type="button" role="menuitem" data-action="b">Set as B</button>
+ <button type="button" role="menuitem" data-action="copy">Copy PNG</button>
+ <button type="button" role="menuitem" data-action="save">Save PNG</button>
+ <div class="rv-menu-separator" role="separator"></div>
+ <button type="button" role="menuitem" data-action="delete" class="rv-danger">Delete…</button>
+ <div class="rv-menu-confirm" id="rv-delete-confirm" hidden><span>Delete this image?</span><button type="button" id="rv-confirm-delete">Delete</button><button type="button" id="rv-cancel-delete">Cancel</button></div>
+</div>
+<input type="file" id="rv-file" accept="image/png,image/jpeg,image/webp" hidden>
+</div>
+<script type="module" src="render_viewer/main.js"></script>
+</body></html>

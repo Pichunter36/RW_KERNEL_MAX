@@ -1,0 +1,26 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "j05_weld_bead",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "joint_bead",
+    "revisionSha256": "1aff61f95ccc781140cfda290ebd040793bd0643dbe343c9fead93adca4f1576"
+  },
+  "tileSizeMm": [
+    60,
+    24
+  ],
+  "defaults": {
+    "lengthMm": 46,
+    "widthMm": 5,
+    "heightMm": 1.4,
+    "bevelMm": 2.5,
+    "profileMode": "round",
+    "featureRoughness": 0.53
+  },
+  "presentation": {
+    "name": "Weld Bead",
+    "category": "Joints, Seams & Seals",
+    "description": "J05 · Continuous rounded crown. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

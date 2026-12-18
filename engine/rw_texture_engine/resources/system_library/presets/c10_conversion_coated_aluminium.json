@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "c10_conversion_coated_aluminium",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "conversion_finish",
+    "revisionSha256": "2b06131aea544cbc7e8b6733264d447c0666b6ab89c54be1bb8983fb8a43df3b"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "rolled",
+    "periodMm": [
+      1,
+      0.5
+    ],
+    "axis": "u",
+    "reliefMm": 0.002,
+    "colorLow": [
+      0.4,
+      0.3,
+      0.13
+    ],
+    "colorHigh": [
+      0.57,
+      0.48,
+      0.25
+    ],
+    "roughLow": 0.33,
+    "roughHigh": 0.48,
+    "metalness": 0.7
+  },
+  "presentation": {
+    "name": "Conversion Coated Aluminium",
+    "category": "Coatings & Treatments",
+    "description": "C10 · Golden conversion finish approximation; not chromate chemistry. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

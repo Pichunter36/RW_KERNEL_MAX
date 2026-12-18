@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m05_satin_metal",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_directional",
+    "revisionSha256": "918f1d140488ee056d54f48cb318d8eff78a0e9bcd4ecfcad7ac7ff866908254"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "satin",
+    "periodMm": [
+      1,
+      0.25
+    ],
+    "axis": "u",
+    "reliefMm": 0.003,
+    "colorLow": [
+      0.48,
+      0.5,
+      0.53
+    ],
+    "colorHigh": [
+      0.6,
+      0.62,
+      0.65
+    ],
+    "roughLow": 0.36,
+    "roughHigh": 0.45,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Satin Metal",
+    "category": "Metals & Machining",
+    "description": "M05 · Broad low-contrast satin grain. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

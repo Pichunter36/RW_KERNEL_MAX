@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "viewport-settings",
+  "description": "WINDOWS-1: detached Viewport and Render Settings. One read-only control mirror of the main editor, no GPU or document authority.",
+  "windows": [
+    "viewport-settings"
+  ],
+  "permissions": [
+    "core:default",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:event:allow-emit-to"
+  ]
+}

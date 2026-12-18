@@ -1,0 +1,115 @@
+html,body{margin:0;height:100%;overflow:hidden}
+
+/* Global quiet industrial scrollbars: thin, square, muted. */
+*{scrollbar-width:thin;scrollbar-color:var(--rw-border-strong,#55575a) var(--rw-bg-panel,#222326)}
+*::-webkit-scrollbar{width:6px;height:6px}
+*::-webkit-scrollbar-track{background:var(--rw-bg-panel,#222326)}
+*::-webkit-scrollbar-thumb{background:var(--rw-border-strong,#55575a);border-radius:0;border:0}
+*::-webkit-scrollbar-corner{background:var(--rw-bg-panel,#222326)}
+.app{height:100dvh;display:grid;grid-template-rows:58px minmax(0,1fr) 25px}
+.topbar{display:flex;align-items:center;border-bottom:1px solid var(--rw-line);background:var(--rw-panel);min-width:0}
+.brand{width:250px;flex:none;display:flex;align-items:center;gap:9px;padding:8px 12px;border-right:1px solid var(--rw-line)}
+.brand img{width:38px;height:38px;object-fit:contain}.brand strong{font-size:13px;letter-spacing:.4px}.brand small{display:block;font-size:10px;color:var(--rw-dim);margin-top:5px}
+.project{display:flex;align-items:center;gap:12px;padding:0 17px;min-width:0;flex:1}.subtle{color:var(--rw-dim);font-size:10px;letter-spacing:.3px}
+.top-actions{display:flex;align-items:center;height:100%;padding:0 10px;gap:4px}.top-actions button{height:29px;width:29px;padding:0}.divider-v{height:19px;width:1px;background:var(--rw-line);margin:0 4px}
+.workspace{display:grid;grid-template-columns:var(--left,280px) 5px minmax(240px,1fr) 5px var(--right,302px);min-height:0;overflow:hidden}
+.left{display:grid;grid-template-rows:var(--asset,32%) 5px var(--create,135px) 5px minmax(90px,1fr);min-height:0;overflow:hidden}
+.pane{background:var(--rw-panel);min-height:0;display:flex;flex-direction:column;overflow:hidden}.pane-head{height:33px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 11px;color:var(--rw-dim);font-size:10px;font-weight:600;letter-spacing:1px;border-bottom:1px solid var(--rw-line)}.pane-head button{font-size:18px}
+.splitter{background:var(--rw-line);z-index:4}.splitter:hover,.splitter.dragging{background:var(--rw-active)}.splitter.vertical{cursor:col-resize}.splitter.horizontal{cursor:row-resize}
+.asset-tabs,.tree-tabs,.inspector-tabs{display:flex;flex:none;border-bottom:1px solid var(--rw-line)}.asset-tabs button,.tree-tabs button,.inspector-tabs button{height:30px;flex:1;font-size:10px;color:var(--rw-dim);letter-spacing:.4px;min-width:0}.asset-tabs button.active,.tree-tabs button.active,.inspector-tabs button.active{color:var(--rw-text);border-bottom:2px solid var(--rw-active)}
+.asset-list{padding:13px;overflow:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px}.asset-tile{width:88px;display:flex;flex-direction:column;font-size:10px;gap:5px}.asset-preview{display:grid;place-items:center;height:68px;background:var(--rw-raised);color:var(--rw-dim);font-size:28px}.placeholder{color:var(--rw-low);font-size:11px;line-height:1.7;width:100%;padding-top:8px}
+.create-grid{padding:11px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.create-grid button{min-width:0;padding:8px 2px;font-size:9px;color:var(--rw-dim)}.glyph{font-size:22px;display:block;color:var(--rw-text);margin-bottom:7px}
+.tree{flex:1;min-height:0;overflow:auto;padding:8px 0}.hidden{display:none!important}.tree-row{width:100%;height:28px;display:flex;align-items:center;gap:8px;padding:0 11px;text-align:left;white-space:nowrap;font-size:11px}.tree-row.selected{background:var(--rw-selected);border-left:2px solid var(--rw-active);padding-left:9px}.tree-row .item-icon{color:var(--rw-dim)}.tree-row .tree-name{flex:1;overflow:hidden;text-overflow:ellipsis}.tree-row .eye{width:23px;color:var(--rw-dim);padding:2px}.tree-row .eye:hover{color:var(--rw-text)}.tree-row .uid{color:var(--rw-low);font-size:9px}.pane-foot{height:24px;flex:none;padding:6px 11px;border-top:1px solid var(--rw-line);font-size:10px;color:var(--rw-dim)}
+.center{display:flex;flex-direction:column;min-width:0;min-height:0}.toolbar{height:38px;flex:none;display:flex;align-items:center;background:var(--rw-raised);border-bottom:1px solid var(--rw-line);gap:12px;padding:0 8px}.tool-group{display:flex;gap:2px;padding-right:10px;border-right:1px solid var(--rw-line)}.tool{height:29px;min-width:29px;padding:0 6px;font-size:13px}.tool.active{background:var(--rw-selected);border-bottom:2px solid var(--rw-active-hi)}.toolbar-right{display:flex;align-items:center;gap:8px;margin-left:auto}.toolbar-right button{padding:6px;font-size:10px}
+.icon-button{display:grid;place-items:center}.icon-button svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.8;fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}.tool.icon-button svg{width:16px;height:16px}
+.viewport{position:relative;flex:1;min-height:0;background:#191a1c;overflow:hidden}.viewport > #view-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.viewport-tag{position:absolute;top:14px;left:14px;font-size:10px;color:var(--rw-dim);pointer-events:none}.viewport-tag span{color:var(--rw-low)}.viewport-help{position:absolute;bottom:12px;left:14px;color:var(--rw-low);font-size:10px;pointer-events:none}
+.shelf{height:37px;flex:none;display:flex;align-items:center;padding:0 12px;gap:16px;background:var(--rw-panel);border-top:1px solid var(--rw-line);color:var(--rw-dim);font-size:10px;letter-spacing:.6px}.shelf button{margin-left:auto;font-size:18px;color:var(--rw-dim)}.shelf.collapsed{height:23px}.shelf.collapsed .subtle{display:none}.right{border-left:0}
+.inspector-tabs button{font-size:9px}.inspector{overflow:auto;flex:1;padding:12px}.inspector h3{font-size:11px;margin:12px 0;color:var(--rw-dim);font-weight:600;letter-spacing:.8px}.inspector .obj-name{font-size:15px;margin:4px 0 10px}.field{display:grid;grid-template-columns:70px 1fr;align-items:center;min-height:31px;gap:8px}.field label{font-size:11px;color:var(--rw-dim)}.field input{width:100%;min-width:0;height:25px;background:var(--rw-raised);border:1px solid var(--rw-line);padding:0 7px;font-variant-numeric:tabular-nums}.inspector .section-line{height:1px;background:var(--rw-line);margin:12px 0}.kv{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--rw-line);font-size:11px}.kv span:first-child{color:var(--rw-dim)}.inspector-action{height:28px;margin:8px 5px 4px 0;background:var(--rw-raised);padding:0 10px;font-size:10px}.inspector-action.danger{color:var(--rw-error)}
+.status{background:var(--rw-panel);display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rw-line);padding:0 10px;font-size:10px;color:var(--rw-dim)}.status-right{display:flex;gap:22px}
+@media(max-width:1170px){.workspace{grid-template-columns:220px 5px minmax(200px,1fr) 5px 250px}.brand{width:220px}.viewport-tag span{display:none}}
+
+/* Professional compact toolbar: no native scrollbar; compact arrow scroller when compressed. */
+.toolbar{overflow:hidden;position:relative;gap:0;padding:0 4px}
+.toolbar-scroll{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;padding:0 4px}
+.toolbar-scroll::-webkit-scrollbar{display:none}
+.toolbar-scroll .tool-group,.toolbar-scroll .toolbar-right{flex-shrink:0}
+.toolbar-scroll-button{width:18px;min-width:18px;height:38px;display:grid;place-items:center;align-self:stretch;background:transparent;border:0;color:var(--rw-dim);padding:0}
+.toolbar-scroll-button:hover,.toolbar-scroll-button:focus-visible{background:var(--rw-raised);color:var(--rw-text)}
+.toolbar-scroll-button svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.toolbar-scroll-button.is-disabled{opacity:.28;pointer-events:none}
+.toolbar-scroll-button[data-scroll-dir="left"]{border-right:1px solid var(--rw-line)}
+.toolbar-scroll-button[data-scroll-dir="right"]{border-left:1px solid var(--rw-line)}
+/* Dedicated editor interaction overlays */
+.rw-context-menu{position:absolute;z-index:40;width:180px;padding:4px;background:#242528;border:1px solid #484a4e;box-shadow:0 8px 24px #0009;pointer-events:auto}.rw-context-item{display:flex;justify-content:space-between;align-items:center;width:100%;height:29px;text-align:left;padding:0 9px;font-size:11px}.rw-context-item:hover{background:#383136}.rw-context-item small{color:#86898c}.rw-selection-rect{position:absolute;z-index:8;pointer-events:none;border:1px solid #b8c2cb;background:#8298b52b;display:none}
+
+/* S2.1: explicit SVG color swatches; no browser-native select or color popup */
+.display-swatches{display:flex;flex-wrap:wrap;gap:3px;align-items:center;padding:4px 0}.display-swatch{width:25px;height:25px;display:grid;place-items:center;padding:2px;border:1px solid var(--rw-line);background:var(--rw-raised)}.display-swatch svg{width:18px;height:18px}.display-swatch:hover{border-color:var(--rw-active-hi)}
+
+/* Orientation Navigator replaces the S2.4 view switcher and passive SVG. */
+/* S3.1: provider-registered Create palette and non-blocking unavailable-type indicators */
+.create-type-icon{width:23px;height:23px;display:block;margin:0 auto 7px;stroke:var(--rw-text);stroke-width:1.35;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.create-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;gap:1px}
+.missing-provider-mark{display:inline-block;margin-left:5px;color:#b68b6c;font-weight:700;font-size:10px}
+.provider-warning{padding:9px 10px;margin:8px 0;border-left:2px solid #ae795b;background:rgba(154,110,75,.10);font-size:10px;color:#c4b0a3;line-height:1.55}
+
+/* S3.2: provider runtime diagnostics. Compact, keyboard accessible SVG toggles. */
+.rw-provider-list{margin-top:14px;border-top:1px solid var(--rw-line);padding-top:6px}
+.rw-provider-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rw-line);gap:8px}
+.rw-provider-name{min-width:0;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.rw-provider-name strong{font-size:11px;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.rw-provider-name small{font-size:9px;color:var(--rw-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rw-provider-toggle{flex:none;width:27px;height:25px;border:1px solid var(--rw-line);display:grid;place-items:center;background:var(--rw-raised);opacity:.8}
+.rw-provider-toggle svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none}
+.rw-provider-toggle[aria-pressed="false"]{opacity:.45}
+.rw-provider-toggle:hover{opacity:1;border-color:var(--rw-active)}
+
+
+/* RC18: Wry owns DXR underneath the SAME transparent WebView2 visual. */
+html.rw-wry-native { background:transparent !important; }
+.rw-wry-native .viewport { background:transparent !important; }
+.rw-wry-native .viewport > #view-canvas { background:transparent !important; }
+
+/* RW08 I5-HF3: same transparent WebView composition as validated RC18.
+   The native DComp swapchain, not a retained WebGL framebuffer, owns 3D pixels. */
+html.rw08-native-viewport { background:transparent !important; }
+.rw08-native-viewport .viewport { background:transparent !important; }
+.rw08-native-viewport .viewport > #view-canvas { background:transparent !important; }
+
+/* RC18-P19: native DXR render-quality control. */
+#wry-dxr-quality{min-width:80px;white-space:nowrap;font-size:10px;letter-spacing:.04em}
+
+/* Orientation Navigator 1.2: quiet labels anchored to the existing XYZ hub.
+ * Satellite center = axis hub: -60 + 196/2 = 38px. Transparent hit region
+ * uses thin transparent spokes, not a full-size pointer-blocking rectangle. */
+.rw-orientation-navigator {position:absolute;right:44px;bottom:36px;width:76px;height:76px;
+ z-index:20;pointer-events:none;overflow:visible}
+.rw-orientation-trigger {display:block;position:absolute;inset:0;width:76px;height:76px;
+ padding:0;margin:0;background:transparent;border:0;color:inherit;cursor:default;
+ pointer-events:auto;outline-offset:1px;opacity:.78}
+/* Higher specificity than tokens.css button:hover, so first hover never draws a square. */
+.rw-orientation-trigger:hover,.rw-orientation-trigger:focus-visible,.rw-orientation-trigger:active {
+ background:transparent;border:0;box-shadow:none;opacity:1}
+.rw-orientation-trigger:focus-visible {outline:2px solid var(--rw-focus);outline-offset:-2px}
+.rw-orientation-trigger .rw-axis-indicator {position:static;width:76px;height:76px;
+ display:block;opacity:1;pointer-events:none}
+.rw-orientation-satellite {position:absolute;left:-60px;top:-60px;width:196px;height:196px;
+ pointer-events:none;overflow:visible;background:transparent}
+.rw-orientation-bridge {position:absolute;z-index:0;display:block;height:18px;background:transparent;
+ pointer-events:auto;transform-origin:center center}
+.rw-orientation-satellite[hidden] {display:none!important}
+.rw-orientation-target {position:absolute;z-index:1;transform:translate(-50%,-50%);
+ min-width:33px;height:23px;padding:0 4px;border:0;border-radius:0;
+ background:transparent;color:rgba(178,188,198,.82);
+ font:500 9px/23px system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;
+ text-align:center;cursor:pointer;pointer-events:auto;box-shadow:none;
+ text-shadow:0 1px 4px rgba(13,17,22,.8)}
+.rw-orientation-target:hover,.rw-orientation-target:focus-visible {
+ color:rgba(233,238,243,.98);background:rgba(96,106,118,.19);outline:none}
+.rw-orientation-target.is-opposite {font-weight:600;color:rgba(203,211,219,.91)}
+
+/* RC81-HF1: compact native render benchmark in status bar, no toolbar noise. */
+.status-right{align-items:center;gap:12px}
+.native-fps-benchmark{background:transparent;color:var(--rw-dim);border:1px solid var(--rw-line);border-radius:3px;font:inherit;font-size:10px;letter-spacing:.02em;padding:2px 7px;cursor:pointer}
+.native-fps-benchmark:not(:disabled):hover{color:var(--rw-text);border-color:var(--rw-muted)}
+.native-fps-benchmark:disabled{opacity:.42;cursor:default}
+#fps{font-variant-numeric:tabular-nums;white-space:nowrap}

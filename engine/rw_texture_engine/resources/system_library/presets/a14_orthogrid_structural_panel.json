@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a14_orthogrid_structural_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "aero_orthogrid",
+    "revisionSha256": "9ff7ecbea44eac9fd58029c38b2a94fdbcfccffa0e86146a3ee3d6501cae4bef"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Orthogrid Structural Panel",
+    "category": "Aviation Surfaces",
+    "description": "A14 · Orthogonal raised ribs bounded by the panel. Visual appearance only; not engineering simulation."
+  }
+}

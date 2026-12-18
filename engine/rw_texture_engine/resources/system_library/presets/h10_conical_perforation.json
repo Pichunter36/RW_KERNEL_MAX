@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "h10_conical_perforation",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "conical_perforation",
+    "revisionSha256": "8039ba6688e6992d7f795ae96c00633f7369fb9045015c0a929cc137ddc44685"
+  },
+  "tileSizeMm": [
+    48,
+    48
+  ],
+  "defaults": {
+    "periodMm": [
+      12,
+      12
+    ],
+    "featureSizeMm": [
+      5,
+      5
+    ],
+    "heightMm": 1.5,
+    "roughness": 0.42,
+    "periodicShape": "circle",
+    "bevelMm": 1.3
+  },
+  "presentation": {
+    "name": "Conical Perforation",
+    "category": "Perforated Metal & Mesh",
+    "description": "H10 · Throat mask separate from offset conical mouth relief. Visual surface approximation; dimensions in mm."
+  }
+}

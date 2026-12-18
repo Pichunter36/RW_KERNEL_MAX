@@ -1,0 +1,38 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a02_painted_aircraft_skin",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "coating_finish",
+    "revisionSha256": "b623043259b3db9d1222341e271ec8794577a41bb5059430d6778522fbab7b10"
+  },
+  "tileSizeMm": [
+    20,
+    20
+  ],
+  "defaults": {
+    "microMode": "flat",
+    "periodMm": [
+      2,
+      2
+    ],
+    "reliefMm": 0,
+    "colorLow": [
+      0.72,
+      0.75,
+      0.77
+    ],
+    "colorHigh": [
+      0.75,
+      0.78,
+      0.8
+    ],
+    "roughLow": 0.28,
+    "roughHigh": 0.32
+  },
+  "presentation": {
+    "name": "Painted Aircraft Skin",
+    "category": "Aviation Surfaces",
+    "description": "A02 · Clean smooth dielectric paint. Visual appearance only; not engineering simulation."
+  }
+}

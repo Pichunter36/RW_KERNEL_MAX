@@ -1,0 +1,220 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "mirror_corner_panel",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "position",
+      "type": "U.vec2",
+      "default": [
+        30,
+        16
+      ],
+      "label": "Source Center",
+      "group": "Array",
+      "unit": "mm"
+    },
+    {
+      "id": "length",
+      "type": "U.float",
+      "default": 14,
+      "label": "Slot Length",
+      "group": "Array",
+      "min": 6,
+      "max": 22,
+      "unit": "mm"
+    },
+    {
+      "id": "angle",
+      "type": "U.float",
+      "default": 35,
+      "label": "Slot Angle",
+      "group": "Array",
+      "min": -180,
+      "max": 180,
+      "unit": "deg"
+    },
+    {
+      "id": "axes",
+      "type": "U.enum",
+      "default": "both",
+      "label": "Reflection Axes",
+      "group": "Array",
+      "values": [
+        "x",
+        "y",
+        "both"
+      ]
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.roundedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            92,
+            52
+          ]
+        },
+        "cornerRadiusMm": {
+          "value": 4
+        }
+      }
+    },
+    {
+      "id": "hole",
+      "op": "shape2.slot@1",
+      "inputs": {
+        "centerMm": {
+          "param": "position"
+        },
+        "lengthMm": {
+          "param": "length"
+        },
+        "widthMm": {
+          "value": 4
+        },
+        "rotationDeg": {
+          "param": "angle"
+        }
+      }
+    },
+    {
+      "id": "array",
+      "op": "array.mirror@1",
+      "inputs": {
+        "shape": {
+          "node": "hole",
+          "port": "shape"
+        },
+        "pivotMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "rotationDeg": {
+          "value": 0
+        },
+        "mirrorAxes": {
+          "param": "axes"
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "array",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "mask",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "cut",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "mask",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "mask",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Mirror Array · Corner Panel",
+    "description": "One off-center capsule mirrored about both local axes, then subtracted from the panel. Change the source once to update every corner.",
+    "category": "Hard-Surface Components",
+    "nodePositions": {
+      "panel": [
+        0,
+        0
+      ],
+      "hole": [
+        220,
+        0
+      ],
+      "array": [
+        440,
+        0
+      ],
+      "cut": [
+        660,
+        0
+      ],
+      "mask": [
+        0,
+        180
+      ],
+      "color": [
+        220,
+        180
+      ]
+    }
+  }
+}

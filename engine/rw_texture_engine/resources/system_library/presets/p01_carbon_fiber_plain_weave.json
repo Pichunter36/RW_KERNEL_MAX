@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p01_carbon_fiber_plain_weave",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fiber_finish",
+    "revisionSha256": "425000af2861e9c774367c3d7e18193155c2e85e97379816ff748c1b3854b7e6"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "weavePlain",
+    "periodMm": [
+      2,
+      2
+    ],
+    "axis": "u",
+    "reliefMm": 0.025,
+    "colorLow": [
+      0.018,
+      0.02,
+      0.023
+    ],
+    "colorHigh": [
+      0.055,
+      0.06,
+      0.065
+    ],
+    "roughLow": 0.26,
+    "roughHigh": 0.42,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Carbon Fiber — Plain Weave",
+    "category": "Composites & Polymers",
+    "description": "P01 · Two-by-two full repeat cell with alternating warp and weft crowns. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k11_lockbolt",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_collar",
+    "revisionSha256": "d6bb85eb1006f4a446e06613c8cddf9f3251f9ac1901dc651925d00e04de66dd"
+  },
+  "tileSizeMm": [
+    24,
+    24
+  ],
+  "defaults": {
+    "radiusMm": 6.5,
+    "heightMm": 2.8,
+    "bevelMm": 0.8,
+    "pinRadiusMm": 2.8,
+    "collarDepthMm": 0.5
+  },
+  "presentation": {
+    "name": "Lockbolt",
+    "category": "Fasteners",
+    "description": "K11 · Projected collar and pin boundary, no thread or actual locking mechanism. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

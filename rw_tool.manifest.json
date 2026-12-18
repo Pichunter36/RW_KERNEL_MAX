@@ -1,0 +1,28 @@
+{
+  "documentType": "RW_TOOL",
+  "schemaVersion": "0.4",
+  "toolId": "rw_kernel_max",
+  "displayName": "RW_KERNEL MAX",
+  "version": "0.7.0-dev.17",
+  "description": "Universal modular game-asset construction editor on RW_KERNEL",
+  "capabilities": [
+    "MANAGED_WORKSPACE",
+    "RESOURCE_PROVIDER"
+  ],
+  "launch": {
+    "strategy": "MANAGED_PROCESS",
+    "entry": "bin/RW_KERNEL_MAX.exe"
+  },
+  "managed": {
+    "contractVersion": "0.3"
+  },
+  "session": {
+    "contractVersion": "0.1"
+  },
+  "domain": {
+    "id": "rw_kernel_max",
+    "folder": "kernel_max",
+    "schema": "RW_KERNEL_MAX_DOMAIN_0.1"
+  },
+  "icon": "rw_kernel_icon.png"
+}

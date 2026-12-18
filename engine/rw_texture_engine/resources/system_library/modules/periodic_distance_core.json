@@ -1,0 +1,93 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Metric Periodic Distance Core",
+  "moduleId": "periodic_distance_core",
+  "version": "1.0.0",
+  "contextPolicy": "metricPeriodic",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_periodic_distance_core",
+    "tile": {
+      "defaultSizeMm": [
+        40,
+        40
+      ],
+      "boundary": "wrap"
+    },
+    "parameters": [
+      {
+        "id": "periodicShape",
+        "type": "U.enum",
+        "default": "circle",
+        "label": "Motif",
+        "group": "Construction",
+        "values": [
+          "circle",
+          "rectangle",
+          "diamond",
+          "hexagon",
+          "capsule",
+          "circleStaggered",
+          "capsuleStaggered",
+          "treadSingle",
+          "treadTwo",
+          "treadFive"
+        ]
+      },
+      {
+        "id": "periodMm",
+        "type": "U.vec2",
+        "default": [
+          10,
+          10
+        ],
+        "label": "Full Repeat Cell XY",
+        "group": "Construction",
+        "unit": "mm",
+        "tooltip": "Full rectangular repeat cell; staggered and alternating motifs have subcells. Wrap requires integer cells."
+      },
+      {
+        "id": "featureSizeMm",
+        "type": "U.vec2",
+        "default": [
+          4,
+          4
+        ],
+        "label": "Feature Size / Width XY",
+        "group": "Construction",
+        "unit": "mm",
+        "tooltip": "Full physical spans (circle diameter XY, slot length/width, bar length/width, or profile band widths)."
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "lattice",
+        "op": "surface.periodicDistance@1",
+        "inputs": {
+          "periodicShape": {
+            "param": "periodicShape"
+          },
+          "periodMm": {
+            "param": "periodMm"
+          },
+          "featureSizeMm": {
+            "param": "featureSizeMm"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "distance",
+        "type": "F.sdf2",
+        "source": {
+          "node": "lattice",
+          "port": "sdf"
+        }
+      }
+    ]
+  }
+}

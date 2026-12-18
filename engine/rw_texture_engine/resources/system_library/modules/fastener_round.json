@@ -1,0 +1,159 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Round Head Core",
+  "moduleId": "fastener_round",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_fastener_round",
+    "tile": {
+      "defaultSizeMm": [
+        24,
+        24
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          0
+        ],
+        "label": "Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "radiusMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Head Radius",
+        "group": "Dimensions",
+        "min": 0.5,
+        "max": 60,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 2,
+        "label": "Relief Height",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "bevelMm",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Shoulder Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 10,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "profileMode",
+        "type": "U.enum",
+        "default": "smooth",
+        "label": "Cross-section",
+        "group": "Physical Profile",
+        "values": [
+          "linear",
+          "smooth",
+          "round"
+        ]
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "outer",
+        "op": "shape2.circle@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "radiusMm": {
+            "param": "radiusMm"
+          }
+        }
+      },
+      {
+        "id": "headDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "outer",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "body",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "headDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "heightMm"
+          },
+          "bevelWidthMm": {
+            "param": "bevelMm"
+          },
+          "profileMode": {
+            "param": "profileMode"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "outer",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "body",
+          "port": "height"
+        }
+      },
+      {
+        "id": "feature",
+        "type": "F.mask",
+        "source": {
+          "node": "body",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "edge",
+        "type": "F.mask",
+        "source": {
+          "node": "body",
+          "port": "edge"
+        }
+      }
+    ]
+  }
+}

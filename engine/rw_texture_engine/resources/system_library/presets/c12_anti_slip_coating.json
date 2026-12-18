@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "c12_anti_slip_coating",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "coating_finish",
+    "revisionSha256": "b623043259b3db9d1222341e271ec8794577a41bb5059430d6778522fbab7b10"
+  },
+  "tileSizeMm": [
+    16,
+    16
+  ],
+  "defaults": {
+    "microMode": "grit",
+    "periodMm": [
+      1,
+      1
+    ],
+    "axis": "u",
+    "reliefMm": 0.09,
+    "colorLow": [
+      0.06,
+      0.065,
+      0.07
+    ],
+    "colorHigh": [
+      0.13,
+      0.14,
+      0.15
+    ],
+    "roughLow": 0.72,
+    "roughHigh": 0.9,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Anti-Slip Coating",
+    "category": "Coatings & Treatments",
+    "description": "C12 · Coarse abrasive grit, no slip-resistance calculation. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

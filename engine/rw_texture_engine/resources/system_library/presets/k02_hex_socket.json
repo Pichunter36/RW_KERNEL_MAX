@@ -1,0 +1,24 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k02_hex_socket",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_socket",
+    "revisionSha256": "e9399946b1bb0e739bdbe57f5ab775dc6be2bb536ec770007c0e48e911926c6b"
+  },
+  "tileSizeMm": [
+    24,
+    24
+  ],
+  "defaults": {
+    "radiusMm": 6,
+    "heightMm": 2.4,
+    "driveRadiusMm": 2.5,
+    "driveDepthMm": 1.1
+  },
+  "presentation": {
+    "name": "Hex Socket",
+    "category": "Fasteners",
+    "description": "K02 · Cylindrical socket head, hex drive recess. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

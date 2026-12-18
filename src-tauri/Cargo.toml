@@ -1,0 +1,48 @@
+[package]
+name = "rw_kernel_max"
+default-run = "RW_KERNEL_MAX"
+autobins = false
+version = "0.7.0-dev.17"
+build = "build.rs"
+edition = "2021"
+
+[build-dependencies]
+cc = "=1.11.0"
+tauri-build = { version = "2", features = [] }
+
+[features]
+# Kept off for the production Tauri executable; allows a shared document core
+# to be compiled in a small standalone bridge crate without the Tauri runtime.
+bridge-no-tauri = []
+# RC16 opt-in: production EXE can supervise the separately validated Win32
+# DirectComposition host WITHOUT constructing a competing Tauri WebView.
+native-composition-launch = []
+# RC17 opt-in: WebView2 and DXR share an in-process DComp tree and Rust Document.
+native-composition-inprocess = []
+# RC18: reserved for the patched Wry backend; not enabled by a marker alone.
+native-composition-wry = ["dep:wry"]
+
+[dependencies]
+tauri = { version = "2", features = [] }
+# Unifies the `rw-native-composition` feature into patched Wry when RC18 is compiled.
+wry = { version = "=0.57.1", optional = true, default-features = false, features = ["rw-native-composition"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "=0.10.9"
+rw_kernel = { path = "../engine/rw_kernel", version = "=0.7.0-dev.17" }
+rw_kernel_gpu = { path = "../engine/rw_kernel_gpu", version = "=0.7.0-dev.17" }
+rw_texture_compiler = { path = "../engine/rw_texture_compiler", version = "=0.1.0-alpha.1" }
+rw_texture_engine = { path = "../engine/rw_texture_engine", version = "=0.1.0-alpha.1" }
+rw_material_system = { path = "../engine/rw_material_system", version = "=1.0.0-alpha.1" }
+rw_render_contracts = { path = "../sdk/rw_render_contracts_0_8/rust", version = "=0.8.0-alpha.1" }
+rw-pilot-client = { path = "../sdk/rw-pilot-client", version = "=0.2.2" }
+
+[[bin]]
+name = "RW_KERNEL_MAX"
+path = "src/main.rs"
+
+# RC15: isolated authoritative document sidecar for the validated
+# DirectComposition host. The existing Tauri EXE remains a separate bin.
+[[bin]]
+name = "RW_KERNEL_DOCUMENT_BRIDGE"
+path = "src/document_bridge_main.rs"

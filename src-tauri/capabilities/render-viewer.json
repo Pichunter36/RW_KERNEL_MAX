@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "render-viewer",
+  "description": "VIEW-0A isolated Render Viewer presentation window. No filesystem, clipboard or window creation permissions.",
+  "windows": ["render-viewer"],
+  "permissions": ["core:default"]
+}

@@ -1,0 +1,194 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "rounded_slot_panel",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "panelSize",
+      "type": "U.vec2",
+      "default": [
+        80,
+        60
+      ],
+      "label": "Panel Size",
+      "group": "Geometry",
+      "unit": "mm"
+    },
+    {
+      "id": "cornerRadius",
+      "type": "U.float",
+      "default": 8,
+      "label": "Corner Radius",
+      "group": "Geometry",
+      "unit": "mm"
+    },
+    {
+      "id": "slotLength",
+      "type": "U.float",
+      "default": 40,
+      "label": "Slot Length",
+      "group": "Geometry",
+      "unit": "mm"
+    },
+    {
+      "id": "slotWidth",
+      "type": "U.float",
+      "default": 10,
+      "label": "Slot Width",
+      "group": "Geometry",
+      "unit": "mm"
+    },
+    {
+      "id": "slotAngle",
+      "type": "U.float",
+      "default": 0,
+      "label": "Slot Angle",
+      "group": "Geometry",
+      "unit": "deg"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.roundedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "param": "panelSize"
+        },
+        "cornerRadiusMm": {
+          "param": "cornerRadius"
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.slot@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "lengthMm": {
+          "param": "slotLength"
+        },
+        "widthMm": {
+          "param": "slotWidth"
+        },
+        "rotationDeg": {
+          "param": "slotAngle"
+        }
+      }
+    },
+    {
+      "id": "cutout",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "cut",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "coverage",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "cutout",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "coverage",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.03,
+            0.03,
+            0.03
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "coverage",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Rounded Panel + Slot",
+    "description": "Metric rounded rectangle with a rotated capsule cutout. Shape Difference and linked color/mask outputs.",
+    "category": "Fundamentals",
+    "nodePositions": {
+      "panel": [
+        0,
+        0
+      ],
+      "cut": [
+        0,
+        200
+      ],
+      "cutout": [
+        220,
+        100
+      ],
+      "coverage": [
+        440,
+        100
+      ],
+      "color": [
+        660,
+        100
+      ]
+    }
+  }
+}

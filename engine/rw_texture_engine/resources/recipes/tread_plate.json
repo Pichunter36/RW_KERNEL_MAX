@@ -1,0 +1,399 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "tread_plate",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "wrap"
+  },
+  "parameters": [
+    {
+      "id": "threshold",
+      "type": "U.float",
+      "default": 1.15,
+      "label": "Stud threshold",
+      "min": 1,
+      "max": 1.65
+    },
+    {
+      "id": "colorLow",
+      "type": "U.color3",
+      "default": [
+        0.27,
+        0.29,
+        0.31
+      ],
+      "label": "Dark · linear RGB"
+    },
+    {
+      "id": "colorHigh",
+      "type": "U.color3",
+      "default": [
+        0.55,
+        0.58,
+        0.61
+      ],
+      "label": "Light · linear RGB"
+    },
+    {
+      "id": "roughLow",
+      "type": "U.float",
+      "default": 0.44,
+      "label": "Roughness low",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "roughHigh",
+      "type": "U.float",
+      "default": 0.28,
+      "label": "Roughness high",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "reliefMm",
+      "type": "U.float",
+      "default": 0.8,
+      "label": "Relief",
+      "min": 0,
+      "max": 5,
+      "unit": "mm"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "uv",
+      "op": "coord.uv@1",
+      "inputs": {}
+    },
+    {
+      "id": "diamondUUV",
+      "op": "coord.transform@1",
+      "inputs": {
+        "uv": {
+          "node": "uv",
+          "port": "out"
+        },
+        "scale": {
+          "value": [
+            4,
+            4
+          ]
+        },
+        "rotationRad": {
+          "value": 0
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "pivot": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "diamondU",
+      "op": "pattern.gradient@1",
+      "inputs": {
+        "uv": {
+          "node": "diamondUUV",
+          "port": "out"
+        },
+        "mode": {
+          "value": "triangle"
+        },
+        "axis": {
+          "value": "u"
+        }
+      }
+    },
+    {
+      "id": "diamondVUV",
+      "op": "coord.transform@1",
+      "inputs": {
+        "uv": {
+          "node": "uv",
+          "port": "out"
+        },
+        "scale": {
+          "value": [
+            4,
+            4
+          ]
+        },
+        "rotationRad": {
+          "value": 0
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "pivot": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "diamondV",
+      "op": "pattern.gradient@1",
+      "inputs": {
+        "uv": {
+          "node": "diamondVUV",
+          "port": "out"
+        },
+        "mode": {
+          "value": "triangle"
+        },
+        "axis": {
+          "value": "v"
+        }
+      }
+    },
+    {
+      "id": "diamond",
+      "op": "math.add@1",
+      "inputs": {
+        "a": {
+          "node": "diamondU",
+          "port": "out"
+        },
+        "b": {
+          "node": "diamondV",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "studs",
+      "op": "math.smoothstep@1",
+      "inputs": {
+        "x": {
+          "node": "diamond",
+          "port": "out"
+        },
+        "low": {
+          "param": "threshold"
+        },
+        "high": {
+          "value": 1.8
+        }
+      }
+    },
+    {
+      "id": "heightSafe",
+      "op": "math.clamp@1",
+      "inputs": {
+        "x": {
+          "node": "studs",
+          "port": "out"
+        },
+        "low": {
+          "value": 0
+        },
+        "high": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "colorLow",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorLow"
+        }
+      }
+    },
+    {
+      "id": "colorHigh",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorHigh"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "color.mix@1",
+      "inputs": {
+        "a": {
+          "node": "colorLow",
+          "port": "out"
+        },
+        "b": {
+          "node": "colorHigh",
+          "port": "out"
+        },
+        "t": {
+          "node": "heightSafe",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "roughLow",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "param": "roughLow"
+        }
+      }
+    },
+    {
+      "id": "roughHigh",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "param": "roughHigh"
+        }
+      }
+    },
+    {
+      "id": "rough",
+      "op": "math.mix@1",
+      "inputs": {
+        "a": {
+          "node": "roughLow",
+          "port": "out"
+        },
+        "b": {
+          "node": "roughHigh",
+          "port": "out"
+        },
+        "t": {
+          "node": "heightSafe",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "roughSafe",
+      "op": "math.clamp@1",
+      "inputs": {
+        "x": {
+          "node": "rough",
+          "port": "out"
+        },
+        "low": {
+          "value": 0
+        },
+        "high": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "normal",
+      "op": "normal.fromHeight@1",
+      "inputs": {
+        "height": {
+          "node": "heightSafe",
+          "port": "out"
+        },
+        "amplitudeMm": {
+          "param": "reliefMm"
+        },
+        "boundary": {
+          "value": "wrap"
+        }
+      }
+    },
+    {
+      "id": "metal",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "studs_fromScalar",
+      "op": "mask.fromScalar@1",
+      "inputs": {
+        "source": {
+          "node": "studs",
+          "port": "out"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "source": {
+        "node": "color",
+        "port": "out"
+      },
+      "encoding": "srgb8.rgb"
+    },
+    {
+      "id": "roughness",
+      "semantic": "roughness",
+      "source": {
+        "node": "roughSafe",
+        "port": "out"
+      },
+      "encoding": "data8.r"
+    },
+    {
+      "id": "height",
+      "semantic": "height",
+      "source": {
+        "node": "heightSafe",
+        "port": "out"
+      },
+      "encoding": "data16.r"
+    },
+    {
+      "id": "normal",
+      "semantic": "normalTS",
+      "source": {
+        "node": "normal",
+        "port": "out"
+      },
+      "encoding": "normal8.rgb"
+    },
+    {
+      "id": "metalness",
+      "semantic": "metalness",
+      "source": {
+        "node": "metal",
+        "port": "out"
+      },
+      "encoding": "data8.r"
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "source": {
+        "node": "studs_fromScalar",
+        "port": "out"
+      },
+      "encoding": "data8.r"
+    }
+  ],
+  "presentation": {
+    "name": "Diamond Tread Plate",
+    "category": "Metals",
+    "description": "Repeated diamond studs (4 x 4); not alternating raised bars. Tile size controls pitch. Baked relief only."
+  }
+}

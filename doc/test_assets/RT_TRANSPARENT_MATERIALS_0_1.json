@@ -1,0 +1,83 @@
+{
+  "contract": "RW_RT_TRANSPARENT_QA_MATERIALS_0.1",
+  "status": "QA_SPEC_ONLY_NOT_RENDERABLE_IN_S20F90",
+  "unit": "meters",
+  "disclaimer": "Requires future versioned transmission/IOR material contract; not a preview PBR builtin or GPU-supported implementation.",
+  "cases": [
+    {
+      "id": "glass-clear",
+      "label": "Clear Glass",
+      "baseColor": [
+        0.98,
+        0.99,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.02,
+      "transmission": 1,
+      "ior": 1.5,
+      "thicknessMM": 6,
+      "expected": "refraction,fresnel,double interfaces"
+    },
+    {
+      "id": "glass-tinted",
+      "label": "Tinted Glass",
+      "baseColor": [
+        0.42,
+        0.68,
+        0.84
+      ],
+      "metallic": 0,
+      "roughness": 0.06,
+      "transmission": 0.91,
+      "ior": 1.5,
+      "thicknessMM": 12,
+      "expected": "absorption vs thickness"
+    },
+    {
+      "id": "acrylic-clear",
+      "label": "Acrylic",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.11,
+      "transmission": 0.95,
+      "ior": 1.49,
+      "thicknessMM": 8,
+      "expected": "edge Fresnel/clear transparency"
+    },
+    {
+      "id": "glass-thin",
+      "label": "Thin-walled Glass",
+      "baseColor": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.04,
+      "transmission": 1,
+      "ior": 1.5,
+      "thinWalled": true,
+      "expected": "single sheet, no false thick refraction"
+    },
+    {
+      "id": "glass-frosted",
+      "label": "Frosted Transmission",
+      "baseColor": [
+        0.95,
+        0.97,
+        1
+      ],
+      "metallic": 0,
+      "roughness": 0.48,
+      "transmission": 0.85,
+      "ior": 1.48,
+      "thicknessMM": 5,
+      "expected": "noisy rough refraction and denoising"
+    }
+  ]
+}

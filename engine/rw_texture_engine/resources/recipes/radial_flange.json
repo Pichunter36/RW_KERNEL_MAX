@@ -1,0 +1,225 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "radial_flange",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "count",
+      "type": "U.int",
+      "default": 8,
+      "label": "Hole Count",
+      "group": "Array",
+      "min": 1,
+      "max": 24
+    },
+    {
+      "id": "pcd",
+      "type": "U.float",
+      "default": 60,
+      "label": "Pitch Circle Diameter",
+      "group": "Array",
+      "min": 42,
+      "max": 74,
+      "unit": "mm"
+    },
+    {
+      "id": "holeRadius",
+      "type": "U.float",
+      "default": 3,
+      "label": "Hole Radius",
+      "group": "Array",
+      "min": 1,
+      "max": 6,
+      "unit": "mm"
+    },
+    {
+      "id": "startAngle",
+      "type": "U.float",
+      "default": 0,
+      "label": "Start Angle",
+      "group": "Array",
+      "min": 0,
+      "max": 360,
+      "unit": "deg"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.ring@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "outerRadiusMm": {
+          "value": 43
+        },
+        "innerRadiusMm": {
+          "value": 16
+        }
+      }
+    },
+    {
+      "id": "hole",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "radiusMm": {
+          "param": "holeRadius"
+        }
+      }
+    },
+    {
+      "id": "array",
+      "op": "array.radial@1",
+      "inputs": {
+        "shape": {
+          "node": "hole",
+          "port": "shape"
+        },
+        "arrayCount": {
+          "param": "count"
+        },
+        "pcdMm": {
+          "param": "pcd"
+        },
+        "sourcePivotMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "startAngleDeg": {
+          "param": "startAngle"
+        },
+        "sweepDeg": {
+          "value": 360
+        },
+        "orientation": {
+          "value": "fixed"
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "array",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "mask",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "cut",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "mask",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "mask",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Radial Array · Circular Flange",
+    "description": "Annular flange silhouette with a full-circle bolt-hole array. PCD is the diameter through hole centers; not mesh geometry.",
+    "category": "Hard-Surface Components",
+    "nodePositions": {
+      "panel": [
+        0,
+        0
+      ],
+      "hole": [
+        220,
+        0
+      ],
+      "array": [
+        440,
+        0
+      ],
+      "cut": [
+        660,
+        0
+      ],
+      "mask": [
+        0,
+        180
+      ],
+      "color": [
+        220,
+        180
+      ]
+    }
+  }
+}

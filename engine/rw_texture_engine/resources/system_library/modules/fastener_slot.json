@@ -1,0 +1,351 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Slotted Drive Core",
+  "moduleId": "fastener_slot",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_fastener_slot",
+    "tile": {
+      "defaultSizeMm": [
+        24,
+        24
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          0
+        ],
+        "label": "Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "radiusMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Head Radius",
+        "group": "Dimensions",
+        "min": 4,
+        "max": 60,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "rotationDeg",
+        "type": "U.float",
+        "default": 0,
+        "label": "Rotation",
+        "group": "Placement",
+        "min": -360,
+        "max": 360,
+        "step": 1,
+        "unit": "deg"
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 2,
+        "label": "Relief Height",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "bevelMm",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Shoulder Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 10,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "profileMode",
+        "type": "U.enum",
+        "default": "smooth",
+        "label": "Cross-section",
+        "group": "Physical Profile",
+        "values": [
+          "linear",
+          "smooth",
+          "round"
+        ]
+      },
+      {
+        "id": "driveRadiusMm",
+        "type": "U.float",
+        "default": 2.5,
+        "label": "Drive Envelope Radius",
+        "group": "Dimensions",
+        "min": 0.25,
+        "max": 3,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "driveDepthMm",
+        "type": "U.float",
+        "default": 0.8,
+        "label": "Drive Recess Depth",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 2,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "driveBevelMm",
+        "type": "U.float",
+        "default": 0.2,
+        "label": "Drive Edge Transition",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 1,
+        "step": 0.05,
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "outer",
+        "op": "shape2.circle@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "radiusMm": {
+            "param": "radiusMm"
+          }
+        }
+      },
+      {
+        "id": "headDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "outer",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "body",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "headDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "heightMm"
+          },
+          "bevelWidthMm": {
+            "param": "bevelMm"
+          },
+          "profileMode": {
+            "param": "profileMode"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "localDrive",
+        "op": "shape2.slot@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "lengthMm": {
+            "value": 2
+          },
+          "widthMm": {
+            "value": 0.42
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "driveScale",
+        "op": "shape2.scale@1",
+        "inputs": {
+          "shape": {
+            "node": "localDrive",
+            "port": "shape"
+          },
+          "pivotMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "scaleFactor": {
+            "param": "driveRadiusMm"
+          }
+        }
+      },
+      {
+        "id": "driveRotate",
+        "op": "shape2.rotate@1",
+        "inputs": {
+          "shape": {
+            "node": "driveScale",
+            "port": "shape"
+          },
+          "pivotMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "rotationDeg": {
+            "param": "rotationDeg"
+          }
+        }
+      },
+      {
+        "id": "drive",
+        "op": "shape2.translate@1",
+        "inputs": {
+          "shape": {
+            "node": "driveRotate",
+            "port": "shape"
+          },
+          "translationMm": {
+            "param": "center"
+          }
+        }
+      },
+      {
+        "id": "driveDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "drive",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "detail",
+        "op": "profile.recess@1",
+        "inputs": {
+          "sdf": {
+            "node": "driveDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "driveDepthMm"
+          },
+          "bevelWidthMm": {
+            "param": "driveBevelMm"
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "combined",
+        "op": "height.add@1",
+        "inputs": {
+          "a": {
+            "node": "body",
+            "port": "height"
+          },
+          "b": {
+            "node": "detail",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "edges",
+        "op": "mask.union@1",
+        "inputs": {
+          "a": {
+            "node": "body",
+            "port": "edge"
+          },
+          "b": {
+            "node": "detail",
+            "port": "edge"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "outer",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "combined",
+          "port": "height"
+        }
+      },
+      {
+        "id": "feature",
+        "type": "F.mask",
+        "source": {
+          "node": "body",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "edge",
+        "type": "F.mask",
+        "source": {
+          "node": "edges",
+          "port": "out"
+        }
+      },
+      {
+        "id": "driveShape",
+        "type": "S.shape2",
+        "source": {
+          "node": "drive",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "detailMask",
+        "type": "F.mask",
+        "source": {
+          "node": "detail",
+          "port": "feature"
+        }
+      }
+    ]
+  }
+}

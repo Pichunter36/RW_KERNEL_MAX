@@ -1,0 +1,209 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "rectangular_perforation",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "diameterRadius",
+      "type": "U.float",
+      "default": 3,
+      "label": "Hole Radius",
+      "min": 1,
+      "max": 8,
+      "group": "Array",
+      "unit": "mm"
+    },
+    {
+      "id": "pitch",
+      "type": "U.vec2",
+      "default": [
+        16,
+        12
+      ],
+      "label": "Pitch X / Y",
+      "group": "Array",
+      "unit": "mm"
+    },
+    {
+      "id": "counts",
+      "type": "U.ivec2",
+      "default": [
+        5,
+        4
+      ],
+      "label": "Count X / Y",
+      "group": "Array",
+      "tooltip": "Each axis 1\u2013128; total <=128 and native work budget applies."
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.roundedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            92,
+            52
+          ]
+        },
+        "cornerRadiusMm": {
+          "value": 4
+        }
+      }
+    },
+    {
+      "id": "hole",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "radiusMm": {
+          "param": "diameterRadius"
+        }
+      }
+    },
+    {
+      "id": "array",
+      "op": "array.rectangular@1",
+      "inputs": {
+        "shape": {
+          "node": "hole",
+          "port": "shape"
+        },
+        "arrayCounts": {
+          "param": "counts"
+        },
+        "pitchOrExtentXYMm": {
+          "param": "pitch"
+        },
+        "spacingMode": {
+          "value": "pitch"
+        },
+        "alignment": {
+          "value": "center"
+        },
+        "rotationDeg": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "array",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "mask",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "cut",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "mask",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "mask",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Rectangular Array \u00b7 Perforation",
+    "description": "Finite rectangular array of circles. Count X/Y and pitch control placement; clipped by a rounded plate. No UV repeat or bitmap transform.",
+    "category": "Industrial Patterns",
+    "nodePositions": {
+      "panel": [
+        0,
+        0
+      ],
+      "hole": [
+        220,
+        0
+      ],
+      "array": [
+        440,
+        0
+      ],
+      "cut": [
+        660,
+        0
+      ],
+      "mask": [
+        0,
+        180
+      ],
+      "color": [
+        220,
+        180
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k13_washer",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "annular_profile",
+    "revisionSha256": "b834eb66a8e2e84378592b9ab14fe49353cf06773afbb01969237edce07a6ce4"
+  },
+  "tileSizeMm": [
+    24,
+    24
+  ],
+  "defaults": {
+    "radiusMm": 7,
+    "innerRadiusMm": 3.5,
+    "heightMm": 0.6,
+    "bevelMm": 0.3
+  },
+  "presentation": {
+    "name": "Washer",
+    "category": "Fasteners",
+    "description": "K13 · Annular face, central opening mask. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

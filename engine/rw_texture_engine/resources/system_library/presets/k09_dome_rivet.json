@@ -1,0 +1,24 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k09_dome_rivet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_round",
+    "revisionSha256": "b8a9fd86c743d504ed74578e992b9977b743274b16edbe2d6bd52d70b3986c0b"
+  },
+  "tileSizeMm": [
+    20,
+    20
+  ],
+  "defaults": {
+    "radiusMm": 4.5,
+    "heightMm": 1.8,
+    "bevelMm": 4.5,
+    "profileMode": "round"
+  },
+  "presentation": {
+    "name": "Dome Rivet",
+    "category": "Fasteners",
+    "description": "K09 · Round crown and broad shoulder. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

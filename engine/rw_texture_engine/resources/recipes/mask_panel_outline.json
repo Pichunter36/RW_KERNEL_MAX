@@ -1,0 +1,127 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "mask_panel_outline",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      80
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "edgeRadius",
+      "type": "U.float",
+      "default": 2,
+      "label": "Edge Radius",
+      "min": 0,
+      "max": 10,
+      "unit": "mm",
+      "group": "Geometry"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "maskShape.roundedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            70,
+            50
+          ]
+        },
+        "cornerRadiusMm": {
+          "value": 8
+        }
+      }
+    },
+    {
+      "id": "outline",
+      "op": "mask.outline@1",
+      "inputs": {
+        "mask": {
+          "node": "panel",
+          "port": "mask"
+        },
+        "threshold": {
+          "value": 0.5
+        },
+        "distanceMm": {
+          "param": "edgeRadius"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "outline",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "outline",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Mask Panel Outline",
+    "description": "Direct rounded rectangle mask and metric two-sided raster outline. Demonstrates threshold and outline width.",
+    "category": "Fundamentals",
+    "nodePositions": {
+      "panel": [
+        0,
+        80
+      ],
+      "outline": [
+        220,
+        80
+      ],
+      "color": [
+        440,
+        80
+      ]
+    }
+  }
+}

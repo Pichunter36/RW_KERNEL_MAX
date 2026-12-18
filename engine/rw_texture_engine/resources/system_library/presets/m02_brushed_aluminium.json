@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m02_brushed_aluminium",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_directional",
+    "revisionSha256": "918f1d140488ee056d54f48cb318d8eff78a0e9bcd4ecfcad7ac7ff866908254"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "brushed",
+    "periodMm": [
+      4,
+      0.125
+    ],
+    "axis": "u",
+    "reliefMm": 0.006,
+    "colorLow": [
+      0.56,
+      0.6,
+      0.64
+    ],
+    "colorHigh": [
+      0.79,
+      0.82,
+      0.85
+    ],
+    "roughLow": 0.26,
+    "roughHigh": 0.39,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Brushed Aluminium",
+    "category": "Metals & Machining",
+    "description": "M02 · Long directional brush grain. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

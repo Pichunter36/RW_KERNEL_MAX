@@ -1,0 +1,26 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "j09_riveted_seam",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "joint_riveted_seam",
+    "revisionSha256": "2894ade41bc5b25b6edacfb99b95e395942835d64d0a4cbd2b0e6b247a987794"
+  },
+  "tileSizeMm": [
+    100,
+    24
+  ],
+  "defaults": {
+    "count": 8,
+    "pitchMm": 12,
+    "radiusMm": 4,
+    "heightMm": 1.5,
+    "bevelMm": 4,
+    "profileMode": "round"
+  },
+  "presentation": {
+    "name": "Riveted Seam",
+    "category": "Joints, Seams & Seals",
+    "description": "J09 · Round rivet crowns and a recessed straight seam; separate masks. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

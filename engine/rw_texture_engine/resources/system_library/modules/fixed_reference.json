@@ -1,0 +1,49 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Fixed 20 mm Reference",
+  "moduleId": "fixed_reference",
+  "version": "1.0.0",
+  "contextPolicy": "fixedDomain",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_fixed_reference",
+    "tile": {
+      "defaultSizeMm": [
+        20,
+        20
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "gauge",
+        "op": "shape2.circle@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "radiusMm": {
+            "value": 5
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "gauge",
+          "port": "shape"
+        }
+      }
+    ]
+  }
+}

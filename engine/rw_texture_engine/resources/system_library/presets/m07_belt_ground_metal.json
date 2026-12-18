@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m07_belt_ground_metal",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_directional",
+    "revisionSha256": "918f1d140488ee056d54f48cb318d8eff78a0e9bcd4ecfcad7ac7ff866908254"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "ground",
+    "periodMm": [
+      4,
+      0.25
+    ],
+    "axis": "u",
+    "reliefMm": 0.012,
+    "colorLow": [
+      0.43,
+      0.45,
+      0.47
+    ],
+    "colorHigh": [
+      0.68,
+      0.7,
+      0.73
+    ],
+    "roughLow": 0.32,
+    "roughHigh": 0.52,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Belt Ground Metal",
+    "category": "Metals & Machining",
+    "description": "M07 · Deep directional abrasive marks. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

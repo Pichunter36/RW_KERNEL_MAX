@@ -1,0 +1,186 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Lap Step Core",
+  "moduleId": "joint_lap",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_joint_lap",
+    "tile": {
+      "defaultSizeMm": [
+        100,
+        40
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          20
+        ],
+        "label": "Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "sizeMm",
+        "type": "U.vec2",
+        "default": [
+          130,
+          40
+        ],
+        "label": "Lap Strip Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "rotationDeg",
+        "type": "U.float",
+        "default": 0,
+        "label": "Rotation",
+        "group": "Placement",
+        "min": -360,
+        "max": 360,
+        "step": 1,
+        "unit": "deg"
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 1,
+        "label": "Step Height",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "bevelMm",
+        "type": "U.float",
+        "default": 0.5,
+        "label": "Edge Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 20,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "profileMode",
+        "type": "U.enum",
+        "default": "smooth",
+        "label": "Cross-section",
+        "group": "Physical Profile",
+        "values": [
+          "linear",
+          "smooth",
+          "round"
+        ]
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "rect",
+        "op": "shape2.rectangle@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "sizeMm": {
+            "param": "sizeMm"
+          }
+        }
+      },
+      {
+        "id": "rectRotated",
+        "op": "shape2.rotate@1",
+        "inputs": {
+          "shape": {
+            "node": "rect",
+            "port": "shape"
+          },
+          "pivotMm": {
+            "param": "center"
+          },
+          "rotationDeg": {
+            "param": "rotationDeg"
+          }
+        }
+      },
+      {
+        "id": "distance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "rectRotated",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "section",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "distance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "heightMm"
+          },
+          "bevelWidthMm": {
+            "param": "bevelMm"
+          },
+          "profileMode": {
+            "param": "profileMode"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "rectRotated",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "section",
+          "port": "height"
+        }
+      },
+      {
+        "id": "feature",
+        "type": "F.mask",
+        "source": {
+          "node": "section",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "edge",
+        "type": "F.mask",
+        "source": {
+          "node": "section",
+          "port": "edge"
+        }
+      }
+    ]
+  }
+}

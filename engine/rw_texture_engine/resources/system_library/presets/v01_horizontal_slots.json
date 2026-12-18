@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "v01_horizontal_slots",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "vent_slots",
+    "revisionSha256": "f8706a9471ba26fe27a96cfb35ef363d065a55af7f70997e64064f212a9e2eef"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Horizontal Slots",
+    "category": "Ventilation & Cooling",
+    "description": "V01 · Finite horizontal slot array; bounded opening mask. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

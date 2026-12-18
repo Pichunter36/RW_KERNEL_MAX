@@ -1,0 +1,360 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Ripple Weld Appearance Core",
+  "moduleId": "joint_ripple",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_joint_ripple",
+    "tile": {
+      "defaultSizeMm": [
+        60,
+        24
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          0
+        ],
+        "label": "Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "rotationDeg",
+        "type": "U.float",
+        "default": 0,
+        "label": "Rotation",
+        "group": "Placement",
+        "min": -360,
+        "max": 360,
+        "step": 1,
+        "unit": "deg"
+      },
+      {
+        "id": "count",
+        "type": "U.int",
+        "default": 8,
+        "label": "Count",
+        "group": "Layout",
+        "min": 1,
+        "max": 16,
+        "step": 1
+      },
+      {
+        "id": "pitchMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Center Pitch",
+        "group": "Layout",
+        "min": 0.5,
+        "max": 500,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 1.2,
+        "label": "Relief Height",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "bevelMm",
+        "type": "U.float",
+        "default": 1,
+        "label": "Shoulder Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 20,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "profileMode",
+        "type": "U.enum",
+        "default": "round",
+        "label": "Cross-section",
+        "group": "Physical Profile",
+        "values": [
+          "linear",
+          "smooth",
+          "round"
+        ]
+      },
+      {
+        "id": "lengthMm",
+        "type": "U.float",
+        "default": 42,
+        "label": "Base Bead Length",
+        "group": "Dimensions",
+        "min": 1,
+        "max": 500,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "widthMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Base Bead Width",
+        "group": "Dimensions",
+        "min": 0.1,
+        "max": 100,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "baseHeightMm",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Base Bead Height",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "rippleSizeMm",
+        "type": "U.vec2",
+        "default": [
+          2.4,
+          5
+        ],
+        "label": "Ripple Width XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "base",
+        "op": "shape2.slot@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "lengthMm": {
+            "param": "lengthMm"
+          },
+          "widthMm": {
+            "param": "widthMm"
+          },
+          "rotationDeg": {
+            "param": "rotationDeg"
+          }
+        }
+      },
+      {
+        "id": "baseDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "base",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "baseSection",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "baseDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "baseHeightMm"
+          },
+          "bevelWidthMm": {
+            "value": 2
+          },
+          "profileMode": {
+            "value": "round"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "motif",
+        "op": "shape2.ellipse@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "sizeMm": {
+            "param": "rippleSizeMm"
+          },
+          "rotationDeg": {
+            "param": "rotationDeg"
+          }
+        }
+      },
+      {
+        "id": "row",
+        "op": "array.linear@1",
+        "inputs": {
+          "shape": {
+            "node": "motif",
+            "port": "shape"
+          },
+          "arrayCount": {
+            "param": "count"
+          },
+          "pitchOrExtentMm": {
+            "param": "pitchMm"
+          },
+          "spacingMode": {
+            "value": "pitch"
+          },
+          "alignment": {
+            "value": "center"
+          },
+          "rotationDeg": {
+            "param": "rotationDeg"
+          }
+        }
+      },
+      {
+        "id": "placed",
+        "op": "shape2.translate@1",
+        "inputs": {
+          "shape": {
+            "node": "row",
+            "port": "shape"
+          },
+          "translationMm": {
+            "param": "center"
+          }
+        }
+      },
+      {
+        "id": "clipped",
+        "op": "shape2.intersection@1",
+        "inputs": {
+          "a": {
+            "node": "placed",
+            "port": "shape"
+          },
+          "b": {
+            "node": "base",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "rowDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "clipped",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "section",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "rowDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "heightMm"
+          },
+          "bevelWidthMm": {
+            "param": "bevelMm"
+          },
+          "profileMode": {
+            "param": "profileMode"
+          },
+          "allowApproximate": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "combined",
+        "op": "height.max@1",
+        "inputs": {
+          "a": {
+            "node": "baseSection",
+            "port": "height"
+          },
+          "b": {
+            "node": "section",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "edges",
+        "op": "mask.union@1",
+        "inputs": {
+          "a": {
+            "node": "baseSection",
+            "port": "edge"
+          },
+          "b": {
+            "node": "section",
+            "port": "edge"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "base",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "combined",
+          "port": "height"
+        }
+      },
+      {
+        "id": "feature",
+        "type": "F.mask",
+        "source": {
+          "node": "baseSection",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "edge",
+        "type": "F.mask",
+        "source": {
+          "node": "edges",
+          "port": "out"
+        }
+      }
+    ]
+  }
+}

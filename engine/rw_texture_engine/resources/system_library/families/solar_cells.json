@@ -1,0 +1,465 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "solar_cells",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_solar_cells",
+    "tile": {
+      "defaultSizeMm": [
+        144,
+        100
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "cellSizeMm",
+        "type": "U.vec2",
+        "default": [
+          28,
+          18
+        ],
+        "label": "Cell Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "cellPitchMm",
+        "type": "U.vec2",
+        "default": [
+          32,
+          22
+        ],
+        "label": "Cell Pitch",
+        "group": "Layout",
+        "unit": "mm"
+      },
+      {
+        "id": "cellCounts",
+        "type": "U.ivec2",
+        "default": [
+          4,
+          4
+        ],
+        "label": "Cell Counts XY",
+        "group": "Layout"
+      },
+      {
+        "id": "barLengthMm",
+        "type": "U.float",
+        "default": 24,
+        "label": "Busbar Length",
+        "group": "Dimensions",
+        "min": 2,
+        "max": 100,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "barWidthMm",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Busbar Width",
+        "group": "Dimensions",
+        "min": 0.1,
+        "max": 3,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "cellHeightMm",
+        "type": "U.float",
+        "default": 0.35,
+        "label": "Cell Relief",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 2,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "backColor",
+        "type": "U.color3",
+        "default": [
+          0.025,
+          0.025,
+          0.028
+        ],
+        "label": "Substrate Color",
+        "group": "Finish"
+      },
+      {
+        "id": "cellColor",
+        "type": "U.color3",
+        "default": [
+          0.035,
+          0.07,
+          0.17
+        ],
+        "label": "Cell Color",
+        "group": "Finish"
+      },
+      {
+        "id": "barColor",
+        "type": "U.color3",
+        "default": [
+          0.65,
+          0.68,
+          0.72
+        ],
+        "label": "Busbar Color",
+        "group": "Finish"
+      },
+      {
+        "id": "roughness",
+        "type": "U.float",
+        "default": 0.25,
+        "label": "Cell Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "cell",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "sizeMm": {
+            "param": "cellSizeMm"
+          },
+          "cornerRadiusMm": {
+            "value": 0.8
+          }
+        }
+      },
+      {
+        "id": "cells",
+        "op": "array.rectangular@1",
+        "inputs": {
+          "shape": {
+            "node": "cell",
+            "port": "shape"
+          },
+          "arrayCounts": {
+            "param": "cellCounts"
+          },
+          "pitchOrExtentXYMm": {
+            "param": "cellPitchMm"
+          },
+          "spacingMode": {
+            "value": "pitch"
+          },
+          "alignment": {
+            "value": "center"
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "cellD",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "cells",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "cellP",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "cellD",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "cellHeightMm"
+          },
+          "bevelWidthMm": {
+            "value": 0.25
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "bar",
+        "op": "shape2.slot@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "lengthMm": {
+            "param": "barLengthMm"
+          },
+          "widthMm": {
+            "param": "barWidthMm"
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "bars",
+        "op": "array.rectangular@1",
+        "inputs": {
+          "shape": {
+            "node": "bar",
+            "port": "shape"
+          },
+          "arrayCounts": {
+            "param": "cellCounts"
+          },
+          "pitchOrExtentXYMm": {
+            "param": "cellPitchMm"
+          },
+          "spacingMode": {
+            "value": "pitch"
+          },
+          "alignment": {
+            "value": "center"
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "barsBound",
+        "op": "shape2.intersection@1",
+        "inputs": {
+          "a": {
+            "node": "bars",
+            "port": "shape"
+          },
+          "b": {
+            "node": "cells",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "barD",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "barsBound",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "barP",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "barD",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "value": 0.03
+          },
+          "bevelWidthMm": {
+            "value": 0.1
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "physical",
+        "op": "height.add@1",
+        "inputs": {
+          "a": {
+            "node": "cellP",
+            "port": "height"
+          },
+          "b": {
+            "node": "barP",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "cellsColor",
+        "op": "mask.colorize@1",
+        "inputs": {
+          "mask": {
+            "node": "cellP",
+            "port": "feature"
+          },
+          "background": {
+            "param": "backColor"
+          },
+          "foreground": {
+            "param": "cellColor"
+          }
+        }
+      },
+      {
+        "id": "barCoverage",
+        "op": "mask.toScalar@1",
+        "inputs": {
+          "mask": {
+            "node": "barP",
+            "port": "feature"
+          }
+        }
+      },
+      {
+        "id": "barTint",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "barColor"
+          }
+        }
+      },
+      {
+        "id": "base",
+        "op": "color.mix@1",
+        "inputs": {
+          "a": {
+            "node": "cellsColor",
+            "port": "out"
+          },
+          "b": {
+            "node": "barTint",
+            "port": "out"
+          },
+          "t": {
+            "node": "barCoverage",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "rough",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "roughness"
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "physical",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "physical",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": 0
+          },
+          "maxHeightMm": {
+            "value": 3
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "base",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "rough",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "barCoverage",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      },
+      {
+        "id": "cellMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "cellP",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "busbarMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "barP",
+          "port": "feature"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "coating_finish",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_coating_finish",
+    "tile": {
+      "defaultSizeMm": [
+        4,
+        4
+      ],
+      "boundary": "wrap"
+    },
+    "parameters": [
+      {
+        "id": "microMode",
+        "type": "U.enum",
+        "default": "flat",
+        "label": "Process",
+        "group": "Microstructure",
+        "values": [
+          "flat",
+          "satin",
+          "powder",
+          "hammer",
+          "blast",
+          "molded",
+          "grit"
+        ]
+      },
+      {
+        "id": "periodMm",
+        "type": "U.vec2",
+        "default": [
+          2,
+          0.125
+        ],
+        "label": "Repeat Cell XY",
+        "group": "Microstructure",
+        "unit": "mm",
+        "tooltip": "Physical period in local axes. Wrap requires integer repeats. For weaves this is the complete repeat cell, not one tow."
+      },
+      {
+        "id": "axis",
+        "type": "U.enum",
+        "default": "u",
+        "label": "Grain Axis",
+        "group": "Microstructure",
+        "values": [
+          "u",
+          "v"
+        ]
+      },
+      {
+        "id": "reliefMm",
+        "type": "U.float",
+        "default": 0.008,
+        "label": "Microrelief",
+        "group": "Microstructure",
+        "min": 0,
+        "max": 0.1,
+        "step": 0.0005,
+        "unit": "mm"
+      },
+      {
+        "id": "seedOffset",
+        "type": "U.int",
+        "default": 0,
+        "label": "Seed Offset",
+        "group": "Variation",
+        "min": 0,
+        "max": 65535
+      },
+      {
+        "id": "colorLow",
+        "type": "U.color3",
+        "default": [
+          0.38,
+          0.38,
+          0.38
+        ],
+        "label": "Low Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "colorHigh",
+        "type": "U.color3",
+        "default": [
+          0.55,
+          0.55,
+          0.55
+        ],
+        "label": "High Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "roughLow",
+        "type": "U.float",
+        "default": 0.3,
+        "label": "Roughness Low",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "roughHigh",
+        "type": "U.float",
+        "default": 0.45,
+        "label": "Roughness High",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "metalness",
+        "type": "U.float",
+        "default": 0,
+        "label": "Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    ],
+    "dependencies": {
+      "micro": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_b5aa2685324693d9d1ec2c52a291557a8be97e6b0af3a63950a66b0937d73f49",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "micro",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "micro"
+          },
+          "p.microMode": {
+            "param": "microMode"
+          },
+          "p.periodMm": {
+            "param": "periodMm"
+          },
+          "p.axis": {
+            "param": "axis"
+          },
+          "p.reliefMm": {
+            "param": "reliefMm"
+          },
+          "p.seedOffset": {
+            "param": "seedOffset"
+          }
+        }
+      },
+      {
+        "id": "low_color",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "colorLow"
+          }
+        }
+      },
+      {
+        "id": "high_color",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "colorHigh"
+          }
+        }
+      },
+      {
+        "id": "mix_color",
+        "op": "color.mix@1",
+        "inputs": {
+          "a": {
+            "node": "low_color",
+            "port": "out"
+          },
+          "b": {
+            "node": "high_color",
+            "port": "out"
+          },
+          "t": {
+            "node": "micro",
+            "port": "detail"
+          }
+        }
+      },
+      {
+        "id": "low_rough",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "roughLow"
+          }
+        }
+      },
+      {
+        "id": "high_rough",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "roughHigh"
+          }
+        }
+      },
+      {
+        "id": "mix_rough",
+        "op": "math.mix@1",
+        "inputs": {
+          "a": {
+            "node": "low_rough",
+            "port": "out"
+          },
+          "b": {
+            "node": "high_rough",
+            "port": "out"
+          },
+          "t": {
+            "node": "micro",
+            "port": "detail"
+          }
+        }
+      },
+      {
+        "id": "surface_normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "micro",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "physical_encode",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "micro",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": 0
+          },
+          "maxHeightMm": {
+            "value": 0.1
+          }
+        }
+      },
+      {
+        "id": "metal_value",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "metalness"
+          }
+        }
+      },
+      {
+        "id": "coverage",
+        "op": "mask.constant@1",
+        "inputs": {
+          "value": {
+            "value": 1
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "mix_color",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "surface_normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "mix_rough",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metal_value",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "physical_encode",
+          "port": "out"
+        }
+      },
+      {
+        "id": "coatingMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "coverage",
+          "port": "out"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

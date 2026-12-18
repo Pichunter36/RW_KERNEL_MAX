@@ -1,0 +1,25 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k07_countersunk",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_countersunk",
+    "revisionSha256": "47b0d7e75ec805f34d327932b3081930ebbcb14a8dd13f2e8b43fe6408609c7c"
+  },
+  "tileSizeMm": [
+    24,
+    24
+  ],
+  "defaults": {
+    "radiusMm": 6,
+    "seatDepthMm": 0.22,
+    "seatWidthMm": 0.55,
+    "driveRadiusMm": 2.6,
+    "driveDepthMm": 1
+  },
+  "presentation": {
+    "name": "Countersunk",
+    "category": "Fasteners",
+    "description": "K07 · Flush head face with perimeter seat and drive; projected appearance only. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

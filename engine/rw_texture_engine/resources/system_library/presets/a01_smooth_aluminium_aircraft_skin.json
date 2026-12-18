@@ -1,0 +1,38 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a01_smooth_aluminium_aircraft_skin",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_directional",
+    "revisionSha256": "918f1d140488ee056d54f48cb318d8eff78a0e9bcd4ecfcad7ac7ff866908254"
+  },
+  "tileSizeMm": [
+    20,
+    20
+  ],
+  "defaults": {
+    "microMode": "rolled",
+    "periodMm": [
+      2,
+      0.2
+    ],
+    "reliefMm": 0.002,
+    "colorLow": [
+      0.52,
+      0.55,
+      0.58
+    ],
+    "colorHigh": [
+      0.58,
+      0.6,
+      0.62
+    ],
+    "roughLow": 0.26,
+    "roughHigh": 0.34
+  },
+  "presentation": {
+    "name": "Smooth Aluminium Aircraft Skin",
+    "category": "Aviation Surfaces",
+    "description": "A01 · Smooth rolled aluminium; subtle microrelief. Visual appearance only; not engineering simulation."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "rw.texture.recipe/0.4",
+  "domain": "texture2d",
+  "id": "lesson_e03",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "grid",
+      "op": "pattern.grid@2",
+      "inputs": {
+        "cells": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                8,
+                8
+              ]
+            }
+          }
+        },
+        "lineFraction": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.25
+            }
+          }
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "grid",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Grid",
+    "category": "Examples / Foundation",
+    "nodePositions": {
+      "grid": [
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m16_galvanized_steel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_granular",
+    "revisionSha256": "04c30136c68148035d59748210f13e9e81d229f3b55f0e96716c3b26785abc0c"
+  },
+  "tileSizeMm": [
+    32,
+    32
+  ],
+  "defaults": {
+    "microMode": "galvanized",
+    "periodMm": [
+      4,
+      4
+    ],
+    "axis": "u",
+    "reliefMm": 0.004,
+    "colorLow": [
+      0.37,
+      0.42,
+      0.45
+    ],
+    "colorHigh": [
+      0.72,
+      0.75,
+      0.77
+    ],
+    "roughLow": 0.3,
+    "roughHigh": 0.52,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Galvanized Steel",
+    "category": "Metals & Machining",
+    "description": "M16 · Jittered cellular zinc spangle approximation. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

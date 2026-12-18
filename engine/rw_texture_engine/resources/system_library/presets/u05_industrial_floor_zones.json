@@ -1,0 +1,34 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "u05_industrial_floor_zones",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "utility_floor",
+    "revisionSha256": "563825adb719799d26c1f8c4224dfbd2fae6ad05a31f20ead9c7f537588d027c"
+  },
+  "tileSizeMm": [
+    240,
+    160
+  ],
+  "defaults": {
+    "zoneSizeMm": [
+      200,
+      120
+    ],
+    "baseColor": [
+      0.2,
+      0.22,
+      0.24
+    ],
+    "markColor": [
+      0.8,
+      0.68,
+      0.07
+    ]
+  },
+  "presentation": {
+    "name": "Industrial Floor Zones",
+    "category": "Utility & Markings",
+    "description": "U05 · Finite zone boundary marking, not safety certification. Visual appearance only; not engineering simulation."
+  }
+}

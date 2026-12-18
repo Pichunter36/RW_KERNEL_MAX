@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m04_cold_rolled_stainless",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_directional",
+    "revisionSha256": "918f1d140488ee056d54f48cb318d8eff78a0e9bcd4ecfcad7ac7ff866908254"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "rolled",
+    "periodMm": [
+      1,
+      0.25
+    ],
+    "axis": "u",
+    "reliefMm": 0.002,
+    "colorLow": [
+      0.49,
+      0.51,
+      0.53
+    ],
+    "colorHigh": [
+      0.58,
+      0.6,
+      0.62
+    ],
+    "roughLow": 0.2,
+    "roughHigh": 0.28,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Cold Rolled Stainless",
+    "category": "Metals & Machining",
+    "description": "M04 · Subtle cold-rolled 2B-like appearance, not a certified finish. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

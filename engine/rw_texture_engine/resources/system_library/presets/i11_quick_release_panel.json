@@ -1,0 +1,24 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i11_quick_release_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_release",
+    "revisionSha256": "910f0e03ca384bb606a4ad5fb9c3e85eda484b9ce5b868230fe23434d5849436"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelHeightMm": 0.2,
+    "panelBevelMm": 1,
+    "headHeightMm": 0.4,
+    "driveDepthMm": 0.25
+  },
+  "presentation": {
+    "name": "Quick Release Panel",
+    "category": "Industrial Panels",
+    "description": "I11 · Four slotted fastener faces, shallow seat. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

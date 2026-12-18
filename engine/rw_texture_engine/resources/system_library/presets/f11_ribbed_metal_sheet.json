@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "f11_ribbed_metal_sheet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "formed_continuous",
+    "revisionSha256": "d9bf8a3abe12fe89986a2c252a1018ddc0846e1fb63434839b79b629f18c2fb4"
+  },
+  "tileSizeMm": [
+    64,
+    32
+  ],
+  "defaults": {
+    "periodMm": [
+      16,
+      16
+    ],
+    "featureSizeMm": [
+      5,
+      5
+    ],
+    "heightMm": 3,
+    "roughness": 0.42,
+    "periodicRelief": "rib"
+  },
+  "presentation": {
+    "name": "Ribbed Metal Sheet",
+    "category": "Formed & Embossed Sheets",
+    "description": "F11 · Parallel flat-top ribs with smooth shoulders. Visual surface approximation; dimensions in mm."
+  }
+}

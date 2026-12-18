@@ -1,0 +1,34 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "h11_flanged_hole_sheet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "flanged_perforation",
+    "revisionSha256": "24dd6f934f1b129fc7dfc26a8300c30ed001cf4a4c6ea55c81eff90ed758b06d"
+  },
+  "tileSizeMm": [
+    64,
+    64
+  ],
+  "defaults": {
+    "periodMm": [
+      16,
+      16
+    ],
+    "featureSizeMm": [
+      7,
+      7
+    ],
+    "heightMm": 1.4,
+    "roughness": 0.42,
+    "periodicShape": "circle",
+    "rimHeightMm": 1.1,
+    "rimWidthMm": 2.2,
+    "bevelMm": 0.7
+  },
+  "presentation": {
+    "name": "Flanged Hole Sheet",
+    "category": "Perforated Metal & Mesh",
+    "description": "H11 · Raised contour flange and recessed visual throat. Visual surface approximation; dimensions in mm."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a10_aerospace_composite_skin",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fiber_finish",
+    "revisionSha256": "425000af2861e9c774367c3d7e18193155c2e85e97379816ff748c1b3854b7e6"
+  },
+  "tileSizeMm": [
+    20,
+    20
+  ],
+  "defaults": {
+    "microMode": "weaveTwill",
+    "periodMm": [
+      4,
+      4
+    ],
+    "reliefMm": 0.008,
+    "colorLow": [
+      0.035,
+      0.04,
+      0.045
+    ],
+    "colorHigh": [
+      0.09,
+      0.1,
+      0.11
+    ],
+    "roughLow": 0.28,
+    "roughHigh": 0.42
+  },
+  "presentation": {
+    "name": "Aerospace Composite Skin",
+    "category": "Aviation Surfaces",
+    "description": "A10 · Clean continuous carbon laminate appearance. Visual appearance only; not engineering simulation."
+  }
+}

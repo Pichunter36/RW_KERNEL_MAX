@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Surface inspector browser QA — mock IPC</title><link rel="stylesheet" href="../ui/tokens.css"><link rel="stylesheet" href="../ui/shell.css"><style>html,body{height:100%;margin:0}#panel{height:100%;width:100%;overflow:auto;box-sizing:border-box;padding:8px;background:var(--rw-panel);color:var(--rw-text)}.rw-material-property-fields{overflow:visible;padding:0}</style><main id="panel" class="rw-material-workspace"><div class="rw-material-property-fields"></div></main><script type="module">
+import {createMaterialProperties} from '../ui/material_properties.js';
+import {emptySurface,canonicalCarrier} from '../ui/material_definition.js';
+const defaults=await fetch('../engine/rw_material_system/resources/pbr_defaults_1_1_2.json').then(r=>r.json());
+// Fixture reads actual native descriptor declarations and pinned defaults. This
+// simulates receipt shape only, never qualifies the Rust resolver or GPU.
+const source=await fetch('../engine/rw_material_system/src/surface_profile.rs').then(r=>r.text());
+const groupGates={Transmission:'transmission_weight',Subsurface:'subsurface_weight',Coat:'coat_weight',Fuzz:'fuzz_weight',Emission:'emission_luminance','Thin Film':'thin_film_weight'};
+const entries=[...source.matchAll(/p!\("([^"]+)","([^"]+)",([A-Za-z]+),"([^"]+)","([^"]+)",/g)].map(([,id,group,kind,quantity,unit])=>({descriptor:{id,group,kind:kind.replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase(),quantity,unit},ratePolicy:'Surface',default:{kind:'constant',value:defaults[id]}}));
+for(const [,id,quantity] of source.matchAll(/frame!\("([^"]+)","([^"]+)"\)/g))entries.push({descriptor:{id,group:'Geometry',kind:'direction',quantity,unit:'1',frame:'explicit-world-direction'},ratePolicy:'Surface',default:{kind:'shadingContext',query:defaults[id].context}});
+window.calls=[];window.commits=[];window.rejectNext=false;
+let m=canonicalCarrier({id:'user:test',name:'Default Neutral copy',category:'Scene',surface:emptySurface()});
+const receipt=async(name,{profile})=>{if(name!=='rw_smart_surface_inspect')throw Error('Unexpected mocked IPC '+name);calls.push(structuredClone(profile));if(window.rejectNext){window.rejectNext=false;throw Error('Mock resolver rejection');}const groups=Object.fromEntries(Object.entries(groupGates).map(([g,k])=>{const mode=profile.groupModes[g]??'AUTO';return [g,{mode,available:mode!=='AUTO'||entries.some(e=>e.descriptor.group===g&&Object.hasOwn(profile.properties,e.descriptor.id)),featureMayBeActive:mode!=='OFF'&&(profile.properties[k]??defaults[k])!==0,gate:k}];}));return {schema:'rw.smartSurface.inspect/1',registry:{entries},surface:{effective:entries.map(e=>({semantic:e.descriptor.id,provenance:Object.hasOwn(profile.properties,e.descriptor.id)?'LOCAL':'DEFAULT'})),properties:{entries:Object.keys(profile.properties)},groups},admission:{target:'BASE_CARRIER',admitted:true}};};
+const field=document.querySelector('.rw-material-property-fields');let props;
+function mount(){props=createMaterialProperties(field,{current:()=>m,drafts:()=>({assets:[],bindings:[],sceneSets:[]}),remote:true,commit:c=>{commits.push(structuredClone(c));m=canonicalCarrier({...m,...c});props.refresh();},invoke:receipt,report:()=>{},guard:()=>()=>true,changeTexture:()=>{}});props.refresh();}
+window.readOnly=()=>{m=canonicalCarrier({...m,id:'builtin:test'});props.refresh();};window.reveal=()=>props.revealInput('base_color');mount();window.ready=true;
+</script></html>

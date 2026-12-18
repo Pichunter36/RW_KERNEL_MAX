@@ -1,0 +1,30 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i08_riveted_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_riveted",
+    "revisionSha256": "a903063540182360caf1d04e16249182803433e99e3dd0537901ddce95f8f4fc"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "headRadiusMm": 3,
+    "headHeightMm": 0.8,
+    "headCounts": [
+      8,
+      5
+    ],
+    "headSpanMm": [
+      248,
+      148
+    ]
+  },
+  "presentation": {
+    "name": "Riveted Panel",
+    "category": "Industrial Panels",
+    "description": "I08 · Perimeter row of round rivet crowns. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

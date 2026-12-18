@@ -1,0 +1,10 @@
+{
+  "moduleId": "rw.lighting",
+  "moduleVersion": "0.3.0",
+  "apiContract": "RW_LIGHTING_MODULE_API_0.1",
+  "documentContract": "RW_LIGHTING_DOCUMENT_0.1",
+  "host": "rw.kernel.max",
+  "packaging": "BUILT_IN",
+  "status": "LIGHT3_DYNAMIC_STUDIO",
+  "notes": "Replaceable module, persistent Appearance/0.4 user Studio lamps, private DXR V6 dynamic list; Scene editor remains future."
+}

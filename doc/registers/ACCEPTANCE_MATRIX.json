@@ -1,0 +1,1213 @@
+{
+  "schema": "rw.artist.plan5.acceptance/1",
+  "status": "DEV_34 / S223 Normal Frame reconciliation; S222 integration PASS; S223 predeploy PASS; S223 full-source integration NOT_RUN; all 110 case entries unchanged; no promotion.",
+  "cases": [
+    {
+      "id": "R01",
+      "scenario": "RC356 ordinary PREPARE/Pilot launch; empty scene; Box without assignment",
+      "expected": "Native viewport displays Default Neutral; no flags, no first-ACK deadlock, normal startup",
+      "status": "user_confirmed",
+      "evidence": {
+        "kind": "user_baseline_confirmation",
+        "statement": "все работает",
+        "scope": "General confirmation of ordinary RC356 Restore Baseline following baseline checklist; no per-case logs supplied. Not independent measurement. Repeat after each block."
+      },
+      "block": "0"
+    },
+    {
+      "id": "R02",
+      "scenario": "Existing SYSTEM and ordinary Material; assign/reassign/remove assignment; geometry edit/delete/hide/undo",
+      "expected": "Existing identities, material values, ownership and behavior preserved; no new guard restrictions",
+      "status": "user_confirmed",
+      "evidence": {
+        "kind": "user_baseline_confirmation",
+        "statement": "все работает",
+        "scope": "General confirmation of ordinary RC356 Restore Baseline following baseline checklist; no per-case logs supplied. Not independent measurement. Repeat after each block."
+      },
+      "block": "0"
+    },
+    {
+      "id": "R03",
+      "scenario": "Existing Generator Editor and Material Editor; fresh supported graph/project fixtures; Save/Open/Ctrl+S",
+      "expected": "Both original editors work; existing domain storage and one Pilot save route; roundtrip current new graphs; no legacy authoring migration required",
+      "status": "user_confirmed",
+      "evidence": {
+        "kind": "user_baseline_confirmation",
+        "statement": "все работает",
+        "scope": "General confirmation of ordinary RC356 Restore Baseline following baseline checklist; no per-case logs supplied. Not independent measurement. Repeat after each block."
+      },
+      "block": "0"
+    },
+    {
+      "id": "R04",
+      "scenario": "Camera, lighting/HDRI, DIRECT, transform previews, Viewer, supported renderer modes and FINAL",
+      "expected": "Baseline functionality intact; no new lifecycle or disabled modes",
+      "status": "user_confirmed",
+      "evidence": {
+        "kind": "user_baseline_confirmation",
+        "statement": "все работает",
+        "scope": "General confirmation of ordinary RC356 Restore Baseline following baseline checklist; no per-case logs supplied. Not independent measurement. Repeat after each block."
+      },
+      "block": "0"
+    },
+    {
+      "id": "R05",
+      "scenario": "Source diff, source/ABI/SDK/install identity, existing regression suite",
+      "expected": "No unauthorized protected-area diff; current native/JS/Windows gates distinct; no new managed/candidate flags or proof shell",
+      "status": "user_confirmed",
+      "evidence": {
+        "kind": "user_baseline_confirmation",
+        "statement": "все работает",
+        "scope": "General confirmation of ordinary RC356 Restore Baseline following baseline checklist; no per-case logs supplied. Not independent measurement. Repeat after each block."
+      },
+      "block": "0"
+    },
+    {
+      "id": "A01",
+      "scenario": "Insert Blend in empty scene; drag/double click",
+      "expected": "One operator, zero new materials, exact position, Inspector, one undo",
+      "status": "not_run",
+      "evidence": null,
+      "block": "I-B",
+      "d17AcceptanceClarification": "Ordinary node creation on one PCS authoring path; no separate example-mode card or palette."
+    },
+    {
+      "id": "A02",
+      "scenario": "Stripe/Noise/Checker standalone with Default UV",
+      "expected": "Actual native result; explicit UV equivalent, disconnected default restored",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "Smart UV authoring and E01–E08 resource fixtures; native plan/numerical tests not run.",
+        "qualification": "not_run"
+      },
+      "block": "I-B"
+    },
+    {
+      "id": "A03",
+      "scenario": "Stripe→Ramp/Mix; Noise→Mask",
+      "expected": "Direct wire in existing editor with qualified native conversion; no authored adapter; same policy in both contexts where supported",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "Generator conversion authoring and uniform Material source tests; native execution not run; sampled cross-kind remains II.",
+        "qualification": "not_run"
+      },
+      "block": "I-B",
+      "subcases": [
+        {
+          "id": "A03.core",
+          "block": "I-B",
+          "requirement": "direct core conversion native, supported in I-B",
+          "status": "not_run"
+        },
+        {
+          "id": "A03.advanced",
+          "block": "II",
+          "requirement": "B02/B08 sampled cross-kind",
+          "status": "not_run"
+        }
+      ],
+      "completionPolicy": "Parent requires both subcases; I-B exit requires core only, II exit requires both."
+    },
+    {
+      "id": "A04",
+      "scenario": "Local value .5 for Multiply; exposed 45° rotation",
+      "expected": "Native equivalence, units preserved all editors, one gesture history",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "Retained local and Expose/component-bound UI tests; native defaults/metric and 45 degree cross-context proof open.",
+        "qualification": "not_run"
+      },
+      "block": "I-B"
+    },
+    {
+      "id": "A05",
+      "scenario": "Two SYSTEM/SCENE materials→Blend→Result→second Blend",
+      "expected": "Existing scene composition path; exact dependencies, no reference selectors or special material",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "Material composition JS graph/history tests; native execution not run.",
+        "qualification": "not_run"
+      },
+      "block": "I-B"
+    },
+    {
+      "id": "A06",
+      "scenario": "Split/Bundle toggles, individual overrides",
+      "expected": "No link deletion, same computed result, compact SVG",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "Mock history test verifies presentation-only Bundle/Split bypass and retry; full native result equivalence not measured.",
+        "qualification": "not_run"
+      },
+      "block": "I-B",
+      "subcases": [
+        {
+          "id": "A06.core",
+          "block": "I-B",
+          "requirement": "presentation/full existing bundle and individual overrides",
+          "status": "not_run"
+        },
+        {
+          "id": "A06.advanced",
+          "block": "II",
+          "requirement": "B03 partial bundle",
+          "status": "not_run"
+        }
+      ],
+      "completionPolicy": "Parent requires both subcases; I-B exit requires core only, II exit requires both."
+    },
+    {
+      "id": "A07",
+      "scenario": "Cycles, stale source, unauthorized, structural field→count",
+      "expected": "Reject without mutating accepted graph; diagnostic",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "Mock rejected/malformed/stale native history receipt and scene revision fence; actual native rejection and unauthorized cases not qualified.",
+        "qualification": "not_run"
+      },
+      "block": "I-B"
+    },
+    {
+      "id": "A08",
+      "scenario": "Draft missing input / invalid branch + unrelated valid result",
+      "expected": "Existing draft/undo/save/open behavior; valid independent output computes; invalid assigned result never displayed as valid; no new transaction system",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "Existing draft validation and source guard JS evidence; native branch isolation not qualified.",
+        "qualification": "not_run"
+      },
+      "block": "I-B"
+    },
+    {
+      "id": "A09",
+      "scenario": "Drag Escape/RMB/blur/outside, DPI, selection",
+      "expected": "Zero writes on cancel, exact place, no modal/dropdown",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "Mock DIRECT SVG cancel/invalid/outside/threshold tests; WebView/DPI not run.",
+        "qualification": "not_run"
+      },
+      "block": "I-B"
+    },
+    {
+      "id": "A10",
+      "scenario": "Create and save/reopen new Generator and Material documents; unsupported legacy and malformed negative cases",
+      "expected": "Existing domain infrastructure, no second file; correct current roundtrip; obsolete authoring not silently migrated; rejected inputs unchanged",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "JS Recipe/Material roundtrips and retired format guards; actual Pilot Save/Open not run.",
+        "qualification": "not_run"
+      },
+      "block": "I-B"
+    },
+    {
+      "id": "A11",
+      "scenario": "Existing Generator Editor: Stripe/Noise → saved source → existing Material Editor → direct compatible slot or Blend mask → assigned Box",
+      "expected": "Actual native output on object, correct semantic projection; no artificial adapter/material; existing Save/Open/Undo",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "E01 JS authoring exact test pin → Blend → assignment → JSON → detach; native field/Material IR test not run; downstream graph consumer listing tested.",
+        "qualification": "not_run"
+      },
+      "block": "I-B",
+      "subcases": [
+        {
+          "id": "A11.core",
+          "block": "I-B",
+          "requirement": "exact compatible Generator→Material→Box native",
+          "status": "not_run"
+        },
+        {
+          "id": "A11.advanced",
+          "block": "II",
+          "requirement": "B02/B08 additional sampled cross-kind",
+          "status": "not_run"
+        }
+      ],
+      "completionPolicy": "Parent requires both subcases; I-B exit requires core only, II exit requires both."
+    },
+    {
+      "id": "A12",
+      "scenario": "Same descriptors/port colors/units, cancel/undo and native conversion in both original editors; unassigned Box beside composed one",
+      "expected": "Semantic parity, correct actual native results, no default material regression, unchanged normal lifecycle",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "Native metadata source projection and JS semantic palette/undo tests; actual renderer and native conversions not qualified.",
+        "qualification": "not_run"
+      },
+      "block": "I-B",
+      "subcases": [
+        {
+          "id": "A12.core",
+          "block": "I-B",
+          "requirement": "shared core descriptors, native conversion and Default Neutral",
+          "status": "not_run"
+        },
+        {
+          "id": "A12.advanced",
+          "block": "II",
+          "requirement": "B02/B08 sampled cross-kind parity",
+          "status": "not_run"
+        }
+      ],
+      "completionPolicy": "Parent requires both subcases; I-B exit requires core only, II exit requires both."
+    },
+    {
+      "id": "A13",
+      "block": "I-B",
+      "scenario": "Review all 178 Generator declarations and 55 Material palette rows; implement core redesigned nodes",
+      "expected": "Explicit planned disposition for every row; preserve 172 mathematical capabilities; all core new authoring nodes qualified; advanced II explicitly pending; no legacy aliases for replaced nodes",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_evidence",
+        "scope": "All 233 rows have proposed disposition and actual source projection where implemented; final subject-matter review and native qualification open.",
+        "qualification": "not_run"
+      },
+      "subcases": [
+        {
+          "id": "A13.core",
+          "block": "I-B",
+          "requirement": "all rows disposition and qualified core palette",
+          "status": "not_run"
+        },
+        {
+          "id": "A13.advanced",
+          "block": "II",
+          "requirement": "B13 final advanced palette",
+          "status": "not_run"
+        }
+      ],
+      "completionPolicy": "Parent requires both subcases; I-B exit requires core only, II exit requires both.",
+      "d17AcceptanceClarification": "Full applicable descriptor census and migration; no duplicate old/new authoring nodes."
+    },
+    {
+      "id": "B01",
+      "scenario": "Two Generator Bundles+Stripes→Blend→Material",
+      "expected": "No intermediate material/sample/UV boilerplate, independent mappings",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B02",
+      "scenario": "RGB/RGBA Image and Generator Color→Mask Y/R/G/B/A",
+      "expected": "Correct linear luminance, actual alpha, packed explicit channel, no fake image",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B03",
+      "scenario": "Partial bundle and slot overrides",
+      "expected": "Exact presence/pass-through, local fallback only absent, invalid not replaced",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B04",
+      "scenario": "Full PBR imported + procedural, common-frame normal",
+      "expected": "Actual sample/normal CPU oracle and hardware parity, no omitted slot",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B05",
+      "scenario": "Multiple composed roots and ordinary materials, multiple owners",
+      "expected": "Shared admitted packet, exact remap and budgets, uniform rows included",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B06",
+      "scenario": "Preview / Beauty / RT / FINAL",
+      "expected": "Qualified same semantics, frozen FINAL under edits, invalid blocked",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B07",
+      "scenario": "Mapping-only, mask, demanded output, repeated edit",
+      "expected": "Correct invalidation, artifact reuse, cache/admission/lifetime verified",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B08",
+      "scenario": "Color Mix/Scalar/Mask algebra/normal/height with diverse sources",
+      "expected": "Same operator meaning both contexts; explicit domain-bound errors only",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B09",
+      "scenario": "Two independent full PBR bundles + separate mask with >8 genuinely distinct sampled sources",
+      "expected": "All supported slots present; actual source count and qualified native/GPU execution on existing renderer, no forced bake or omitted channels",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B10",
+      "scenario": "Nested Blend, ordinary/composed materials, independent mapping, multiple owners; 10/50/100 materials",
+      "expected": "Correct descriptor/program/owner remap and measured resource use; native CPU/GPU parity; no silent fallback",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B11",
+      "scenario": "At-limit/over-limit, descriptor/residency pressure, stale/cancel/device loss, fence lifetime",
+      "expected": "Bounded admission and precise diagnostics, preserve accepted state; no use-after-free or hidden downscale",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B12",
+      "scenario": "All supported passes incl Preview/Beauty/RT/FINAL, frozen FINAL, reuse; controlled capacity performance",
+      "expected": "Native/GPU measured parity, p50/p95, RAM/VRAM, descriptor count, upload/dispatch and fence; documented approved ABI/capacity design",
+      "status": "not_run",
+      "evidence": null,
+      "block": "II"
+    },
+    {
+      "id": "B13",
+      "block": "II",
+      "scenario": "Complete review and execution of new palette across both editors",
+      "expected": "All active mathematical capabilities and final authoring nodes qualified in applicable backend, obsolete cards/readers removed, no compatibility-only nodes; final capability inventory available for III",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "C01",
+      "scenario": "Group/collapse/hide/reveal, external wires",
+      "expected": "Persist positions/real endpoints; no semantic hash or runtime change",
+      "status": "not_run",
+      "evidence": null,
+      "block": "III"
+    },
+    {
+      "id": "C02",
+      "scenario": "New Examples E01–E36 + math Reference and every final active node/function of both graphs",
+      "expected": "100% verified coverage of 172 baseline math capabilities and actual final active authoring nodes/features; exact new editable graph, outputs, edit/repair, native/Windows evidence; no category-only mapping",
+      "status": "not_run",
+      "evidence": null,
+      "block": "III",
+      "d17AcceptanceClarification": "All Examples/Reference only in GENERATOR catalog; actual active typed variants/functions incl both editors, native and visible result."
+    },
+    {
+      "id": "C03",
+      "scenario": "New professional Generator library: eight starter families plus curated complete collection; all 321 old source rows",
+      "expected": "New graphs on revised nodes; all 321 dispositions resolved; real previews, variants, parameters/constraints and exact qualified closure; no old authored graphs copied into active library",
+      "status": "not_run",
+      "evidence": null,
+      "block": "III",
+      "d17AcceptanceClarification": "All catalog browsing/creation of example copies in GENERATOR; graph palette contains only insertable nodes/sources."
+    },
+    {
+      "id": "C04",
+      "scenario": "Save/import multi-root closure, independent copies",
+      "expected": "Exact pins, no external live links, no fallback on missing/corrupt",
+      "status": "not_run",
+      "evidence": null,
+      "block": "III"
+    },
+    {
+      "id": "C05",
+      "scenario": "Large workspace, 10/50/100 materials",
+      "expected": "Navigation/virtualization/preview budget, measured responsiveness",
+      "status": "not_run",
+      "evidence": null,
+      "block": "III"
+    },
+    {
+      "id": "C06",
+      "block": "III",
+      "scenario": "Inspect production Generator catalog files, generated indexes, loaders, exact dependency closure and new example inventory",
+      "expected": "Zero old shipped Generator assets/legacy authoring compatibility shims in active catalog and closure; only new qualified graphs, external user files untouched, SYSTEM Materials/Default Neutral and infrastructure unaffected",
+      "status": "not_run",
+      "evidence": null,
+      "d17AcceptanceClarification": "No DEV/QA example entries or raw inspector JSON in production UI; fixtures remain QA only."
+    },
+    {
+      "id": "D01",
+      "scenario": "Geometry-derived direction/edge/cavity mask",
+      "expected": "Actual geometry context, universal mask/Blend, no special material",
+      "status": "not_run",
+      "evidence": null,
+      "block": "IV"
+    },
+    {
+      "id": "D02",
+      "scenario": "Wear/Dirt/Detail/Normal composition, Master Instance",
+      "expected": "Reusable ordinary graph, independent overrides, exact context",
+      "status": "not_run",
+      "evidence": null,
+      "block": "IV"
+    },
+    {
+      "id": "E01",
+      "scenario": "Full Windows PREPARE, native Rust/C++/MSVC/DXC",
+      "expected": "Actual successful build logs and app launch D16: native build/locked dependencies, shared numerical oracles and exact module boundaries.",
+      "status": "not_run",
+      "evidence": null,
+      "block": "cross-cutting (applicable every block; final repeat VI)"
+    },
+    {
+      "id": "E02",
+      "scenario": "Native GPU parity, stress, device loss/cancel/fence",
+      "expected": "Correct outputs/tolerances/owner budget, no stale publication D16: actual native/CPU/GPU semantic parity and stale/cancel handling, no substitute JS proof.",
+      "status": "not_run",
+      "evidence": null,
+      "block": "cross-cutting (applicable every block; final repeat VI)"
+    },
+    {
+      "id": "E03",
+      "scenario": "Measured input→present/cold/warm/VRAM",
+      "expected": "Median/p95, sample count, profile/hardware, compared like-for-like D16: measured cold/warm input-to-result latency with IPC/serialization/native/GPU split, median/p95 on named hardware where relevant.",
+      "status": "not_run",
+      "evidence": null,
+      "block": "cross-cutting (applicable every block; final repeat VI)"
+    },
+    {
+      "id": "E04",
+      "scenario": "Existing Pilot save/open/publication/permissions/CAS failure regression",
+      "expected": "Existing infrastructure unchanged, correct actual roundtrip, no partial commit or new save route D16: existing authorized host/persistence and atomic native validation; UI is facade.",
+      "status": "not_run",
+      "evidence": null,
+      "block": "cross-cutting (applicable every block; final repeat VI)"
+    },
+    {
+      "id": "E05",
+      "scenario": "Final clean tree audit, docs and source package",
+      "expected": "No abandoned prototype, old shipped Generator assets or legacy authoring shims; protected infrastructure readers retained; exact manifest and archive integrity Before III: no new obsolete/prototype paths and explicit tracked existing 321-corpus cutover debt; full old authored corpus removal mandatory III onward. Existing math/immutable verification fixtures retained. D16: review owner/dependency map, reused kernels, no duplicate new UI domain math, scoped legacy exceptions, document exact diff and evidence.",
+      "status": "not_run",
+      "evidence": null,
+      "block": "cross-cutting (applicable every block; final repeat VI)"
+    },
+    {
+      "id": "U01",
+      "scenario": "All visible names/categories/menu/tooltips in both graph editors; inventory all 178/55 rows",
+      "expected": "Shapes not SDF Shapes; Shape/Mask semantics correct, old duplicate cards absent, registry IDs unchanged, complete before/after inventory; D18 applicable UI surfaces comply with RW_UI_design, complete Material Editor refresh required before I-B exit.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "source_candidate_partial",
+        "statement": "178/55 source inventory in OPERATOR_REVIEW; names fixed; actual menu audit pending",
+        "userFeedback": "RC357 original issues resolved per general user report; not a per-case acceptance result or RC358 regression proof."
+      },
+      "block": "I-A",
+      "baselineIssueEvidence": {
+        "kind": "user_confirmation",
+        "scope": "RC357 reported original issues and RC358 two hotfixes resolved; formal case remains not_run"
+      },
+      "d17AcceptanceClarification": "Human labels and units, technical IDs in diagnostic details only; remove DEV/QA and duplicate authoring cards."
+    },
+    {
+      "id": "U02",
+      "scenario": "Creators subgroup stack, Compact/Detailed/Visual, nested sections, long names, resize DPI 100/125/150/200",
+      "expected": "Vertical full-width sections; cards only in grids; no overlap, overflow, clipped controls; actual screenshots; canonical CSS bundle parity; D18 applicable UI surfaces comply with RW_UI_design, complete Material Editor refresh required before I-B exit. D24: standard 3D Preview at top of right column; collapse, detach, reattach; preserve source and view state; no overlap or clipping on narrow/wide and DPI. Material Graph: left Resources (SYSTEM materials/textures/generators, direct use), right-top Preview, right Parameters/Scene tabs; move scene list from left to right.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "source_candidate_partial",
+        "statement": "vertical section CSS and bundle; actual DPI/screenshots pending",
+        "userFeedback": "RC357 original issues resolved per general user report; not a per-case acceptance result or RC358 regression proof."
+      },
+      "block": "I-A",
+      "baselineIssueEvidence": {
+        "kind": "user_confirmation",
+        "scope": "RC357 reported original issues and RC358 two hotfixes resolved; formal case remains not_run"
+      },
+      "d17AcceptanceClarification": "Compact 2D-style Inspector at 327/433 CSS px and 100/125/150/200% DPI; no repeated full-width commands or raw JSON; actual Windows screenshots."
+    },
+    {
+      "id": "U03",
+      "scenario": "Both palettes click/double click/Enter/drag; canvas wire and pointer cancel; keyboard",
+      "expected": "Click selects only; double click/Enter exactly one node; drop exactly one at coordinate; cancel/outside zero writes; one Undo; no duplicates; D18 applicable UI surfaces comply with RW_UI_design, complete Material Editor refresh required before I-B exit.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "source_candidate_partial",
+        "statement": "shared palette gestures and JS tests; real pointer/Undo pending",
+        "userFeedback": "RC357 original issues resolved per general user report; not a per-case acceptance result or RC358 regression proof."
+      },
+      "block": "I-A",
+      "baselineIssueEvidence": {
+        "kind": "user_confirmation",
+        "scope": "RC357 reported original issues and RC358 two hotfixes resolved; formal case remains not_run"
+      },
+      "d17AcceptanceClarification": "Inline edits/Quick Bind/Enter/Escape and one native history commit; no writes on dismiss."
+    },
+    {
+      "id": "U04",
+      "scenario": "Double click Generator in Material Canvas, exact source; dirty/changed/readonly/missing; return",
+      "expected": "Owning Generator Editor opens exact source or explicit copy/choice, no implicit repin/publication, dirty guard and return context preserved; D18 applicable UI surfaces comply with RW_UI_design, complete Material Editor refresh required before I-B exit.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "source_candidate_partial",
+        "statement": "exact resolver and explicit copy, JS failure cases; actual dirty/return and historical module opening pending",
+        "userFeedback": "RC357 original issues resolved per general user report; not a per-case acceptance result or RC358 regression proof."
+      },
+      "block": "I-A",
+      "baselineIssueEvidence": {
+        "kind": "user_confirmation",
+        "scope": "RC357 reported original issues and RC358 two hotfixes resolved; formal case remains not_run"
+      },
+      "d17AcceptanceClarification": "Examples/Reference selected in GENERATOR; open appropriate owning graph editor with dirty guard/return and exact kind."
+    },
+    {
+      "id": "U05",
+      "scenario": "Cold valid library and warm restart, no manual click; both generator card surfaces; new saved/published revision",
+      "expected": "Actual PNG decoded/displayed automatically; cold generation once, warm disk hit without eval, exact source key and stable unchanged cards, derived cache only; D18 applicable UI surfaces comply with RW_UI_design, complete Material Editor refresh required before I-B exit.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "source_candidate_partial",
+        "statement": "mock cold/warm demand tests; actual native PNG not run",
+        "userFeedback": "RC357 original issues resolved per general user report; not a per-case acceptance result or RC358 regression proof."
+      },
+      "block": "I-A",
+      "baselineIssueEvidence": {
+        "kind": "user_confirmation",
+        "scope": "RC357 reported original issues and RC358 two hotfixes resolved; formal case remains not_run"
+      }
+    },
+    {
+      "id": "U06",
+      "scenario": "Scroll/filter/resize/switch project and foreground; corrupt/unwritable cache, invalid recipe, saved draft, two revisions",
+      "expected": "No stale cross-scope result/starvation; bounded queue/retry/cancel, valid draft exact preview, invalid diagnostic, volatile image on write failure, no manual refresh; D18 applicable UI surfaces comply with RW_UI_design, complete Material Editor refresh required before I-B exit.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "source_candidate_partial",
+        "statement": "mock stale lease, draft SHA, volatile status; native permissions/PNG/foreground not run",
+        "userFeedback": "RC357 original issues resolved per general user report; not a per-case acceptance result or RC358 regression proof."
+      },
+      "block": "I-A",
+      "baselineIssueEvidence": {
+        "kind": "user_confirmation",
+        "scope": "RC357 reported original issues and RC358 two hotfixes resolved; formal case remains not_run"
+      }
+    },
+    {
+      "id": "U07",
+      "scenario": "Shared graph module dependency audit, browser/pointer/Inspector reuse, canonical styles",
+      "expected": "Neutral UI has no domain imports/math/store; separate adapters/history; no duplicate Canvas/host or CSS late overrides; source + native ordinary build; D18 applicable UI surfaces comply with RW_UI_design, complete Material Editor refresh required before I-B exit. D24: one shared Preview host/chrome/lifecycle, existing native adapters, no duplicate renderer or session; source-switch cancellation and stale frame fence; 2D preview distinct. D24: shared catalog projection and scene authority, exact pins and explicit instance creation, no duplicate library/store or graph host.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "source_candidate_partial",
+        "statement": "neutral common canvas source import test; full UI/Inspector audit and native build pending",
+        "userFeedback": "RC357 original issues resolved per general user report; not a per-case acceptance result or RC358 regression proof."
+      },
+      "block": "I-A",
+      "baselineIssueEvidence": {
+        "kind": "user_confirmation",
+        "scope": "RC357 reported original issues and RC358 two hotfixes resolved; formal case remains not_run"
+      },
+      "d17AcceptanceClarification": "Neutral shared PCS field renderer/Quick Bind, reuse existing tokens/SVG/CSS; no Construction domain imports or parallel math/store."
+    },
+    {
+      "id": "U08",
+      "scenario": "Ordinary PREPARE/Pilot; existing /0.3 and /3; baseline Box, both editors, D1-D7 representative native scenarios",
+      "expected": "R01–R05 pass, prior functions retained, no unauthorized protected diff, no PCS changes or expanded GPU scope; D18 applicable UI surfaces comply with RW_UI_design, complete Material Editor refresh required before I-B exit.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "source_candidate_partial",
+        "statement": "RC357 user reports original issues resolved, but Material 3D Preview delay and Generator absent in RT. RC358 targeted fixes: exact prepared resident composition packet, 32ms deferral retry, dynamic-only RT UV footprint. JS source checks PASS, native shader/Rust/Windows verification open.",
+        "requiredScenarios": [
+          "I-A-F1: first composition prepare MISS, same graph orbit/zoom HIT, changed source/parameter MISS; no stale frame or persistent interactive lag.",
+          "I-A-F2: direct and composition Generator on Box in BEAUTY/RT/FINAL supported routes, actual spatial pattern, ordinary fixed-map and neutral materials unchanged."
+        ]
+      },
+      "block": "I-A",
+      "baselineIssueEvidence": {
+        "kind": "user_confirmation",
+        "scope": "RC357 reported original issues and RC358 two hotfixes resolved; formal case remains not_run"
+      },
+      "d17AcceptanceClarification": "Repeat existing baseline workflow as written for I-A entry; separate I-B D17 exit tests new authoring formats, no dual mode or unauthorized protected diff."
+    },
+    {
+      "id": "P01",
+      "scenario": "Independent Radius locals; param/edge/expr mask fallback; save/open, disconnect/make-local and invalid active source",
+      "expected": "Exact local retained under every source; disconnect restores local/default, make-local copies valid effective value; invalid source no hidden fallback",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_only",
+        "scope": "Internal /0.4 Generator and /4 Material adapters; 135 exact Generator numeric Uniform port candidates, 19 shared Control variants, 20 Material local sockets; 5 complete Generator and one Material candidate fixtures. Existing Host/IR parity test authored; all Rust tests NOT RUN. Existing /0.3 and /3 runtime admission unchanged; no composite/pin, UI, publication or full PCS digest."
+      },
+      "block": "I-B",
+      "d17AcceptanceClarification": "New Graph/local workflow uses same PCS Inspector as example graph; distinct Disconnect/Make Local/Restore default actions."
+    },
+    {
+      "id": "P02",
+      "scenario": "Uniform length/count/color vs Field; typed math and broadcast; invalid dimension/enum/field→U",
+      "expected": "Qualified typed variants only; exact native values and correct spatial output; no implicit invalid casts, no per-texel Uniform compute D16: native authoritative typed evaluation and exact kernel representation; no independent JS PCS.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_only",
+        "scope": "Internal /0.4 Generator and /4 Material adapters; 135 exact Generator numeric Uniform port candidates, 19 shared Control variants, 20 Material local sockets; 5 complete Generator and one Material candidate fixtures. Existing Host/IR parity test authored; all Rust tests NOT RUN. Existing /0.3 and /3 runtime admission unchanged; no composite/pin, UI, publication or full PCS digest."
+      },
+      "block": "I-B"
+    },
+    {
+      "id": "P03",
+      "scenario": "Typed AST extraction parity Rust Construction/Texture/Material + JS; bounded invalid AST",
+      "expected": "Existing Construction oracles/EXPR codes preserved; add/sub/mul/div/neg exact; cycles/nonfinite/dimension/zero/depth/complexity diagnostic; no engine-to-engine dependency D16: one Rust expression implementation, existing Construction facade and legacy UI preview parity; no new JS evaluator.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_only",
+        "scope": "Internal /0.4 Generator and /4 Material adapters; 135 exact Generator numeric Uniform port candidates, 19 shared Control variants, 20 Material local sockets; 5 complete Generator and one Material candidate fixtures. Existing Host/IR parity test authored; all Rust tests NOT RUN. Existing /0.3 and /3 runtime admission unchanged; no composite/pin, UI, publication or full PCS digest."
+      },
+      "block": "I-B"
+    },
+    {
+      "id": "P04",
+      "scenario": "Vector components x/y/r/g/b/a, whole/partial switch, independent self component, cyclic vector read",
+      "expected": "Exact stable component refs, partial fallback, no competing whole/component sources, valid DAG accepted and cycles rejected",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_only",
+        "scope": "Internal /0.4 Generator and /4 Material adapters; 135 exact Generator numeric Uniform port candidates, 19 shared Control variants, 20 Material local sockets; 5 complete Generator and one Material candidate fixtures. Existing Host/IR parity test authored; all Rust tests NOT RUN. Existing /0.3 and /3 runtime admission unchanged; no composite/pin, UI, publication or full PCS digest."
+      },
+      "block": "I-B",
+      "dev05SourceNote": "Internal candidate identity and exact PROJECT Generator public parameter projection written; native and active host proof not run. See doc/current/IB_PCS_IMPLEMENTATION.md. Publish means model only; internal Save Revision retains validation.",
+      "d17AcceptanceClarification": "Compact per-component inline fields and source controls; no raw JSON in main Inspector."
+    },
+    {
+      "id": "P05",
+      "scenario": "Internal/public interface; two pinned instances override public values; expose/unexpose with consumers",
+      "expected": "Only public IDs in interface and overrides, private/unknown rejected, isolated instances, stable IDs and explicit pin update",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_only",
+        "scope": "Internal /0.4 Generator and /4 Material adapters; 135 exact Generator numeric Uniform port candidates, 19 shared Control variants, 20 Material local sockets; 5 complete Generator and one Material candidate fixtures. Existing Host/IR parity test authored; all Rust tests NOT RUN. Existing /0.3 and /3 runtime admission unchanged; no composite/pin, UI, publication or full PCS digest."
+      },
+      "block": "I-B",
+      "dev05SourceNote": "Internal candidate identity and exact PROJECT Generator public parameter projection written; native and active host proof not run. See doc/current/IB_PCS_IMPLEMENTATION.md. Publish means model only; internal Save Revision retains validation.",
+      "dev06SourceNote": "Exact recursive project closure and shared Material adapter authored; native tests NOT RUN; UI, authoring remap, actual persistence, runtime and qualification remain open. See doc/current/IB_PCS_IMPLEMENTATION.md."
+    },
+    {
+      "id": "P06",
+      "scenario": "Copy, paste, independent group, module Extract/Expand, binding/expr replace, Undo/Redo, saved internal revision reload",
+      "expected": "Complete typed closure and deterministic remap, no partial transaction or lost fallback; exact pins/relations retained; unsupported legacy explicitly rejected; D18 applicable UI surfaces comply with RW_UI_design, complete Material Editor refresh required before I-B exit.",
+      "status": "not_run",
+      "evidence": null,
+      "block": "I-B",
+      "dev05SourceNote": "Internal candidate identity and exact PROJECT Generator public parameter projection written; native and active host proof not run. See doc/current/IB_PCS_IMPLEMENTATION.md. Publish means model only; internal Save Revision retains validation.",
+      "dev06SourceNote": "Exact recursive project closure and shared Material adapter authored; native tests NOT RUN; UI, authoring remap, actual persistence, runtime and qualification remain open. See doc/current/IB_PCS_IMPLEMENTATION.md.",
+      "dev07SourceNote": "Candidate same-document Generator copy, explicit source replace/disconnect and UI receipt fences implemented; native tests NOT RUN; Extract/Expand, cross-document paste, Material authoring, actual history, persistence and runtime cutover open.",
+      "d17AcceptanceClarification": "Ordinary Save/Open/Save Revision/Module/Copy/Extract/Expand across one authoring path; no demo-only branch."
+    },
+    {
+      "id": "P07",
+      "scenario": "Native active identity oracle: rename/layout, inactive fallback, equivalent expression, masked default, active value/dependency/seed, A→B→A",
+      "expected": "Effective key equality only after validation, active input/context changes correct invalidation, authoring bytes/revision distinct; stale receipt never installed; cache versioned D16: native effective identity and validation before cache reuse, no client hash authority.; D18 applicable UI surfaces comply with RW_UI_design, complete Material Editor refresh required before I-B exit.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_only",
+        "scope": "Internal /0.4 Generator and /4 Material adapters; 135 exact Generator numeric Uniform port candidates, 19 shared Control variants, 20 Material local sockets; 5 complete Generator and one Material candidate fixtures. Existing Host/IR parity test authored; all Rust tests NOT RUN. Existing /0.3 and /3 runtime admission unchanged; no composite/pin, UI, publication or full PCS digest."
+      },
+      "block": "I-B",
+      "dev05SourceNote": "Internal candidate identity and exact PROJECT Generator public parameter projection written; native and active host proof not run. See doc/current/IB_PCS_IMPLEMENTATION.md. Publish means model only; internal Save Revision retains validation.",
+      "dev06SourceNote": "Exact recursive project closure and shared Material adapter authored; native tests NOT RUN; UI, authoring remap, actual persistence, runtime and qualification remain open. See doc/current/IB_PCS_IMPLEMENTATION.md.",
+      "dev07SourceNote": "Candidate same-document Generator copy, explicit source replace/disconnect and UI receipt fences implemented; native tests NOT RUN; Extract/Expand, cross-document paste, Material authoring, actual history, persistence and runtime cutover open."
+    },
+    {
+      "id": "P08",
+      "scenario": "Five PCS generators + real E01→Material→Box; both editor contexts; /0.4 and /4 roundtrip; actual native/GPU/Pilot",
+      "expected": "Circle outline, rectangle/circle, perforated panel, radial and composite independent instances pass numeric+visual oracle; Default Neutral and existing R/U/A regression; ordinary PREPARE and Windows D16: batched native closure and real UI/Generator/Material integration, no per-operation IPC.",
+      "status": "not_run",
+      "evidence": {
+        "kind": "partial_source_only",
+        "scope": "Internal /0.4 Generator and /4 Material adapters; 135 exact Generator numeric Uniform port candidates, 19 shared Control variants, 20 Material local sockets; 5 complete Generator and one Material candidate fixtures. Existing Host/IR parity test authored; all Rust tests NOT RUN. Existing /0.3 and /3 runtime admission unchanged; no composite/pin, UI, publication or full PCS digest."
+      },
+      "block": "I-B",
+      "dev05SourceNote": "Internal candidate identity and exact PROJECT Generator public parameter projection written; native and active host proof not run. See doc/current/IB_PCS_IMPLEMENTATION.md. Publish means model only; internal Save Revision retains validation.",
+      "dev06SourceNote": "Exact recursive project closure and shared Material adapter authored; native tests NOT RUN; UI, authoring remap, actual persistence, runtime and qualification remain open. See doc/current/IB_PCS_IMPLEMENTATION.md.",
+      "d17AcceptanceClarification": "Actual displayed result from ordinary New Graph and required PCS examples via GENERATOR; both editor contexts, no separate PCS mode; user opening alone not PASS."
+    },
+    {
+      "id": "M01",
+      "block": "II",
+      "scenario": "Same prepared material/effective values in preview/BEAUTY/RT/FINAL, compare raw typed inputs; existing opaque baseline regressions",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M02",
+      "block": "II",
+      "scenario": "Constant/image/generator/composition through UMP facade, exact pinned dependencies, no hidden bake",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M03",
+      "block": "II",
+      "scenario": "camera-only orbit no compile; shared material 10/100/1000 instances; p50/p95, RAM/VRAM, cache counters, invalidation",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M04",
+      "block": "II",
+      "scenario": "one object four Body/four materials, no geometry split at authoring",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M05",
+      "block": "II",
+      "scenario": "slot replacement keeps shape geometry hash; AS changes only if necessary; Undo",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M06",
+      "block": "II",
+      "scenario": "cylinder cap/side different materials, same surface provenance",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M07",
+      "block": "II",
+      "scenario": "retessellation + boolean valid/ambiguous/missing provenance, no silent remap",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M08",
+      "block": "II",
+      "scenario": "two instances with independent overrides, shared material program/geometry where legal",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M09",
+      "block": "II",
+      "scenario": "RGB(A) triangle known barycentrics, raster and RT including mirrored transform",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M10",
+      "block": "II",
+      "scenario": "corner discontinuity on shared vertex, UV/tangent/color alignment",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M11",
+      "block": "II",
+      "scenario": "color channel→Blend Mask, not implicit albedo; same output preview/RT",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M12",
+      "block": "II",
+      "scenario": "different attribute values per geometry/instance, same prepared material, history invalidation",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M13",
+      "block": "II",
+      "scenario": "standard GLB COLOR_0 + primitive material and RW G4 packed channels exact, reject incompatible",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "M14",
+      "block": "II",
+      "scenario": "invalid counts/IDs/resources, missing attrs, topology ambiguity, cancellation/restore diagnostics",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O01",
+      "block": "II",
+      "scenario": "native property registry and per-target/per-source capability parity; inactive default neutral, unsupported active property hard diagnostic",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O02",
+      "block": "II",
+      "scenario": "full/partial Bundle, explicit absent vs zero/default, split/combine/overlay, PCS bind/override and save/open, no legacy slot loss",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O03",
+      "block": "II",
+      "scenario": "opacity=0/1 and checker cutout in primary, shadow, reflection, secondary, FINAL; no force opaque misroute",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O04",
+      "block": "II",
+      "scenario": "fractional thin surface coverage, threshold/mip policies, convergence/AA, no color fringe, guide/history",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O05",
+      "block": "II",
+      "scenario": "opaque-vs-transmission differential fixture (opacity=1/transmission=1 glass, opacity=0 hole), Fresnel normal incidence and angle/TIR oracles",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O06",
+      "block": "II",
+      "scenario": "clear slab/wedge and acrylic, Snell, two interfaces, closed medium and inside-camera/nested-medium policy",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O07",
+      "block": "II",
+      "scenario": "tinted glass absorption ratio vs measured path length; same reference depth in mm, not object thickness param",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O08",
+      "block": "II",
+      "scenario": "frosted glass rough refraction, thin-walled sheet, generator-controlled roughness/tint; no incorrect fixed-texture-only route",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O09",
+      "block": "II",
+      "scenario": "cutout/solid dielectric/opaque on separate Body/slots with instance overrides; visibility flags and AS invalidation",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O10",
+      "block": "II",
+      "scenario": "Preview, BEAUTY and RT/FINAL capability matrix, explicit raster limitations, raw/denoise guides/history; no silent opaque fallback",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O11",
+      "block": "II",
+      "scenario": "coat/anisotropy/normal/height/emission model oracles; advanced SSS/fuzz/thin-film/dispersion/scatter as exact pinned descriptor scope, energy/units, supported target restrictions",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O12",
+      "block": "II",
+      "scenario": "physical material Mix vs parameter Blend, endpoint equivalence, normal/frame and categorical rejects, layer energy, no IOR average as closure mix",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O13",
+      "block": "II",
+      "scenario": "budgets >8 sampled sources, program/descriptor scaling, pure attribute no dummy image, packet ABI reject, immutable FINAL, stale/cancel/device loss/offline PREPARE",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "O14",
+      "block": "II",
+      "scenario": "old 5 transparent test assets re-authored as explicit model fixtures without modifying original; reference images/metrics, Windows/Pilot actual run; complete release cleanup/offline incl OIDN",
+      "expected": "Actual native/Windows/GPU evidence for scenario and oracle; see material_geometry/07, no source/mock substitution.",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/07_ACCEPTANCE_AND_ROADMAP_RU.md"
+    },
+    {
+      "id": "T01",
+      "block": "IV",
+      "scenario": "Geometry direction/height/edge",
+      "expected": "Analytic mm/space oracle and transform parity",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/08_RW_PROFESSIONAL_SURFACE_TOOLS_1_0_RU.md"
+    },
+    {
+      "id": "T02",
+      "block": "IV",
+      "scenario": "Curvature/cavity",
+      "expected": "Analytic oracle, supported domain and explicit unsupported diagnosis",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/08_RW_PROFESSIONAL_SURFACE_TOOLS_1_0_RU.md"
+    },
+    {
+      "id": "T03",
+      "block": "IV",
+      "scenario": "Procedural wear/dirt/detail",
+      "expected": "Deterministic multi-body evaluation, same material semantics in all targets",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/08_RW_PROFESSIONAL_SURFACE_TOOLS_1_0_RU.md"
+    },
+    {
+      "id": "T04",
+      "block": "IV",
+      "scenario": "Vertex paint",
+      "expected": "Point/corner seam, transaction cancel/undo/save",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/08_RW_PROFESSIONAL_SURFACE_TOOLS_1_0_RU.md"
+    },
+    {
+      "id": "T05",
+      "block": "IV",
+      "scenario": "Reprojection",
+      "expected": "Retessellation, deleted/ambiguous surfaces, explicit accept/no silent loss",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/08_RW_PROFESSIONAL_SURFACE_TOOLS_1_0_RU.md"
+    },
+    {
+      "id": "T06",
+      "block": "IV",
+      "scenario": "Export and attribute invalidation",
+      "expected": "G4/GLB profiles, attribute-only upload, frozen FINAL",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/08_RW_PROFESSIONAL_SURFACE_TOOLS_1_0_RU.md"
+    },
+    {
+      "id": "V01",
+      "block": "V",
+      "scenario": "Registry authoring",
+      "expected": "All qualified groups truthful, reserved disabled",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/09_RW_PROFESSIONAL_MATERIAL_1_0_RU.md"
+    },
+    {
+      "id": "V02",
+      "block": "V",
+      "scenario": "Master/instance PCS",
+      "expected": "Exact source, independent public overrides, explicit update and copy",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/09_RW_PROFESSIONAL_MATERIAL_1_0_RU.md"
+    },
+    {
+      "id": "V03",
+      "block": "V",
+      "scenario": "Curated materials",
+      "expected": "Physical class assets qualified with exact refs and bounds",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/09_RW_PROFESSIONAL_MATERIAL_1_0_RU.md"
+    },
+    {
+      "id": "V04",
+      "block": "V",
+      "scenario": "Material Set UI",
+      "expected": "Object/body/surface/instance assignment, normal workflow and undo",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/09_RW_PROFESSIONAL_MATERIAL_1_0_RU.md"
+    },
+    {
+      "id": "V05",
+      "block": "V",
+      "scenario": "Full graph composition",
+      "expected": "Images/generators/attrs, Bundle and physical Mix/Layer supported combinations",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/09_RW_PROFESSIONAL_MATERIAL_1_0_RU.md"
+    },
+    {
+      "id": "V06",
+      "block": "V",
+      "scenario": "Save/reopen/export",
+      "expected": "Exact resource closure and diagnostics; no silent downgrade",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/09_RW_PROFESSIONAL_MATERIAL_1_0_RU.md"
+    },
+    {
+      "id": "V07",
+      "block": "V",
+      "scenario": "Professional scenes",
+      "expected": "Actual Preview/BEAUTY/RT/FINAL; new feature coverage",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/09_RW_PROFESSIONAL_MATERIAL_1_0_RU.md"
+    },
+    {
+      "id": "F01",
+      "block": "VI",
+      "scenario": "Pass map and raw parity",
+      "expected": "All qualified optical and geometry inputs and no hidden fallback",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/10_RW_RT_FINAL_PRODUCTION_CONTRACT_1_0_RU.md"
+    },
+    {
+      "id": "F02",
+      "block": "VI",
+      "scenario": "Optical reference and convergence",
+      "expected": "Fresnel/TIR/absorption/coverage, secondary rays, AA measured",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/10_RW_RT_FINAL_PRODUCTION_CONTRACT_1_0_RU.md"
+    },
+    {
+      "id": "F03",
+      "block": "VI",
+      "scenario": "Interactive production performance",
+      "expected": "p50/p95 and stage receipts, cache, scenes 10/50/100 mats",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/10_RW_RT_FINAL_PRODUCTION_CONTRACT_1_0_RU.md"
+    },
+    {
+      "id": "F04",
+      "block": "VI",
+      "scenario": "Reconstruction",
+      "expected": "Actual supported NRD/RR backend, raw/guide/temporal tests",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/10_RW_RT_FINAL_PRODUCTION_CONTRACT_1_0_RU.md"
+    },
+    {
+      "id": "F05",
+      "block": "VI",
+      "scenario": "FINAL immutable job",
+      "expected": "Exact snapshot under edits, true SPP, cancellation",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/10_RW_RT_FINAL_PRODUCTION_CONTRACT_1_0_RU.md"
+    },
+    {
+      "id": "F06",
+      "block": "VI",
+      "scenario": "HDR/Viewer/OIDN",
+      "expected": "Actual HDR data and separate offline denoise",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/10_RW_RT_FINAL_PRODUCTION_CONTRACT_1_0_RU.md"
+    },
+    {
+      "id": "F07",
+      "block": "VI",
+      "scenario": "Stress and failure",
+      "expected": "Resource lifetime, AS/fences, device loss, shutdown",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/10_RW_RT_FINAL_PRODUCTION_CONTRACT_1_0_RU.md"
+    },
+    {
+      "id": "F08",
+      "block": "VI",
+      "scenario": "Clean delivery",
+      "expected": "Locked toolchain, offline PREPARE/Pilot, R/E",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/10_RW_RT_FINAL_PRODUCTION_CONTRACT_1_0_RU.md"
+    },
+    {
+      "id": "F09",
+      "block": "VI",
+      "scenario": "Integrated release",
+      "expected": "All applicable prior gates and approved scope, full source identity",
+      "status": "not_run",
+      "evidence": null,
+      "contract": "doc/contracts/material_geometry/10_RW_RT_FINAL_PRODUCTION_CONTRACT_1_0_RU.md"
+    }
+  ],
+  "professionalMaterial": {
+    "block": "V",
+    "status": "approved_direction_not_run",
+    "name": "PROFESSIONAL MATERIAL",
+    "contract": "doc/contracts/material_geometry/09_RW_PROFESSIONAL_MATERIAL_1_0_RU.md",
+    "note": "Detailed asset list and envelopes freeze before V; execution prerequisite II; E01–E05 cross-cutting final repeat VI."
+  },
+  "baseline": {
+    "build": "0.7.0-dev.17/R8-RC358",
+    "archive": "RW_KERNEL_MAX_R8_RC358_BLOCK_I_A_RUNTIME_HOTFIX_FULL_SOURCE.zip",
+    "sha256": "c8bb1bd512c71dcb4442ab99dd7115425d0532b9067b9ab95d6fb156845a6633",
+    "acceptance": "user_confirmed_working_baseline",
+    "statement": "да все работает принимаем как отправную точку",
+    "scope": "RC357 original issues and RC358 reported Material Preview lag / Generator RT defects; not per-case performance or full render qualification"
+  },
+  "productionRender": {
+    "block": "VI",
+    "status": "not_run",
+    "contract": "doc/contracts/material_geometry/10_RW_RT_FINAL_PRODUCTION_CONTRACT_1_0_RU.md"
+  }
+}

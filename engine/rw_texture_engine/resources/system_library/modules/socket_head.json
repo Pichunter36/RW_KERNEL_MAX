@@ -1,0 +1,198 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Socket Head Core",
+  "moduleId": "socket_head",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_socket_head",
+    "tile": {
+      "defaultSizeMm": [
+        24,
+        24
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          0
+        ],
+        "label": "Center",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "radius",
+        "type": "U.float",
+        "default": 6,
+        "label": "Head Radius",
+        "group": "Dimensions",
+        "unit": "mm",
+        "min": 4,
+        "max": 10
+      },
+      {
+        "id": "height",
+        "type": "U.float",
+        "default": 2,
+        "label": "Head Height",
+        "group": "Dimensions",
+        "unit": "mm",
+        "min": 1,
+        "max": 3
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "head",
+        "op": "shape2.circle@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "radiusMm": {
+            "param": "radius"
+          }
+        }
+      },
+      {
+        "id": "headDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "head",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "raised",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "headDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "height"
+          },
+          "bevelWidthMm": {
+            "value": 0.6
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "socket",
+        "op": "shape2.polygon@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "radiusMm": {
+            "value": 2.5
+          },
+          "sides": {
+            "value": 6
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "socketDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "socket",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "recess",
+        "op": "profile.recess@1",
+        "inputs": {
+          "sdf": {
+            "node": "socketDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "value": 0.75
+          },
+          "bevelWidthMm": {
+            "value": 0.4
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "combined",
+        "op": "height.add@1",
+        "inputs": {
+          "a": {
+            "node": "raised",
+            "port": "height"
+          },
+          "b": {
+            "node": "recess",
+            "port": "height"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "head",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "socketShape",
+        "type": "S.shape2",
+        "source": {
+          "node": "socket",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "combined",
+          "port": "height"
+        }
+      },
+      {
+        "id": "mask",
+        "type": "F.mask",
+        "source": {
+          "node": "raised",
+          "port": "feature"
+        }
+      }
+    ]
+  }
+}

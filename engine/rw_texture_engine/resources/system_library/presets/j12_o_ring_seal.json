@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "j12_o_ring_seal",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "o_ring_seal",
+    "revisionSha256": "35d2f3bf7040e80a4664e20c8db45a4a78b6c9eafd359da341a2d852ea5f9f76"
+  },
+  "tileSizeMm": [
+    36,
+    36
+  ],
+  "defaults": {
+    "radiusMm": 12,
+    "innerRadiusMm": 8,
+    "heightMm": 2,
+    "bevelMm": 2,
+    "profileMode": "round",
+    "featureColor": [
+      0.04,
+      0.045,
+      0.05
+    ],
+    "featureRoughness": 0.72,
+    "featureMetalness": 0
+  },
+  "presentation": {
+    "name": "O-Ring Seal",
+    "category": "Joints, Seams & Seals",
+    "description": "J12 · Rounded annular seal on a metallic substrate; center is not a through hole. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

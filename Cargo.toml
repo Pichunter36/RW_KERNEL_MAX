@@ -1,0 +1,29 @@
+# RW_KERNEL_MAX 0.8 I5-HF1: one Cargo workspace and one pinned lockfile.
+[workspace]
+members = ["engine/rw_kernel", "engine/rw_kernel_gpu", "sdk/rw_render_contracts_0_8/rust", "sdk/rw-pilot-client", "src-tauri", "sdk/rw_material_contracts_1_0", "engine/rw_material_system", "engine/rw_texture_engine", "engine/rw_texture_compiler", "engine/rw_expression_core"]
+resolver = "2"
+
+# Keep the existing fast development profile at the workspace root.
+[profile.dev-fast]
+inherits = "dev"
+opt-level = 0
+debug = 0
+incremental = true
+
+[profile.dev-fast.package.rw_kernel]
+opt-level = 2
+
+# Native frame processing and Tauri host must not run at opt-level=0 during GPU QA.
+# Keep incremental development speed without disabling LLVM for the render path.
+[profile.dev-fast.package.rw_kernel_gpu]
+opt-level = 2
+
+[profile.dev-fast.package.rw_kernel_max]
+opt-level = 2
+
+# RC18 / local pinned platform baseline. Created by DEV_BUILD_FAST.bat on Windows
+# from the EXACT registry versions in Cargo.lock; never edit global registry source.
+# These paths contain unmodified dependencies at P1; composition is NOT yet active.
+[patch.crates-io]
+wry = { path = "vendor/wry" }
+tauri-runtime-wry = { path = "vendor/tauri-runtime-wry" }

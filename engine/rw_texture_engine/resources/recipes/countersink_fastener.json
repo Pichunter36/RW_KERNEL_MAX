@@ -1,0 +1,248 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "countersink_fastener",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "depth",
+      "type": "U.float",
+      "default": 3,
+      "label": "Total Height / Depth",
+      "min": 1.5,
+      "max": 4,
+      "unit": "mm",
+      "group": "Profile"
+    },
+    {
+      "id": "step",
+      "type": "U.float",
+      "default": 1,
+      "label": "First Level",
+      "min": 0.1,
+      "max": 1.5,
+      "unit": "mm",
+      "group": "Profile"
+    },
+    {
+      "id": "bevel",
+      "type": "U.float",
+      "default": 3,
+      "label": "Outer Ramp Width",
+      "min": 0.5,
+      "max": 5,
+      "unit": "mm",
+      "group": "Profile"
+    },
+    {
+      "id": "shelf",
+      "type": "U.float",
+      "default": 2,
+      "label": "Shelf Width",
+      "min": 0,
+      "max": 4,
+      "unit": "mm",
+      "group": "Profile"
+    },
+    {
+      "id": "inner",
+      "type": "U.float",
+      "default": 2,
+      "label": "Inner Ramp Width",
+      "min": 0.5,
+      "max": 5,
+      "unit": "mm",
+      "group": "Profile"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "shape",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "radiusMm": {
+          "value": 20
+        }
+      }
+    },
+    {
+      "id": "distance",
+      "op": "shape2.distance@1",
+      "inputs": {
+        "shape": {
+          "node": "shape",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "op": "profile.countersink@1",
+      "inputs": {
+        "sdf": {
+          "node": "distance",
+          "port": "sdf"
+        },
+        "allowApproximate": {
+          "value": false
+        },
+        "heightMm": {
+          "param": "depth"
+        },
+        "stepHeightMm": {
+          "param": "step"
+        },
+        "bevelWidthMm": {
+          "param": "bevel"
+        },
+        "shelfWidthMm": {
+          "param": "shelf"
+        },
+        "innerWidthMm": {
+          "param": "inner"
+        }
+      }
+    },
+    {
+      "id": "normal",
+      "op": "height.normal@1",
+      "inputs": {
+        "height": {
+          "node": "profile",
+          "port": "height"
+        }
+      }
+    },
+    {
+      "id": "encode",
+      "op": "height.encode@1",
+      "inputs": {
+        "height": {
+          "node": "profile",
+          "port": "height"
+        },
+        "minHeightMm": {
+          "value": -4
+        },
+        "maxHeightMm": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "profile",
+          "port": "feature"
+        },
+        "background": {
+          "value": [
+            0.08,
+            0.08,
+            0.08
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.45,
+            0.45,
+            0.45
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "normalTS",
+      "semantic": "normalTS",
+      "encoding": "normal8.rgb",
+      "source": {
+        "node": "normal",
+        "port": "out"
+      }
+    },
+    {
+      "id": "height",
+      "semantic": "height",
+      "encoding": "data16.r",
+      "source": {
+        "node": "encode",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "profile",
+        "port": "feature"
+      }
+    },
+    {
+      "id": "edge",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "profile",
+        "port": "edge"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Countersink \u00b7 Fastener Recess",
+    "description": "Two metric ramps with a finite intermediate shelf; no geometric displacement. Height encoding [-4,0] mm; center-sampled masks.",
+    "category": "Hard-Surface Components",
+    "nodePositions": {
+      "shape": [
+        0,
+        0
+      ],
+      "distance": [
+        220,
+        0
+      ],
+      "profile": [
+        440,
+        0
+      ],
+      "normal": [
+        0,
+        180
+      ],
+      "encode": [
+        220,
+        180
+      ],
+      "color": [
+        440,
+        180
+      ]
+    }
+  }
+}

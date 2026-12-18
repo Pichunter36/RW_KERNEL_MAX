@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s09_solar_array_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "solar_cells",
+    "revisionSha256": "0b858afdcdfe3c261e9b2be4a0add007cd81de1bd180650739779cfb57848107"
+  },
+  "tileSizeMm": [
+    144,
+    100
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Solar Array Panel",
+    "category": "Spacecraft Surfaces",
+    "description": "S09 · Regular finite photovoltaic cell array and individual busbars. Visual appearance only; not engineering simulation."
+  }
+}

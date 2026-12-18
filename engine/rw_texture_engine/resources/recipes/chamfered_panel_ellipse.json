@@ -1,0 +1,174 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "chamfered_panel_ellipse",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      80
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "chamfer",
+      "type": "U.float",
+      "default": 8,
+      "label": "Chamfer",
+      "min": 0,
+      "max": 25,
+      "unit": "mm",
+      "group": "Geometry"
+    },
+    {
+      "id": "rotation",
+      "type": "U.float",
+      "default": 20,
+      "label": "Ellipse Rotation",
+      "min": -180,
+      "max": 180,
+      "unit": "deg",
+      "group": "Geometry"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.chamferedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            80,
+            60
+          ]
+        },
+        "chamferMm": {
+          "param": "chamfer"
+        }
+      }
+    },
+    {
+      "id": "hole",
+      "op": "shape2.ellipse@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            42,
+            24
+          ]
+        },
+        "rotationDeg": {
+          "param": "rotation"
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "hole",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "coverage",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "cut",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "coverage",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "coverage",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Chamfered Panel + Ellipse",
+    "description": "Chamfered panel with elliptical cutout; shared analytic geometry and direct coverage. Ellipse is an implicit distance.",
+    "category": "Fundamentals",
+    "nodePositions": {
+      "panel": [
+        0,
+        80
+      ],
+      "hole": [
+        220,
+        80
+      ],
+      "cut": [
+        440,
+        80
+      ],
+      "coverage": [
+        660,
+        80
+      ],
+      "color": [
+        880,
+        80
+      ]
+    }
+  }
+}

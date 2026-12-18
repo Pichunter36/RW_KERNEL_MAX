@@ -1,0 +1,217 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "staggered_perforation",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "counts",
+      "type": "U.ivec2",
+      "default": [
+        4,
+        4
+      ],
+      "label": "Count X / Y",
+      "group": "Array"
+    },
+    {
+      "id": "pitch",
+      "type": "U.vec2",
+      "default": [
+        15,
+        12
+      ],
+      "label": "Pitch X / Y",
+      "group": "Array",
+      "unit": "mm"
+    },
+    {
+      "id": "shift",
+      "type": "U.float",
+      "default": 0.5,
+      "label": "Odd Row Shift",
+      "group": "Array",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "holeRadius",
+      "type": "U.float",
+      "default": 3,
+      "label": "Hole Radius",
+      "group": "Array",
+      "min": 1,
+      "max": 7,
+      "unit": "mm"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.roundedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            92,
+            52
+          ]
+        },
+        "cornerRadiusMm": {
+          "value": 4
+        }
+      }
+    },
+    {
+      "id": "hole",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "radiusMm": {
+          "param": "holeRadius"
+        }
+      }
+    },
+    {
+      "id": "array",
+      "op": "array.staggered@1",
+      "inputs": {
+        "shape": {
+          "node": "hole",
+          "port": "shape"
+        },
+        "arrayCounts": {
+          "param": "counts"
+        },
+        "pitchXYMm": {
+          "param": "pitch"
+        },
+        "rowShift": {
+          "param": "shift"
+        },
+        "alignment": {
+          "value": "center"
+        },
+        "rotationDeg": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "array",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "mask",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "cut",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "mask",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "mask",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Staggered Array \u00b7 Perforation",
+    "description": "Odd rows are shifted by a fraction of X pitch. Center alignment uses the placement bounds, then holes are subtracted from the panel.",
+    "category": "Industrial Patterns",
+    "nodePositions": {
+      "panel": [
+        0,
+        0
+      ],
+      "hole": [
+        220,
+        0
+      ],
+      "array": [
+        440,
+        0
+      ],
+      "cut": [
+        660,
+        0
+      ],
+      "mask": [
+        0,
+        180
+      ],
+      "color": [
+        220,
+        180
+      ]
+    }
+  }
+}

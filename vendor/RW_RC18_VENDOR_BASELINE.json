@@ -1,0 +1,24 @@
+{
+  "contract": "RW_RC18_PINNED_DEPENDENCIES_0.1",
+  "status": "unmodified-baseline-not-composition-integration",
+  "versions": {
+    "wry": "0.57.1",
+    "tauri-runtime-wry": "2.12.3"
+  },
+  "records": [
+    {
+      "name": "wry",
+      "version": "0.57.1",
+      "manifestSha256": "81c19e35fe5c12c653de62f942f145be35f08e46e30b76bad5db6c56518b4e66",
+      "sourceSha256": "9db9efed8c32d9ae1f948f7b87c278a704c0e6c71d3a7aca9296f75756be3e77",
+      "file": "src/webview2/mod.rs"
+    },
+    {
+      "name": "tauri-runtime-wry",
+      "version": "2.12.3",
+      "manifestSha256": "88bdc06cd424f92acd4da737c17200fdf1301982def6a9204afab32c37a1cf70",
+      "sourceSha256": "ec343fc347aff1fb5327100df2541992e47eb6be1ddb55102170e2253b9c6d59",
+      "file": "src/lib.rs"
+    }
+  ]
+}

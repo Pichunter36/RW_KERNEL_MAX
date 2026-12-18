@@ -1,0 +1,20 @@
+[package]
+name = "rw_kernel_gpu"
+version = "0.7.0-dev.17"
+edition = "2021"
+description = "Standalone GPU backend registry and render-scene contract for RW_KERNEL"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+rw_material_contracts = { path = "../../sdk/rw_material_contracts_1_0", version = "=1.0.0-alpha.1" }
+rw_render_contracts = { path = "../../sdk/rw_render_contracts_0_8/rust", version = "=0.8.0-alpha.1" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+rw_material_system = { path = "../rw_material_system", version = "=1.0.0-alpha.1" }
+png = "=0.18.1"
+rw_texture_engine = { path = "../rw_texture_engine", version = "=0.1.0-alpha.1" }

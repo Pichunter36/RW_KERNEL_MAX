@@ -1,0 +1,218 @@
+// RC83 RT2-A: GPU-only physically based BRDF / MIS shader candidate.
+// SAME DXR root signature, BLAS/TLAS, 16-byte payload, HDR history and D3D12
+// session as RT1B. No additional host ABI or resources.
+// Radiometry: GGX visible-normal sampling, Smith height-correlated masking,
+// Fresnel-Schlick, cosine diffuse, uniform-hemisphere NEE with power-heuristic
+// MIS against BSDF sampling. Environment is the original RWIB mip 0, NOT a
+// prefiltered specular approximation. Studio directional-light rig retains its
+// existing authored (non-photometric) intensity semantics.
+#include "../dxr/dxr_first_frame.hlsl"
+
+static const uint RW_RT2_MAX_DEPTH=3u; // primary + three secondary segments
+static const uint RW_RT2_MISS_FLAG=0x80000000u; // 16-byte payload ABI unchanged
+
+float rwRt2Random(uint s) {
+    return (float(rwHash(s)&0x00ffffffu)+0.5f)*(1.0f/16777216.0f);
+}
+float rwRt2PowerWeight(float a,float b) {
+    float a2=a*a,b2=b*b;
+    return a2/max(1.0e-20f,a2+b2);
+}
+void rwRt2Basis(float3 n,out float3 t,out float3 b) {
+    float3 a=abs(n.z)<0.9f?float3(0,0,1):float3(0,1,0);
+    t=normalize(cross(a,n));b=cross(n,t);
+}
+float3 rwRt2CosineHemisphere(float3 n,float2 u) {
+    float r=sqrt(u.x),phi=(2.0f*RW_PI)*u.y;
+    float3 t,b;rwRt2Basis(n,t,b);
+    return normalize(t*(r*cos(phi))+b*(r*sin(phi))+n*sqrt(max(0,1-u.x)));
+}
+float3 rwRt2UniformHemisphere(float3 n,float2 u) {
+    float z=u.x,r=sqrt(max(0,1-z*z)),phi=(2.0f*RW_PI)*u.y;
+    float3 t,b;rwRt2Basis(n,t,b);
+    return normalize(t*(r*cos(phi))+b*(r*sin(phi))+n*z);
+}
+float rwRt2GGXD(float nh,float alpha) {
+    float a2=alpha*alpha, d=nh*nh*(a2-1.0f)+1.0f;
+    return a2/(RW_PI*d*d);
+}
+float rwRt2Lambda(float nd,float alpha) {
+    float n=max(1.0e-5f,nd);
+    float tan2=max(0,1.0f-n*n)/(n*n);
+    return 0.5f*(sqrt(1.0f+alpha*alpha*tan2)-1.0f);
+}
+float rwRt2SpecProbability(float3 f0) {
+    float avg=dot(f0,float3(0.2126f,0.7152f,0.0722f));
+    return clamp(0.24f+0.62f*avg,0.10f,0.90f);
+}
+// Heitz GGX visible-normal distribution (isotropic VNDF), local V.z>0.
+float3 rwRt2SampleVndf(float3 n,float3 v,float alpha,float2 u) {
+    float3 t,b;rwRt2Basis(n,t,b);
+    float3 vl=float3(dot(v,t),dot(v,b),dot(v,n));
+    float3 vh=normalize(float3(alpha*vl.x,alpha*vl.y,max(1.0e-5f,vl.z)));
+    float lensq=dot(vh.xy,vh.xy);
+    float3 t1=lensq>1.0e-8f?float3(-vh.y,vh.x,0.0f)*rsqrt(lensq):float3(1,0,0);
+    float3 t2=cross(vh,t1);
+    float r=sqrt(u.x),phi=2.0f*RW_PI*u.y;
+    float p1=r*cos(phi),p2=r*sin(phi);
+    float s=0.5f*(1.0f+vh.z);
+    p2=lerp(sqrt(max(0.0f,1.0f-p1*p1)),p2,s);
+    float3 nh=p1*t1+p2*t2+sqrt(max(0,1.0f-p1*p1-p2*p2))*vh;
+    float3 h=normalize(float3(alpha*nh.x,alpha*nh.y,max(0,nh.z)));
+    float3 hw=normalize(t*h.x+b*h.y+n*h.z);
+    return normalize(reflect(-v,hw));
+}
+// BRDF f (not f*cos) plus full mixture-direction PDF, consistent with VNDF.
+float3 rwRt2Bsdf(float3 n,float3 v,float3 l,float3 base,float metallic,
+                  float roughness,out float pdf) {
+    pdf=0.0f;
+    float nv=dot(n,v),nl=dot(n,l);
+    if(nv<=1.0e-5f||nl<=1.0e-5f)return 0.0f;
+    float3 h=v+l;
+    if(dot(h,h)<=1.0e-12f)return 0.0f;
+    h=normalize(h);
+    float nh=max(0,dot(n,h)),vh=max(0,dot(v,h));
+    if(nh<=0||vh<=0)return 0.0f;
+    float alpha=max(0.0016f,roughness*roughness);
+    float D=rwRt2GGXD(nh,alpha);
+    float lambdaV=rwRt2Lambda(nv,alpha),lambdaL=rwRt2Lambda(nl,alpha);
+    float G2=1.0f/(1.0f+lambdaV+lambdaL);
+    float G1v=1.0f/(1.0f+lambdaV);
+    float3 f0=lerp(float3(0.04f,0.04f,0.04f),base,metallic);
+    float3 F=rwFresnel(vh,f0);
+    float3 spec=F*(D*G2/max(1.0e-7f,4.0f*nv*nl));
+    float3 diff=(1.0f-metallic)*(1.0f-F)*base/RW_PI;
+    // VNDF half-vector PDF times reflection Jacobian: D*G1(v)/(4*n.v).
+    float pdfSpec=D*G1v/max(1.0e-7f,4.0f*nv);
+    float pdfDiff=nl/RW_PI;
+    float pSpec=rwRt2SpecProbability(f0);
+    pdf=pSpec*pdfSpec+(1.0f-pSpec)*pdfDiff;
+    return diff+spec;
+}
+float3 rwRt2Environment(float3 dir) {
+    return max(0.0f,rwStudioSpec(dir,0.0f))*max(0.0f,BeautyLight0.z);
+}
+uint rwRt2Seed(float3 hit,uint primitive,uint depth) {
+    uint seed=rwHash(asuint(hit.x)^rwHash(asuint(hit.y))^
+        rwHash(asuint(hit.z))^rwHash(primitive*0x9e3779b9u)^
+        rwHash(depth*0x85ebca6bu)^rwHash((uint)CameraOrigin.w*0xc2b2ae35u));
+    return seed;
+}
+
+[shader("raygeneration")]
+void RW_RT_RayGen() {
+    uint2 pixel=DispatchRaysIndex().xy;
+    float2 dimensions=float2(DispatchRaysDimensions().xy);
+    uint sampleIndex=(uint)CameraOrigin.w;
+    uint seed=rwHash(pixel.x*1973u^pixel.y*9277u^sampleIndex*26699u);
+    float2 jitter=sampleIndex==0u?float2(0.0f,0.0f):
+        float2(rwRt2Random(seed),rwRt2Random(seed^0xa511e9b3u))-0.5f;
+    float2 p=(float2(pixel)+0.5f+jitter)/dimensions*2.0f-1.0f;
+    p.y=-p.y;
+    bool ortho=CameraForward.w>0.5f;
+    RayDesc ray;
+    ray.Origin=ortho?CameraOrigin.xyz+p.x*CameraRight.xyz+p.y*CameraUp.xyz:
+                     CameraOrigin.xyz;
+    ray.Direction=ortho?normalize(CameraForward.xyz):
+        normalize(CameraForward.xyz+p.x*CameraRight.xyz+p.y*CameraUp.xyz);
+    ray.TMin=0.01f;ray.TMax=1.0e9f;
+    HitPayload payload;payload.color=0;payload.rayDepth=0;
+    TraceRay(Scene,RAY_FLAG_FORCE_OPAQUE,0xff,0,1,0,ray,payload);
+    float3 radiance=max(payload.color,0.0f);
+    if(CameraUp.w>0.5f){
+        float3 previous=sampleIndex>0u?LinearHDRAccum[pixel].xyz:0.0f;
+        float3 mean=previous+(radiance-previous)/float(sampleIndex+1u);
+        LinearHDRAccum[pixel]=float4(mean,1);
+        if(CameraRight.w>0.5f)
+            Frame[pixel]=float4(rwDisplayLinear(mean,BeautyLight0.y),1);
+    }else Frame[pixel]=float4(rwDisplayLinear(radiance,BeautyLight0.y),1);
+}
+
+[shader("miss")]
+void RW_RT_Miss(inout HitPayload payload) {
+    payload.color=BeautyLight0.x<0.5f?rwRt2Environment(WorldRayDirection()):
+        float3(0.04f,0.048f,0.057f);
+    payload.rayDepth|=RW_RT2_MISS_FLAG;
+}
+
+[shader("closesthit")]
+void RW_RT_ClosestHit(inout HitPayload payload,
+                      in BuiltInTriangleIntersectionAttributes attributes) {
+    uint depth=payload.rayDepth & ~RW_RT2_MISS_FLAG;
+    RWBeautySurface surf=BeautySurfaces[InstanceID()];
+    float3 bary=float3(1-attributes.barycentrics.x-attributes.barycentrics.y,
+                       attributes.barycentrics.x,attributes.barycentrics.y);
+    uint corner=surf.normalStart+PrimitiveIndex()*3u;
+    float3 localN=normalize(BeautyNormals[corner].xyz*bary.x+
+        BeautyNormals[corner+1u].xyz*bary.y+BeautyNormals[corner+2u].xyz*bary.z);
+    float3 n=normalize(mul(localN,(float3x3)WorldToObject3x4()));
+    float3 v=normalize(-WorldRayDirection());
+    if(dot(n,v)<0)n=-n;
+    float3 base=max(surf.baseMetallic.xyz,0.0f);
+    float metallic=saturate(surf.baseMetallic.w);
+    float roughness=clamp(surf.roughCoat.x,0.04f,1.0f);
+    float3 f0=lerp(float3(0.04f,0.04f,0.04f),base,metallic);
+    float3 hit=WorldRayOrigin()+RayTCurrent()*WorldRayDirection();
+    float epsilon=max(0.05f,RayTCurrent()*1.0e-4f);
+    uint seed=rwRt2Seed(hit,PrimitiveIndex(),depth);
+    float3 direct=0.0f;
+    if(BeautyLight0.x<0.5f){
+        // HDR NEE: hemisphere sampling with explicit solid-angle PDF and
+        // power-heuristic MIS. Luminance-distribution sampling is RT2-B.
+        float3 lightDir=rwRt2UniformHemisphere(n,float2(
+            rwRt2Random(seed^0x51ed270bu),rwRt2Random(seed^0xc1b2d9abu)));
+        float pdfLight=1.0f/(2.0f*RW_PI);
+        float pdfBsdf=0.0f;
+        float3 f=rwRt2Bsdf(n,v,lightDir,base,metallic,roughness,pdfBsdf);
+        float mis=depth<RW_RT2_MAX_DEPTH?
+            rwRt2PowerWeight(pdfLight,pdfBsdf):1.0f;
+        float visibility=rwShadowVisibility(hit,n,lightDir,epsilon);
+        direct=f*rwRt2Environment(lightDir)*max(0,dot(n,lightDir))*
+            (mis/pdfLight)*visibility;
+    }else{
+        // The existing Studio LIGHTS rig uses authored, non-photometric
+        // intensities. Do not claim its radiometric calibration here.
+        float3 key=normalize(float3(-0.65f,-0.45f,1.2f));
+        float3 fill=normalize(float3(0.8f,0.25f,0.65f));
+        float3 rim=normalize(float3(0.15f,0.9f,0.75f));
+        float3 dirs[3]={key,fill,rim};
+        float3 energy[3]={float3(1.0f,0.96f,0.91f)*BeautyLight1.x,
+            float3(0.76f,0.84f,1.0f)*BeautyLight1.y,
+            float3(1,1,1)*BeautyLight1.z};
+        [unroll]for(uint i=0;i<3u;++i){
+            float3 dir=rwLightConeSample(dirs[i],0.04f,hit,(uint)CameraOrigin.w,
+                                         17u+13u*i);
+            float pdf=0.0f;
+            float3 f=rwRt2Bsdf(n,v,dir,base,metallic,roughness,pdf);
+            direct+=f*energy[i]*max(0,dot(n,dir))*
+                    rwShadowVisibility(hit,n,dir,epsilon);
+        }
+    }
+    if(depth<RW_RT2_MAX_DEPTH){
+        float specProbability=rwRt2SpecProbability(f0);
+        bool spec=rwRt2Random(seed^0x7b7d159cu)<specProbability;
+        float2 u=float2(rwRt2Random(seed^0x3193e55cu),
+                        rwRt2Random(seed^0x6a09e667u));
+        float3 l=spec?rwRt2SampleVndf(n,v,max(0.0016f,roughness*roughness),u):
+                       rwRt2CosineHemisphere(n,u);
+        float pdf=0.0f;
+        float3 f=rwRt2Bsdf(n,v,l,base,metallic,roughness,pdf);
+        float nl=max(0.0f,dot(n,l));
+        if(nl>1.0e-5f&&pdf>1.0e-9f){
+            RayDesc nextRay;
+            nextRay.Origin=hit+n*epsilon;
+            nextRay.Direction=l;
+            nextRay.TMin=epsilon*0.5f;nextRay.TMax=1.0e9f;
+            HitPayload indirect;indirect.color=0.0f;indirect.rayDepth=depth+1u;
+            TraceRay(Scene,RAY_FLAG_FORCE_OPAQUE,0xff,0,1,0,nextRay,indirect);
+            float3 incoming=max(0.0f,indirect.color);
+            if(BeautyLight0.x<0.5f && (indirect.rayDepth&RW_RT2_MISS_FLAG)!=0u){
+                float pLight=1.0f/(2.0f*RW_PI);
+                incoming*=rwRt2PowerWeight(pdf,pLight);
+            }
+            direct+=incoming*f*(nl/pdf);
+        }
+    }
+    payload.color=max(0.0f,direct);
+    payload.rayDepth=depth; // only true miss shaders set the high-bit marker
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "rw.texture.recipe/0.3",
+  "domain": "texture2d",
+  "id": "lesson_e01",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "stripe",
+      "op": "pattern.stripe@2",
+      "inputs": {
+        "count": {
+          "value": 8
+        },
+        "duty": {
+          "value": 0.5
+        },
+        "axis": {
+          "value": "u"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "stripe",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Stripe",
+    "category": "Examples / Foundation",
+    "nodePositions": {
+      "stripe": [
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createPreviewLightingStore} from '../ui/preview_lighting.js';
+import {createPreviewMaterialStore} from '../ui/preview_materials.js';
+import {createNativeBeautyAppearance} from '../ui/native_beauty_bridge.js';
+import {validateNativeBeautyAppearance} from '../ui/renderer/native_beauty_input.js';
+import {normalizeProjectAppearance,exportProjectAppearance,PROJECT_APPEARANCE_CONTRACT} from '../ui/project_appearance.js';
+const from = name => readFileSync(new URL(`../${name}`,import.meta.url),'utf8');
+test('LIGHT-2A: unchanged v1 Project stays byte-contract 0.1, advanced edits save in 0.2 and roundtrip',()=>{
+ const l=createPreviewLightingStore(),m=createPreviewMaterialStore();
+ const old=exportProjectAppearance(m,l,[]);
+ assert.equal(old.contract,PROJECT_APPEARANCE_CONTRACT);
+ assert.equal(Object.hasOwn(old.lighting,'studioLightDetails'),true);
+ const d=l.getLighting().studioLightDetails; d[0].colorLinear[0]=0;
+ assert.equal(l.getLighting().studioLightDetails[0].colorLinear[0],1,'consumer cannot mutate stored details via getLighting');
+ const customized=l.getLighting().studioLightDetails;
+ customized[0]={...customized[0],colorLinear:[.12,.34,.56],widthScale:2,heightScale:.5};
+ l.setLighting({studioLightDetails:customized});
+ const advanced=exportProjectAppearance(m,l,[]);
+ assert.equal(advanced.contract,PROJECT_APPEARANCE_CONTRACT);
+ assert.equal(advanced.lighting.studioLightDetails[0].widthScale,2);
+ const reopen=normalizeProjectAppearance(advanced,[]);
+ const l2=createPreviewLightingStore();l2.loadProjectState(reopen.lighting);
+ assert.deepEqual(exportProjectAppearance(m,l2,[]),advanced);
+ assert.throws(()=>normalizeProjectAppearance({...old,lighting:{...old.lighting,unexpected:customized}},[]),/PROJECT_LIGHTING_FIELDS_INVALID/);
+ assert.throws(()=>normalizeProjectAppearance({...advanced,lighting:{...advanced.lighting,studioLightDetails:undefined}},[]),/RW_LIGHT2_DETAILS_INVALID/);
+});
+test('LIGHT-2A: native progressive receives three validated color and size detail values',()=>{
+ const l=createPreviewLightingStore(),m=createPreviewMaterialStore();
+ const detail=l.getLighting().studioLightDetails;detail[2].colorLinear=[1,0,0];
+ detail[2].widthScale=1.75;l.setLighting({studioLightDetails:detail});
+ const out=createNativeBeautyAppearance(l,m);
+ assert.deepEqual(out.lighting.studioLightDetails[2],detail[2]);
+ assert.equal(validateNativeBeautyAppearance(out),out);
+ out.lighting.studioLightDetails[1].heightScale=10;
+ assert.throws(()=>validateNativeBeautyAppearance(out),/LIGHTING_INVALID/);
+});
+test('LIGHT-2A: C++/Rust native ABI has versioned V4 and the same 3 * 20 byte payload',()=>{
+ const h=from('engine/rw_kernel_gpu/backends/d3d12_raster/rw_raster_backend_abi.h');
+ const rs=from('src-tauri/src/rw_gpu_scene_pod.rs');
+ const dcomp=from('engine/rw_kernel_gpu/runtime/dcomp/rw_gpu_dcomp_session.cpp');
+ assert.match(h,/sizeof\(RwRasterBeautyRequestRt6V4\)==152/);
+ assert.match(rs,/size_of::<Beauty>\(\)==304/);
+ assert.match(rs,/abi:if !emission_colors\.is_empty\(\)\{0x0008061C\}else if matches!\(mode,10\|11\)\{0x0008061B\}else\{0x00080410\}/);
+ assert.match(dcomp,/g->beauty\.v11\.v10\.v9\.v8\.v7\.lights\[i\]=v/);
+ assert.match(from('engine/rw_kernel_gpu/backends/rt_beauty/rt1b_shared_device.h'),/add\(rt6V4->lights,sizeof\(rt6V4->lights\)\)/);
+});

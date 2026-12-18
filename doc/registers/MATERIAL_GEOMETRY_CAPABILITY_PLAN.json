@@ -1,0 +1,151 @@
+{
+  "schema": "rw.artist.plan53.materialGeometryCapabilityPlan/1",
+  "status": "planning only; NOT executable registry; all targets not_run",
+  "baseline": {
+    "build": "0.7.0-dev.17/R8-RC358",
+    "sha256": "c8bb1bd512c71dcb4442ab99dd7115425d0532b9067b9ab95d6fb156845a6633"
+  },
+  "descriptorFreeze": {
+    "block": "II",
+    "reference": "OpenPBR Surface 1.1.2 exact NodeDefs and hashes pinned in doc/references/openpbr_1_1_2/PIN.json; full domain/rate freeze pending",
+    "requiredFields": [
+      "stable property ID",
+      "native vs RW extension",
+      "type",
+      "quantity",
+      "unit",
+      "default",
+      "range/constraint",
+      "rate",
+      "encoding/frame",
+      "presence",
+      "per-source/per-target capability",
+      "numeric oracle",
+      "native receipt"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "UMP",
+      "block": "II",
+      "target": "Single preparation facade and exact identity",
+      "gates": "M01-M03 B05 B07",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "MAS",
+      "block": "II",
+      "target": "Object Body Surface Face slots, discrete ID, overrides",
+      "gates": "M04-M08 M14",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "GAS",
+      "block": "II",
+      "target": "POINT/CORNER RGBA mask, slot FACE, explicit instance data",
+      "gates": "M09-M14",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "SC",
+      "block": "II",
+      "target": "Geometry context and all pass semantics",
+      "gates": "M01 M09-M14",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "FullPropertyRegistry",
+      "block": "II",
+      "target": "OpenPBR and RW extensions; full/partial presence map",
+      "gates": "O01 O02",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "Coverage",
+      "block": "II",
+      "target": "Opacity vs transmission, cutout and fractional coverage",
+      "gates": "O03 O04 O09",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "Transmission",
+      "block": "II",
+      "target": "IOR/roughness/tint/depth/thin/nested media",
+      "gates": "O05-O10 O14",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "AdvancedOptics",
+      "block": "II",
+      "target": "Coat, anisotropy, SSS, fuzz, thin film etc pinned scope",
+      "gates": "O11 O12",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "GPUCapacity",
+      "block": "II",
+      "target": "ABI, sources, memory, fence",
+      "gates": "B09-B13 O13",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "ProfessionalSurface",
+      "block": "IV",
+      "target": "Procedural attribute, paint/reprojection",
+      "gates": "D01-D02 T01-T06",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "ProfessionalMaterial",
+      "block": "V",
+      "target": "Authoring and collection",
+      "gates": "V01-V07",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "RTFinal",
+      "block": "VI",
+      "target": "Production quality, performance, guides, snapshots",
+      "gates": "F01-F09",
+      "status": "not_run",
+      "evidence": null
+    }
+  ],
+  "targetAxes": [
+    "Uniform",
+    "Image",
+    "Generator",
+    "Geometry Attribute",
+    "Composition"
+  ],
+  "passes": [
+    "Material Preview",
+    "BEAUTY",
+    "RT",
+    "FINAL"
+  ],
+  "propertyGroups": [
+    "Base",
+    "Specular",
+    "Coat",
+    "Normal/Bump/Height (RW extensions identified)",
+    "Transmission",
+    "Emission",
+    "Geometry/Opacity",
+    "Subsurface",
+    "Fuzz",
+    "Thin Film"
+  ],
+  "policy": "No supported claim until exact property/source/pass/native oracle. Reserved and unsupported states explicit. Exact descriptor inventory before II, no guessed default or ABI."
+}

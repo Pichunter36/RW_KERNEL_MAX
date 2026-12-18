@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s04_mli_seam_attachment_strip",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "thermal_blanket_seam",
+    "revisionSha256": "1f921ab8cf4d16136ad001aafb96d2bc1135ab290fa69a22cbbf8547358e6844"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "MLI Seam & Attachment Strip",
+    "category": "Spacecraft Surfaces",
+    "description": "S04 · Folded foil with independent attachment strip. Visual appearance only; not engineering simulation."
+  }
+}

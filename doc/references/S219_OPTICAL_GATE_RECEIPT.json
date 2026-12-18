@@ -1,0 +1,58 @@
+{
+  "sourceBuild": "0.7.0-dev.17/R8-RC358-S219_34",
+  "parentBuild": "0.7.0-dev.17/R8-RC358-S217_34",
+  "parentArchiveSHA256": "1acd27caddd1b7947e9d92cef3367c47b8270900e1ae1b9cb98ee2f20b131c4c",
+  "rejectedS218ArchiveSHA256": "ba9babdd91ea603b3f2c753f7927066d05e9c3e350084889020c8c20749cfc7e",
+  "ownerS217CheckpointSHA256": "82a0aa433234e2961d24ca88c17e427a97e1bfd192abfdf8ced534af6a3ac390",
+  "ownerGateSHA256": "ef28bd5c497e0da24de20bff1b37ec69fe6af32053cd0a80e53b3df667f12bb8",
+  "ownerContinuationSHA256": "a2d49fac1b1f1edc5c07d952f8f50eca6e1751b619fe61f02f703dc73add817a",
+  "ownerContinuationUTC": "2026-12-13T19:46:22.726Z",
+  "rayDxilSHA256": "1512ef637b7e7b04fad594bc57c120a798eb53c4187415a3efa5398159ce8691",
+  "sourceDependencies": {
+    "engine/rw_kernel_gpu/backends/d3d12_raster/material_execution/rw_material_execution_core.hlsli": "ec51d6c225d2c9021daf1610f817e2f2ceb832ad7370670f4427101a308fa343",
+    "engine/rw_kernel_gpu/backends/d3d12_raster/material_execution/rw_material_execution_dynamic.hlsli": "967ded280d53be7bbb635d4d43249a1a996979578c5f5e8f44590a31242dc3ea",
+    "engine/rw_kernel_gpu/backends/d3d12_raster/material_execution/rw_material_execution_ids.h": "8df5ca8d5666fafdb75b6a9c99e3a745f16a38fbae6783d3cc6777bbde8a86a9",
+    "engine/rw_kernel_gpu/backends/d3d12_raster/rw_material_normal_frame.hlsli": "b82fd16d38012b9b6c90afd030900b01bfdfdfa37fe43f0b0ee1bf38d5d35044",
+    "engine/rw_kernel_gpu/backends/dxr/dxr_first_frame.hlsl": "c14815b175b3b236e5bd0952d45b292349958f36aae76e981dbd1bd93f2f5169",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rt3c2_pathtrace.hlsl": "ce5ea7ca527feb4f675965a60644c1006d379f867499753eca99bc2b7d0df8ae",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rt6_studio_area.hlsli": "ab5524046c1fae0a13c5aed2315fd7019532ef044e1c6faabdf1e799b28d125e",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rr_opaque_guide.hlsli": "d91fb8def9f2adeedcc5d66e080f22893dfec7316511ba4ed9269f450588afe0",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_material_factors.hlsli": "f282d7261cac1c11c17f01ec7054b36ebfdbaa1816fc152901bc1177a7cf84b7",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_material_maps.hlsli": "f1250f5f556787700d0416e8e3ccc5a202c95bcfd493f903526b81c6d3ab2018",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_optical_transport.hlsli": "e43f927ab7d83a05a03e2e0d992b02959e5264b29aa9ba2573f0f3b3db5d26e7",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_property_index.hlsli": "792b32d0cae3bd62aa4122d2475ce20cb323b57ae3d605384f1b37d84b9c2e4b",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_regional_surfaces.hlsli": "6e9995adc9af4ed00fe65e6db9881dc00a87412d489422220ab436bfde3ec42c",
+    "engine/rw_kernel_gpu/backends/shared/rw_advanced_optics_core.hlsli": "6bc5054e90d372547755787b63cceaae6e4980a36704b9268c66eb7f5ccb447f",
+    "engine/rw_kernel_gpu/backends/shared/rw_closure_core.hlsli": "3cfa4851e7cbbe06cf99e7220dd885dd445d0bdb6630c69f523ca1db629065ae",
+    "engine/rw_kernel_gpu/backends/shared/rw_dielectric_core.hlsli": "a01896c16dd1baf65f0c7905d67f84eaf1184eb24159b4817247c791db1272f7",
+    "engine/rw_kernel_gpu/backends/shared/rw_light_measure_core.hlsli": "30733a14e5cc0382de227dea4d1fb839d714e7eddab5a1299396b5d00d87b58a",
+    "engine/rw_kernel_gpu/backends/shared/rw_opaque_anisotropy.hlsli": "5a859f5a8994097f11c9a2db958a3d3f7603e7214eb6a2cd239c50e975d38547",
+    "engine/rw_kernel_gpu/backends/shared/rw_opaque_base_specular.hlsli": "cc32f8fabe797f8696453dcdb928f7366272c5c4567086e3479a3bb24fa31db7",
+    "engine/rw_kernel_gpu/backends/shared/rw_opaque_coat.hlsli": "6f4898c2427ea1b369696533e4c54417ee7d0158f73850bdf92c27ab84834b9c",
+    "engine/rw_kernel_gpu/backends/shared/rw_opaque_lobes.hlsli": "33f49004de614677cf458cf5e33bece57639984d76fcf553827a009e6ce769c3",
+    "engine/rw_kernel_gpu/backends/shared/rw_opaque_microfacet_core.hlsli": "a6da42b5862a0774c35716ddc4c5b36cd56e63ef675fc1ad8ecb13451371e6f1",
+    "engine/rw_kernel_gpu/backends/shared/rw_property_index_read.hlsli": "f98136da38101533e367f4e10a128f8497a860ad9d95b12fc6bc9593b1d749a8"
+  },
+  "nativeDllSHA256": "b1c3e4920edbc1760b14ca9c17884d84e9ce156ed2ae27615514a63dc5c3433d",
+  "opaqueOnlyDxilSHA256": "72624546042ff5ff002f77619aeb41b7628e9b2f3b05bd3fc15fbd7c9bb78a95",
+  "ordinaryChecksums": [
+    "13623895314580417002",
+    "10507738698387607677",
+    "9572538709281821019"
+  ],
+  "opticalParity": {
+    "bytes": 36864,
+    "maxDelta": 1,
+    "over1": 0
+  },
+  "anglePairs": {
+    "F82_SMOOTH": 29,
+    "F82_ROUGH": 37,
+    "DIFFUSE_MIX": 174,
+    "CONDUCTOR_MIX": 183
+  },
+  "crossShaderBmpIdentical": 6,
+  "predeploy": "OPTICAL_ONLY PASS ordinary/indexed/rebind and optical; OPAQUE_ONLY FAIL first frame",
+  "sourceMatchedS219Hardware": "NOT_RUN",
+  "relaxS219": "NOT_RUN"
+}

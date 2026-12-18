@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i14_connector_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_connectors",
+    "revisionSha256": "0fdd22b994b8727f0ddb1fc417d37aca24bf8efcbd77b10fb3394066b58d18d2"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Connector Panel",
+    "category": "Industrial Panels",
+    "description": "I14 · Six projected connector bores with raised annular collars and separate collar mask. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

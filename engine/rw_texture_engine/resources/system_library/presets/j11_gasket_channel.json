@@ -1,0 +1,30 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "j11_gasket_channel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "gasket_channel",
+    "revisionSha256": "7a668fdd3383c22d2ef34c6607f9bf16268c427acc923414726ef021cb79eff8"
+  },
+  "tileSizeMm": [
+    60,
+    20
+  ],
+  "defaults": {
+    "lengthMm": 46,
+    "widthMm": 5,
+    "heightMm": 1.5,
+    "bevelMm": 0.7,
+    "profileMode": "smooth",
+    "featureColor": [
+      0.2,
+      0.21,
+      0.22
+    ]
+  },
+  "presentation": {
+    "name": "Gasket Channel",
+    "category": "Joints, Seams & Seals",
+    "description": "J11 · Recessed channel for a seal; no gasket solid included. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

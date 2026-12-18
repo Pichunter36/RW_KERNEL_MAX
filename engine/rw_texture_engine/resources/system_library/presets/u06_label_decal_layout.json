@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "u06_label_decal_layout",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "utility_decal",
+    "revisionSha256": "ca1c85659436c7ae86f60a1e3ae4d9def26212d8f56e62ab827f7eb3316c78ab"
+  },
+  "tileSizeMm": [
+    160,
+    100
+  ],
+  "defaults": {
+    "backgroundColor": [
+      0.035,
+      0.04,
+      0.045
+    ],
+    "featureColor": [
+      0.85,
+      0.85,
+      0.8
+    ],
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Label & Decal Layout",
+    "category": "Utility & Markings",
+    "description": "U06 · Blank main and secondary decal regions; no generated text. Visual appearance only; not engineering simulation."
+  }
+}

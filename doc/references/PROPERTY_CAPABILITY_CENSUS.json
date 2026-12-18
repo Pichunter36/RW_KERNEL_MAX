@@ -1,0 +1,2385 @@
+{
+  "schema": "rw.audit.propertyCapabilityCensus/1",
+  "scope": "STATIC_SOURCE_EVIDENCE_ONLY; NOT_RUNTIME_POLICY",
+  "sourceHashes": {
+    "engine/rw_material_system/src/surface_profile.rs": "9125c7117bc5d75d100eaa6fcd43d06fb96639b7d4c3fac55f9685029bfab6cf",
+    "engine/rw_material_system/src/smart_bundle.rs": "1910eb59c8cc80b1073e689b310ab8c573aacd1515df5cc4fece3cfb6dc9103b",
+    "engine/rw_material_system/resources/pbr_defaults_1_1_2.json": "552125173c68d0be2987c18502ce430c6d68643c8fb3d0ac75498a94757d23c9",
+    "engine/rw_kernel_gpu/src/property_index_table.rs": "687a74afecfc664f32363c5d751cf9d5bfec11cb653f8676d7143e7ea62c2e9d",
+    "engine/rw_kernel_gpu/backends/shared/rw_property_index_table.h": "82223afa680aaf6c5596f9b9f6f612c7e7a694b2ffb01653a732e56ddd431dd4",
+    "engine/rw_kernel_gpu/backends/shared/rw_property_index_read.hlsli": "860a8648537163009040bbdd19d2e3b0f10cb3bd613647243f9c5431fccb9794",
+    "sdk/rw_material_contracts_1_0/src/physical_field.rs": "a395c0a8bd4adad6ffc96b4373c5382e8f9c58475e82017d116138617c979c4f",
+    "engine/rw_kernel_gpu/src/compiled_texture.rs": "cbb1166c9d02bc67308320a6a717de6109fbed38e56f848d76fb29554a92e2dc",
+    "doc/references/openpbr_1_1_2/PIN.json": "a7ae221c09a65c181f4d8bbf41bbb4b17a38890275700dce41f75bb6e8e89c1f",
+    "doc/references/openpbr_1_1_2/open_pbr_surface.mtlx": "c4f44f9ec1445857a54850f2d70cba2becc9a3a0c15ede608c6c84640fe17cfb",
+    "ui/artist_semantic_rules.generated.js": "05bd5877f3e60b6a7748cf77397c94a16b4175c57b97570c956ec69fca54d546",
+    "ui/material_catalog.generated.js": "a9a076a4983b20d79e99e509d92bf1ebdb8bc86ffc108ae76ce82d441ef49608",
+    "engine/rw_material_system/src/material_graph.rs": "247e1e2f39762e41dd2587f92c8d150d8b791175c1a4657be0d50ca8335ddba2",
+    "engine/rw_texture_compiler/src/authoring_graph.rs": "6e181e0154ea5a78b38a5ba08953fe2b2c572b435b24d1b99f9b1187f940affe",
+    "engine/rw_kernel_gpu/src/material_execution.rs": "e8eba536a4112a8437e42397f4e5e6f67289a4e0ab4be0ec620cc229a2f9f1ac",
+    "engine/rw_kernel_gpu/backends/d3d12_raster/raster.hlsl": "45e167ac872713b4c316ed80094d1e8b78ccd7fbd4be1cc29ea8cec66b31d479",
+    "engine/rw_kernel_gpu/backends/d3d12_raster/rw_beauty_reflection_maps.hlsli": "40c8c2f1d7da4838d20531ac3b9eacb493de8cb0a4e4a1acb4876b999db97e43",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_material_maps.hlsli": "3929adb1dcea1099b627ea5590247f02b08274ba5e0c3608b7b1ed86340454c9",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rt3c2_pathtrace.hlsl": "3b16dffd2affe10eba274e56e1a5ac8fd4d666eb80d512a3aaed1a341b967f33",
+    "engine/rw_kernel_gpu/runtime/dcomp/rw_optical_scene_policy.h": "eb74011a2007bc9c897688c8fb6d6ebd407c5c76004f2f12808f9d7d43d4bd40",
+    "engine/rw_kernel_gpu/contracts/texture/rw_compiled_material_packet_v1.h": "ce8699ddfc9247e69a4805cd2815a7e504f5b63c18a8f541f157097c6be655e2",
+    "engine/rw_texture_compiler/src/physical_reference.rs": "8ba15508e276c8e8bb7c0b0dfcc43f84decc9256457bda13eef4a9586fe3eb12",
+    "engine/rw_material_system/src/property_transport.rs": "ebea4953eabea0a56668f2d835b92c1d903580e18e57a66e412dd59e136edcda",
+    "engine/rw_material_system/src/material_definition.rs": "eadcf459a056f6879fe8491d45d11735fafd64b2b6fa44639df98009852efb4c",
+    "engine/rw_material_system/src/material_ir/renderer_poc.rs": "8974d5bcd941c48d812563f196edc3a772cc721aae14eaf509f3bdfc3692fbdb",
+    "engine/rw_texture_compiler/src/material_fields.rs": "d448f1c69550719c84b75e0f14b2461b7620fe3261ab54be5178e0a60e64271e",
+    "engine/rw_material_system/src/property_pipeline.rs": "cdcc6951d99082afe7234c1ab3e6fa984ad6b5932064931929d6133ab8e47659",
+    "src-tauri/src/material_workspace_compiled.rs": "cea52cd411da267c70e569050662c4c5a168a5f382ed201c86e129c6a9499d2d",
+    "engine/rw_texture_compiler/src/owner_preparation.rs": "8c491e926264e2047f620b6e65a211d035120a0868575f515715a1ecf44ae596",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_optical_transport.hlsli": "626c0e1a72014fb64c7f8a24dc83651dae12ed15f1ec2d5a2aac880187e61cb0"
+  },
+  "summary": {
+    "canonical": 41,
+    "auxiliary": 2,
+    "normalizedPreparation": 21,
+    "stagingFixed": 25,
+    "stagingDynamic": 24,
+    "ordinaryCanonicalSpatial": 18,
+    "ordinaryAuxSpatial": 2,
+    "stagingOnlyCanonicalSpatial": 5,
+    "physicalRangeFields": 7,
+    "physicalOrdinaryFields": 3
+  },
+  "legacy": [
+    1,
+    2,
+    6,
+    21,
+    41,
+    42
+  ],
+  "rows": [
+    {
+      "id": "base_weight",
+      "group": "Base",
+      "kind": "Unit",
+      "quantity": "weight",
+      "unit": "1",
+      "frame": null,
+      "reference": true,
+      "ordinal": 0,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "1.0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 1,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:base_weight",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "ScalarData",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "base_color",
+      "group": "Base",
+      "kind": "ReflectanceRgb",
+      "quantity": "base_reflectance",
+      "unit": "linear-srgb",
+      "frame": null,
+      "reference": false,
+      "ordinal": 1,
+      "packetKind": 2,
+      "hardDomain": "RGB [0,1]",
+      "referenceUi": {
+        "value": "0.8, 0.8, 0.8",
+        "uimin": "0,0,0",
+        "uimax": "1,1,1"
+      },
+      "receiverDefault": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.color3",
+      "normalizedDomain": "linear RGB [0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "base_color",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "BaseColor",
+      "fixedCarrier": "Rgba8Srgb|Bc7Srgb / color mip",
+      "vmResultKind": 3,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "base_metalness",
+      "group": "Base",
+      "kind": "Unit",
+      "quantity": "metalness",
+      "unit": "1",
+      "frame": null,
+      "reference": true,
+      "ordinal": 2,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "base_metalness",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "Metalness",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "base_diffuse_roughness",
+      "group": "Base",
+      "kind": "Unit",
+      "quantity": "roughness",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 3,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:base_diffuse_roughness",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "ScalarData",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "specular_weight",
+      "group": "Specular",
+      "kind": "Nonnegative",
+      "quantity": "weight",
+      "unit": "1",
+      "frame": null,
+      "reference": true,
+      "ordinal": 4,
+      "packetKind": 1,
+      "hardDomain": "[0,+inf)",
+      "referenceUi": {
+        "value": "1.0",
+        "uimin": "0.0",
+        "uisoftmax": "1.0"
+      },
+      "receiverDefault": 1,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:specular_weight",
+      "context": null,
+      "physicalRange": {
+        "field": "SpecularWeight",
+        "format": "R32_FLOAT",
+        "unit": "1",
+        "ordinaryAdmission": "[0,1]"
+      },
+      "fixedRole": "ScalarData",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip; also R32Float / Physical",
+      "vmResultKind": 1,
+      "physicalTerminal": "opcode 11 affine; result 1",
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": "[0,1]",
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "specular_color",
+      "group": "Specular",
+      "kind": "ReflectanceRgb",
+      "quantity": "specular_reflectance",
+      "unit": "linear-srgb",
+      "frame": null,
+      "reference": true,
+      "ordinal": 5,
+      "packetKind": 2,
+      "hardDomain": "RGB [0,1]",
+      "referenceUi": {
+        "value": "1, 1, 1",
+        "uimin": "0,0,0",
+        "uimax": "1,1,1"
+      },
+      "receiverDefault": [
+        1,
+        1,
+        1
+      ],
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.color3",
+      "normalizedDomain": "linear RGB [0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:specular_color",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "Color",
+      "fixedCarrier": "Rgba8Srgb|Bc7Srgb / color mip",
+      "vmResultKind": 3,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "specular_roughness",
+      "group": "Specular",
+      "kind": "Unit",
+      "quantity": "roughness",
+      "unit": "1",
+      "frame": null,
+      "reference": true,
+      "ordinal": 6,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0.3",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0.3,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "specular_roughness",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "Roughness",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "specular_roughness_anisotropy",
+      "group": "Specular",
+      "kind": "Unit",
+      "quantity": "anisotropy",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 7,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:specular_roughness_anisotropy",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "AnisotropyStrength",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_ZERO_ONLY",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "specular_ior",
+      "group": "Specular",
+      "kind": "Positive",
+      "quantity": "ior",
+      "unit": "1",
+      "frame": null,
+      "reference": true,
+      "ordinal": 8,
+      "packetKind": 1,
+      "hardDomain": "(0,+inf)",
+      "referenceUi": {
+        "value": "1.5",
+        "uimin": "0.0",
+        "uisoftmin": "1.0",
+        "uisoftmax": "3.0"
+      },
+      "receiverDefault": 1.5,
+      "ratePolicy": "Medium",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": {
+        "field": "SpecularIor",
+        "format": "R32_FLOAT",
+        "unit": "1",
+        "ordinaryAdmission": "[1,3]"
+      },
+      "fixedRole": "ScalarData",
+      "fixedCarrier": "R32Float / Physical",
+      "vmResultKind": 5,
+      "physicalTerminal": "opcode 12; result 5",
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": "[1,3]",
+      "opticalAdmission": "U_IOR_1_TO_3_ACTIVE",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "transmission_weight",
+      "group": "Transmission",
+      "kind": "Unit",
+      "quantity": "weight",
+      "unit": "1",
+      "frame": null,
+      "reference": true,
+      "ordinal": 9,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:transmission_weight",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "TransmissionWeight",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.06"
+    },
+    {
+      "id": "transmission_color",
+      "group": "Transmission",
+      "kind": "ReflectanceRgb",
+      "quantity": "attenuation_at_reference_distance",
+      "unit": "linear-srgb",
+      "frame": null,
+      "reference": true,
+      "ordinal": 10,
+      "packetKind": 2,
+      "hardDomain": "RGB [0,1]",
+      "referenceUi": {
+        "value": "1, 1, 1",
+        "uimin": "0,0,0",
+        "uimax": "1,1,1"
+      },
+      "receiverDefault": [
+        1,
+        1,
+        1
+      ],
+      "ratePolicy": "Medium",
+      "normalizedSocket": "V.color3",
+      "normalizedDomain": "linear RGB [0,1]",
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.06"
+    },
+    {
+      "id": "transmission_depth",
+      "group": "Transmission",
+      "kind": "Nonnegative",
+      "quantity": "attenuation_reference_distance",
+      "unit": "mm",
+      "frame": null,
+      "reference": true,
+      "ordinal": 11,
+      "packetKind": 1,
+      "hardDomain": "[0,+inf)",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "0.0",
+        "uisoftmax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Medium",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.06"
+    },
+    {
+      "id": "transmission_scatter",
+      "group": "Transmission",
+      "kind": "NonnegativeRgb",
+      "quantity": "scattering",
+      "unit": "linear-srgb",
+      "frame": null,
+      "reference": false,
+      "ordinal": 12,
+      "packetKind": 2,
+      "hardDomain": "RGB [0,1]",
+      "referenceUi": {
+        "value": "0, 0, 0",
+        "uimin": "0,0,0",
+        "uimax": "1,1,1"
+      },
+      "receiverDefault": [
+        0,
+        0,
+        0
+      ],
+      "ratePolicy": "Medium",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.06"
+    },
+    {
+      "id": "transmission_scatter_anisotropy",
+      "group": "Transmission",
+      "kind": "Signed",
+      "quantity": "scattering_anisotropy",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 13,
+      "packetKind": 1,
+      "hardDomain": "[-1,1]",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "-1.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Medium",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.06"
+    },
+    {
+      "id": "transmission_dispersion_scale",
+      "group": "Transmission",
+      "kind": "Unit",
+      "quantity": "dispersion_scale",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 14,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Medium",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.06"
+    },
+    {
+      "id": "transmission_dispersion_abbe_number",
+      "group": "Transmission",
+      "kind": "Positive",
+      "quantity": "abbe_number",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 15,
+      "packetKind": 1,
+      "hardDomain": "(0,+inf)",
+      "referenceUi": {
+        "value": "20.0",
+        "uimin": "0.0",
+        "uisoftmin": "9.0",
+        "uisoftmax": "91.0"
+      },
+      "receiverDefault": 20,
+      "ratePolicy": "Medium",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.06"
+    },
+    {
+      "id": "subsurface_weight",
+      "group": "Subsurface",
+      "kind": "Unit",
+      "quantity": "weight",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 16,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:subsurface_weight",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "ScalarData",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.07"
+    },
+    {
+      "id": "subsurface_color",
+      "group": "Subsurface",
+      "kind": "ReflectanceRgb",
+      "quantity": "subsurface_reflectance",
+      "unit": "linear-srgb",
+      "frame": null,
+      "reference": false,
+      "ordinal": 17,
+      "packetKind": 2,
+      "hardDomain": "RGB [0,1]",
+      "referenceUi": {
+        "value": "0.8, 0.8, 0.8",
+        "uimin": "0,0,0",
+        "uimax": "1,1,1"
+      },
+      "receiverDefault": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "ratePolicy": "Medium",
+      "normalizedSocket": "V.color3",
+      "normalizedDomain": "linear RGB [0,1]",
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.07"
+    },
+    {
+      "id": "subsurface_radius",
+      "group": "Subsurface",
+      "kind": "Nonnegative",
+      "quantity": "scattering_radius",
+      "unit": "mm",
+      "frame": null,
+      "reference": false,
+      "ordinal": 18,
+      "packetKind": 1,
+      "hardDomain": "[0,+inf)",
+      "referenceUi": {
+        "value": "1.0",
+        "uimin": "0.0",
+        "uisoftmax": "1.0"
+      },
+      "receiverDefault": 10,
+      "ratePolicy": "Medium",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.07"
+    },
+    {
+      "id": "subsurface_radius_scale",
+      "group": "Subsurface",
+      "kind": "NonnegativeRgb",
+      "quantity": "radius_scale",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 19,
+      "packetKind": 2,
+      "hardDomain": "RGB [0,1]",
+      "referenceUi": {
+        "value": "1.0, 0.5, 0.25",
+        "uimin": "0,0,0",
+        "uimax": "1,1,1"
+      },
+      "receiverDefault": [
+        1,
+        0.5,
+        0.25
+      ],
+      "ratePolicy": "Medium",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.07"
+    },
+    {
+      "id": "subsurface_scatter_anisotropy",
+      "group": "Subsurface",
+      "kind": "Signed",
+      "quantity": "scattering_anisotropy",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 20,
+      "packetKind": 1,
+      "hardDomain": "[-1,1]",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "-1.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Medium",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.07"
+    },
+    {
+      "id": "coat_weight",
+      "group": "Coat",
+      "kind": "Unit",
+      "quantity": "weight",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 21,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "coat_weight",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "CoatWeight",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "coat_color",
+      "group": "Coat",
+      "kind": "ReflectanceRgb",
+      "quantity": "coat_reflectance",
+      "unit": "linear-srgb",
+      "frame": null,
+      "reference": false,
+      "ordinal": 22,
+      "packetKind": 2,
+      "hardDomain": "RGB [0,1]",
+      "referenceUi": {
+        "value": "1, 1, 1",
+        "uimin": "0,0,0",
+        "uimax": "1,1,1"
+      },
+      "receiverDefault": [
+        1,
+        1,
+        1
+      ],
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.color3",
+      "normalizedDomain": "linear RGB [0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:coat_color",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "Color",
+      "fixedCarrier": "Rgba8Srgb|Bc7Srgb / color mip",
+      "vmResultKind": 3,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "coat_roughness",
+      "group": "Coat",
+      "kind": "Unit",
+      "quantity": "roughness",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 23,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:coat_roughness",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "CoatRoughness",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "coat_roughness_anisotropy",
+      "group": "Coat",
+      "kind": "Unit",
+      "quantity": "anisotropy",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 24,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:coat_roughness_anisotropy",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "AnisotropyStrength",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "coat_ior",
+      "group": "Coat",
+      "kind": "Positive",
+      "quantity": "ior",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 25,
+      "packetKind": 1,
+      "hardDomain": "(0,+inf)",
+      "referenceUi": {
+        "value": "1.6",
+        "uimin": "0.0",
+        "uisoftmin": "1.0",
+        "uisoftmax": "3.0"
+      },
+      "receiverDefault": 1.6,
+      "ratePolicy": "Surface",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": {
+        "field": "CoatIor",
+        "format": "R32_FLOAT",
+        "unit": "1",
+        "ordinaryAdmission": "[1,3]"
+      },
+      "fixedRole": "ScalarData",
+      "fixedCarrier": "R32Float / Physical",
+      "vmResultKind": 4,
+      "physicalTerminal": "opcode 12; result 4",
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": "[1,3] if coat active",
+      "opticalAdmission": "U_IOR_1_TO_3_ACTIVE",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "coat_darkening",
+      "group": "Coat",
+      "kind": "Unit",
+      "quantity": "darkening",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 26,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "1.0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 1,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:coat_darkening",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "ScalarData",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "fuzz_weight",
+      "group": "Fuzz",
+      "kind": "Unit",
+      "quantity": "weight",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 27,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:fuzz_weight",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "ScalarData",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_ZERO_ONLY",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "fuzz_color",
+      "group": "Fuzz",
+      "kind": "ReflectanceRgb",
+      "quantity": "fuzz_reflectance",
+      "unit": "linear-srgb",
+      "frame": null,
+      "reference": false,
+      "ordinal": 28,
+      "packetKind": 2,
+      "hardDomain": "RGB [0,1]",
+      "referenceUi": {
+        "value": "1, 1, 1",
+        "uimin": "0,0,0",
+        "uimax": "1,1,1"
+      },
+      "receiverDefault": [
+        1,
+        1,
+        1
+      ],
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.color3",
+      "normalizedDomain": "linear RGB [0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:fuzz_color",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "Color",
+      "fixedCarrier": "Rgba8Srgb|Bc7Srgb / color mip",
+      "vmResultKind": 3,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_INACTIVE_FUZZ_ONLY",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "fuzz_roughness",
+      "group": "Fuzz",
+      "kind": "Unit",
+      "quantity": "roughness",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 29,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0.5",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0.5,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:fuzz_roughness",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "ScalarData",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "FD_CANDIDATE",
+      "ordinaryAuthoringGate": "conditional scene/owner admission; full row required",
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_INACTIVE_FUZZ_ONLY",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.05/A.07; II-B.03/B.04 physical qualification"
+    },
+    {
+      "id": "emission_luminance",
+      "group": "Emission",
+      "kind": "Nonnegative",
+      "quantity": "luminance",
+      "unit": "cd/m2",
+      "frame": null,
+      "reference": false,
+      "ordinal": 30,
+      "packetKind": 1,
+      "hardDomain": "[0,+inf)",
+      "referenceUi": {
+        "value": "0.0",
+        "uimin": "0.0",
+        "uisoftmax": "1000.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Surface",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": {
+        "field": "EmissionLuminance",
+        "format": "R32_FLOAT",
+        "unit": "cd/m2",
+        "ordinaryAdmission": "REFERENCE_ONLY"
+      },
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_ZERO_ONLY",
+      "ordinaryAuthoringGate": "active EDF rejected",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_ZERO_ONLY",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.08"
+    },
+    {
+      "id": "emission_color",
+      "group": "Emission",
+      "kind": "HdrRgb",
+      "quantity": "emission_color",
+      "unit": "linear-srgb",
+      "frame": null,
+      "reference": false,
+      "ordinal": 31,
+      "packetKind": 2,
+      "hardDomain": "RGB [0,+inf)",
+      "referenceUi": {
+        "value": "1, 1, 1",
+        "uimin": "0,0,0",
+        "uimax": "1,1,1"
+      },
+      "receiverDefault": [
+        1,
+        1,
+        1
+      ],
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.color3",
+      "normalizedDomain": "linear RGB [0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:emission_color",
+      "context": null,
+      "physicalRange": {
+        "field": "EmissionColor",
+        "format": "RGBA32_FLOAT",
+        "unit": "linear-srgb",
+        "ordinaryAdmission": "REFERENCE_ONLY"
+      },
+      "fixedRole": "Color",
+      "fixedCarrier": "Rgba8Srgb|Bc7Srgb / color mip",
+      "vmResultKind": 3,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_INACTIVE_EDF_ONLY",
+      "ordinaryAuthoringGate": "physical emission only with inactive luminance; spatial rejected",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_INACTIVE_EDF_ONLY",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.08"
+    },
+    {
+      "id": "thin_film_weight",
+      "group": "Thin Film",
+      "kind": "Unit",
+      "quantity": "weight",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 32,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "0",
+        "uimin": "0.0",
+        "uimax": "1.0"
+      },
+      "receiverDefault": 0,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:thin_film_weight",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "ScalarData",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.07"
+    },
+    {
+      "id": "thin_film_thickness",
+      "group": "Thin Film",
+      "kind": "Nonnegative",
+      "quantity": "film_thickness",
+      "unit": "um",
+      "frame": null,
+      "reference": false,
+      "ordinal": 33,
+      "packetKind": 1,
+      "hardDomain": "[0,+inf)",
+      "referenceUi": {
+        "value": "0.5",
+        "uimin": "0.0",
+        "uisoftmax": "1.0"
+      },
+      "receiverDefault": 0.5,
+      "ratePolicy": "Surface",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": {
+        "field": "ThinFilmThickness",
+        "format": "R32_FLOAT",
+        "unit": "um",
+        "ordinaryAdmission": "REFERENCE_ONLY"
+      },
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.07"
+    },
+    {
+      "id": "thin_film_ior",
+      "group": "Thin Film",
+      "kind": "Positive",
+      "quantity": "ior",
+      "unit": "1",
+      "frame": null,
+      "reference": false,
+      "ordinal": 34,
+      "packetKind": 1,
+      "hardDomain": "(0,+inf)",
+      "referenceUi": {
+        "value": "1.4",
+        "uimin": "0.0",
+        "uisoftmin": "1.0",
+        "uisoftmax": "3.0"
+      },
+      "receiverDefault": 1.4,
+      "ratePolicy": "Surface",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": {
+        "field": "ThinFilmIor",
+        "format": "R32_FLOAT",
+        "unit": "1",
+        "ordinaryAdmission": "REFERENCE_ONLY"
+      },
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.07"
+    },
+    {
+      "id": "geometry_opacity",
+      "group": "Geometry",
+      "kind": "Unit",
+      "quantity": "coverage",
+      "unit": "1",
+      "frame": null,
+      "reference": true,
+      "ordinal": 35,
+      "packetKind": 1,
+      "hardDomain": "[0,1]",
+      "referenceUi": {
+        "value": "1",
+        "uimin": "0",
+        "uimax": "1"
+      },
+      "receiverDefault": 1,
+      "ratePolicy": "Surface",
+      "normalizedSocket": "V.scalar",
+      "normalizedDomain": "[0,1]",
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "property:geometry_opacity",
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": "Opacity",
+      "fixedCarrier": "R8Unorm|Bc4Unorm / scalar mip",
+      "vmResultKind": 1,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_RESTRICTED_COVERAGE",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.05"
+    },
+    {
+      "id": "geometry_thin_walled",
+      "group": "Geometry",
+      "kind": "Boolean",
+      "quantity": "thin_walled",
+      "unit": "1",
+      "frame": null,
+      "reference": true,
+      "ordinal": 36,
+      "packetKind": 3,
+      "hardDomain": "Bool",
+      "referenceUi": {
+        "value": "false",
+        "uniform": "true"
+      },
+      "receiverDefault": false,
+      "ratePolicy": "Structural",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": null,
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_CONDITIONAL_NOT_SHADING_PROOF",
+      "ordinaryAuthoringGate": "non-neutral active value requires supported optical route or reject (project_simple)",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "U_CONDITIONAL_RAW107",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.06"
+    },
+    {
+      "id": "geometry_normal",
+      "group": "Geometry",
+      "kind": "Direction",
+      "quantity": "normal",
+      "unit": "1",
+      "frame": "explicit-world-direction",
+      "reference": false,
+      "ordinal": 37,
+      "packetKind": 4,
+      "hardDomain": "unit vector; explicit frame",
+      "referenceUi": {
+        "defaultgeomprop": "Nworld"
+      },
+      "receiverDefault": {
+        "context": "Nworld"
+      },
+      "ratePolicy": "Direction",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": "Nworld",
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "CONTEXT_ONLY",
+      "ordinaryAuthoringGate": "context or inactive coat; no arbitrary world normal",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "CONTEXT_REQUIRED_FOR_ACTIVE_FRAME",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.03"
+    },
+    {
+      "id": "geometry_tangent",
+      "group": "Geometry",
+      "kind": "Direction",
+      "quantity": "tangent",
+      "unit": "1",
+      "frame": "explicit-world-direction",
+      "reference": false,
+      "ordinal": 38,
+      "packetKind": 4,
+      "hardDomain": "unit vector; explicit frame",
+      "referenceUi": {
+        "defaultgeomprop": "Tworld"
+      },
+      "receiverDefault": {
+        "context": "Tworld"
+      },
+      "ratePolicy": "Direction",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": "Tworld",
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_OR_CONTEXT",
+      "ordinaryAuthoringGate": "explicit world tangent or context; projected into shading frame",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "CONTEXT_REQUIRED_FOR_ACTIVE_FRAME",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.03"
+    },
+    {
+      "id": "geometry_coat_normal",
+      "group": "Geometry",
+      "kind": "Direction",
+      "quantity": "normal",
+      "unit": "1",
+      "frame": "explicit-world-direction",
+      "reference": false,
+      "ordinal": 39,
+      "packetKind": 4,
+      "hardDomain": "unit vector; explicit frame",
+      "referenceUi": {
+        "defaultgeomprop": "Nworld"
+      },
+      "receiverDefault": {
+        "context": "Nworld"
+      },
+      "ratePolicy": "Direction",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": "Nworld",
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "CONTEXT_IF_COAT_ACTIVE",
+      "ordinaryAuthoringGate": "context or inactive coat; no arbitrary world normal",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "CONTEXT_REQUIRED_FOR_ACTIVE_FRAME",
+      "shaderRead": {
+        "raster": false,
+        "beautyReflection": false,
+        "rt": false
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.03"
+    },
+    {
+      "id": "geometry_coat_tangent",
+      "group": "Geometry",
+      "kind": "Direction",
+      "quantity": "tangent",
+      "unit": "1",
+      "frame": "explicit-world-direction",
+      "reference": false,
+      "ordinal": 40,
+      "packetKind": 4,
+      "hardDomain": "unit vector; explicit frame",
+      "referenceUi": {
+        "defaultgeomprop": "Tworld"
+      },
+      "receiverDefault": {
+        "context": "Tworld"
+      },
+      "ratePolicy": "Direction",
+      "normalizedSocket": null,
+      "normalizedDomain": null,
+      "normalizedPreparation": [
+        "U"
+      ],
+      "graphInput": null,
+      "context": "Tworld",
+      "physicalRange": null,
+      "fixedRole": null,
+      "fixedCarrier": null,
+      "vmResultKind": null,
+      "physicalTerminal": null,
+      "ordinaryAdmission": "U_OR_CONTEXT_IF_COAT_ACTIVE",
+      "ordinaryAuthoringGate": "explicit world tangent or context; projected into shading frame",
+      "ordinarySpatial": [],
+      "ordinaryDomain": null,
+      "opticalAdmission": "CONTEXT_REQUIRED_FOR_ACTIVE_FRAME",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "shaderReadScope": "direct indexed read or directional tangent call; false does not imply absence of geometric/RAW107 consumption",
+      "targetNotes": {
+        "preview": "ordinary raster path candidate; reduced views may exclude coat/legacy emission",
+        "beauty": "raster/reflection indexed candidate; full scene admission required",
+        "rt": "ordinary DXR indexed candidate; RAW107 separate conditional Uniform route",
+        "final": "not independently qualified; do not infer parity from shared readers"
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-B.03"
+    },
+    {
+      "ordinal": 41,
+      "id": "rw.generator.normalTS/1",
+      "group": "Execution auxiliary",
+      "kind": "NormalTS",
+      "quantity": "normal",
+      "unit": "1",
+      "packetKind": 5,
+      "hardDomain": "Uniform neutral [0,0,1]; encoded tangent normal",
+      "receiverDefault": null,
+      "normalizedPreparation": [
+        "U",
+        "F"
+      ],
+      "graphInput": "geometry_normal",
+      "fixedRole": "NormalTs",
+      "fixedCarrier": "Rgba8Unorm XYZ|Bc5Unorm XY / normal mip",
+      "vmResultKind": null,
+      "ordinarySpatial": [
+        "F"
+      ],
+      "ordinaryAdmission": "AUX_COMPATIBILITY",
+      "opticalAdmission": "CONDITIONAL_LEGACY_ROUTE",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.07 / II-B.09"
+    },
+    {
+      "ordinal": 42,
+      "id": "rw.generator.emissionColor/1",
+      "group": "Execution auxiliary",
+      "kind": "LegacyEmissionRgb",
+      "quantity": "unitless legacy emission",
+      "unit": "linear-srgb",
+      "packetKind": 6,
+      "hardDomain": "RGB [0,1]",
+      "receiverDefault": null,
+      "normalizedPreparation": [
+        "U",
+        "F",
+        "D"
+      ],
+      "graphInput": "emission_color",
+      "fixedRole": "EmissionColor",
+      "fixedCarrier": "Rgba8Srgb|Bc7Srgb / color mip",
+      "vmResultKind": 3,
+      "ordinarySpatial": [
+        "F",
+        "D"
+      ],
+      "ordinaryAdmission": "AUX_COMPATIBILITY",
+      "opticalAdmission": "CONDITIONAL_LEGACY_ROUTE",
+      "shaderRead": {
+        "raster": true,
+        "beautyReflection": true,
+        "rt": true
+      },
+      "final": "NOT_SEPARATELY_QUALIFIED",
+      "evidence": "SOURCE_CENSUS; GPU_NUMERIC_NOT_RUN",
+      "next": "II-A.07 / II-B.09"
+    }
+  ]
+}

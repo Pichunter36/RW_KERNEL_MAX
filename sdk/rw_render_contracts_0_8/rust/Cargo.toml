@@ -1,0 +1,16 @@
+[package]
+name = "rw_render_contracts"
+version = "0.8.0-alpha.1"
+edition = "2021"
+license = "LicenseRef-Renderworks-Internal"
+description = "Portable, dependency-free render DTO foundation"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Detached SDK package builds independently when copied out of the MAX workspace.
+# In the full source tree this crate is one explicit member of the root workspace.

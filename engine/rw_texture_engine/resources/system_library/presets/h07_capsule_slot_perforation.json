@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "h07_capsule_slot_perforation",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "sheet_perforation",
+    "revisionSha256": "4fa8cf3578dadf0432172d2494679de041445690270f4e7ec9c13bb35bf36e33"
+  },
+  "tileSizeMm": [
+    80,
+    40
+  ],
+  "defaults": {
+    "periodMm": [
+      20,
+      10
+    ],
+    "featureSizeMm": [
+      15,
+      4
+    ],
+    "heightMm": 1,
+    "roughness": 0.42,
+    "periodicShape": "capsule",
+    "bevelMm": 0.5
+  },
+  "presentation": {
+    "name": "Capsule Slot Perforation",
+    "category": "Perforated Metal & Mesh",
+    "description": "H07 · Rounded slots, full length includes end caps. Visual surface approximation; dimensions in mm."
+  }
+}

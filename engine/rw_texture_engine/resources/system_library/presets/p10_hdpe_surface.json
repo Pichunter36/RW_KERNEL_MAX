@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p10_hdpe_surface",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "polymer_finish",
+    "revisionSha256": "2ba0af9eb5b66215bcb12fa663f60a010fb7dfc7fef4f07a12e722a648ab42e3"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "rolled",
+    "periodMm": [
+      2,
+      0.5
+    ],
+    "axis": "u",
+    "reliefMm": 0.004,
+    "colorLow": [
+      0.025,
+      0.028,
+      0.03
+    ],
+    "colorHigh": [
+      0.045,
+      0.05,
+      0.054
+    ],
+    "roughLow": 0.38,
+    "roughHigh": 0.5,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "HDPE Surface",
+    "category": "Composites & Polymers",
+    "description": "P10 · Dark extrusion-like directional grain. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

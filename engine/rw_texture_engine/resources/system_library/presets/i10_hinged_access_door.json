@@ -1,0 +1,26 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i10_hinged_access_door",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_hinged",
+    "revisionSha256": "077d95903089330fcdb7c0cd5282f015dd9e16c0f457687b445767bd7d8736d9"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "detailColor": [
+      0.35,
+      0.37,
+      0.39
+    ],
+    "detailMetalness": 1
+  },
+  "presentation": {
+    "name": "Hinged Access Door",
+    "category": "Industrial Panels",
+    "description": "I10 · Two hinge blocks and latch projection. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

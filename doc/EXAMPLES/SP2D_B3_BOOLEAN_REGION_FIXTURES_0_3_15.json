@@ -1,0 +1,208 @@
+{
+  "contract": "SP2D_B3_NATIVE_BOOLEAN_FIXTURES_0_3_15",
+  "cases": [
+    {
+      "name": "wall_inside",
+      "profile": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "wall_inside",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_wall",
+            "loopUid": "loop_wall",
+            "operation": "ADD",
+            "points": [],
+            "shape": {
+              "shapeUid": "shape_wall",
+              "kind": "rectangle",
+              "centerU": 0,
+              "centerV": 0,
+              "width": 100,
+              "height": 60
+            }
+          },
+          {
+            "elementUid": "element_hole",
+            "loopUid": "loop_hole",
+            "operation": "SUBTRACT",
+            "points": [],
+            "shape": {
+              "shapeUid": "shape_hole",
+              "kind": "circle",
+              "centerU": 0,
+              "centerV": 0,
+              "radius": 12
+            }
+          }
+        ]
+      },
+      "expectedRegions": 1,
+      "expectedHoles": 1
+    },
+    {
+      "name": "wall_edge_cutout",
+      "profile": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "wall_edge_cutout",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_wall2",
+            "loopUid": "loop_wall2",
+            "operation": "ADD",
+            "points": [],
+            "shape": {
+              "shapeUid": "shape_wall2",
+              "kind": "rectangle",
+              "centerU": 0,
+              "centerV": 0,
+              "width": 100,
+              "height": 60
+            }
+          },
+          {
+            "elementUid": "element_cut",
+            "loopUid": "loop_cut",
+            "operation": "SUBTRACT",
+            "points": [],
+            "shape": {
+              "shapeUid": "shape_cut",
+              "kind": "circle",
+              "centerU": 47,
+              "centerV": 0,
+              "radius": 18
+            }
+          }
+        ]
+      },
+      "expectedRegions": 1,
+      "expectedHoles": 0
+    },
+    {
+      "name": "two_islands",
+      "profile": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "two_islands",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_a",
+            "loopUid": "loop_a",
+            "operation": "ADD",
+            "points": [],
+            "shape": {
+              "shapeUid": "shape_a",
+              "kind": "rectangle",
+              "centerU": 0,
+              "centerV": 0,
+              "width": 20,
+              "height": 20
+            }
+          },
+          {
+            "elementUid": "element_b",
+            "loopUid": "loop_b",
+            "operation": "ADD",
+            "points": [],
+            "shape": {
+              "shapeUid": "shape_b",
+              "kind": "rectangle",
+              "centerU": 80,
+              "centerV": 0,
+              "width": 20,
+              "height": 20
+            }
+          }
+        ]
+      },
+      "expectedRegions": 2,
+      "expectedHoles": 0
+    },
+    {
+      "name": "overlapping_add",
+      "profile": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "overlap",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_a3",
+            "loopUid": "loop_a3",
+            "operation": "ADD",
+            "points": [],
+            "shape": {
+              "shapeUid": "shape_a3",
+              "kind": "rectangle",
+              "centerU": 0,
+              "centerV": 0,
+              "width": 60,
+              "height": 50
+            }
+          },
+          {
+            "elementUid": "element_b3",
+            "loopUid": "loop_b3",
+            "operation": "ADD",
+            "points": [],
+            "shape": {
+              "shapeUid": "shape_b3",
+              "kind": "rectangle",
+              "centerU": 40,
+              "centerV": 0,
+              "width": 60,
+              "height": 50
+            }
+          }
+        ]
+      },
+      "expectedRegions": 1,
+      "expectedHoles": 0
+    },
+    {
+      "name": "empty",
+      "profile": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "empty",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_wall4",
+            "loopUid": "loop_wall4",
+            "operation": "ADD",
+            "points": [],
+            "shape": {
+              "shapeUid": "shape_wall4",
+              "kind": "rectangle",
+              "centerU": 0,
+              "centerV": 0,
+              "width": 100,
+              "height": 60
+            }
+          },
+          {
+            "elementUid": "element_subtract4",
+            "loopUid": "loop_subtract4",
+            "operation": "SUBTRACT",
+            "points": [],
+            "shape": {
+              "shapeUid": "shape_subtract4",
+              "kind": "rectangle",
+              "centerU": 0,
+              "centerV": 0,
+              "width": 100,
+              "height": 60
+            }
+          }
+        ]
+      },
+      "expectedRegions": 0,
+      "expectedHoles": 0
+    }
+  ]
+}

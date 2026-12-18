@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p06_glass_fiber_composite",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fiber_finish",
+    "revisionSha256": "425000af2861e9c774367c3d7e18193155c2e85e97379816ff748c1b3854b7e6"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "weavePlain",
+    "periodMm": [
+      2,
+      2
+    ],
+    "axis": "u",
+    "reliefMm": 0.028,
+    "colorLow": [
+      0.35,
+      0.33,
+      0.23
+    ],
+    "colorHigh": [
+      0.67,
+      0.63,
+      0.44
+    ],
+    "roughLow": 0.36,
+    "roughHigh": 0.55,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Glass Fiber Composite",
+    "category": "Composites & Polymers",
+    "description": "P06 · Light woven glass/resin appearance. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

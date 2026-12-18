@@ -1,0 +1,267 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "scatter_instance_variation",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "span",
+      "type": "U.vec2",
+      "default": [
+        70,
+        40
+      ],
+      "label": "Placement Span",
+      "group": "Array",
+      "unit": "mm"
+    },
+    {
+      "id": "radius",
+      "type": "U.float",
+      "default": 2.5,
+      "label": "Element Radius",
+      "group": "Array",
+      "min": 1,
+      "max": 5,
+      "unit": "mm"
+    },
+    {
+      "id": "count",
+      "type": "U.int",
+      "default": 8,
+      "label": "Count",
+      "group": "Array",
+      "min": 1,
+      "max": 32
+    },
+    {
+      "id": "scatterSeed",
+      "type": "U.int",
+      "default": 42,
+      "label": "Scatter Seed",
+      "group": "Array",
+      "min": 0,
+      "max": 10000
+    },
+    {
+      "id": "variationSeed",
+      "type": "U.int",
+      "default": 0,
+      "label": "Variation Seed",
+      "group": "Array",
+      "min": 0,
+      "max": 10000
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "element",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "radiusMm": {
+          "param": "radius"
+        }
+      }
+    },
+    {
+      "id": "array",
+      "op": "array.scatter@1",
+      "inputs": {
+        "shape": {
+          "node": "element",
+          "port": "shape"
+        },
+        "spanMm": {
+          "param": "span"
+        },
+        "sourcePivotMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "rotationDeg": {
+          "value": 0
+        },
+        "arrayCount": {
+          "param": "count"
+        },
+        "scatterSeed": {
+          "param": "scatterSeed"
+        }
+      }
+    },
+    {
+      "id": "mask",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "array",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "data",
+      "op": "array.instanceData@2",
+      "inputs": {
+        "seedOffset": {
+          "param": "variationSeed"
+        },
+        "instances": {
+          "node": "array",
+          "port": "instances"
+        }
+      }
+    },
+    {
+      "id": "ramp",
+      "op": "color.ramp@1",
+      "inputs": {
+        "x": {
+          "node": "data",
+          "port": "random"
+        },
+        "stops": {
+          "value": [
+            {
+              "position": 0,
+              "color": [
+                0.15,
+                0.16,
+                0.18
+              ]
+            },
+            {
+              "position": 1,
+              "color": [
+                0.75,
+                0.65,
+                0.42
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "background",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "value": [
+            0.025,
+            0.025,
+            0.025
+          ]
+        }
+      }
+    },
+    {
+      "id": "scalar",
+      "op": "mask.toScalar@1",
+      "inputs": {
+        "mask": {
+          "node": "mask",
+          "port": "mask"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "color.mix@1",
+      "inputs": {
+        "a": {
+          "node": "background",
+          "port": "out"
+        },
+        "b": {
+          "node": "ramp",
+          "port": "out"
+        },
+        "t": {
+          "node": "scalar",
+          "port": "out"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "mask",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Scatter Array · Instance Variation",
+    "description": "Seeded overlapping analytic circles; per-instance random drives color ramp. Independent placement and variation seeds. Center-sampled owner; coverage antialiasing may differ at edges.",
+    "category": "Fundamentals",
+    "nodePositions": {
+      "element": [
+        0,
+        0
+      ],
+      "array": [
+        220,
+        0
+      ],
+      "mask": [
+        440,
+        0
+      ],
+      "data": [
+        660,
+        0
+      ],
+      "ramp": [
+        0,
+        180
+      ],
+      "background": [
+        220,
+        180
+      ],
+      "scalar": [
+        440,
+        180
+      ],
+      "color": [
+        660,
+        180
+      ]
+    }
+  }
+}

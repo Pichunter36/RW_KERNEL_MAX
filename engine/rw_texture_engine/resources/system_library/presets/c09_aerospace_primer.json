@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "c09_aerospace_primer",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "coating_finish",
+    "revisionSha256": "b623043259b3db9d1222341e271ec8794577a41bb5059430d6778522fbab7b10"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "powder",
+    "periodMm": [
+      0.5,
+      0.5
+    ],
+    "axis": "u",
+    "reliefMm": 0.006,
+    "colorLow": [
+      0.32,
+      0.37,
+      0.075
+    ],
+    "colorHigh": [
+      0.39,
+      0.45,
+      0.11
+    ],
+    "roughLow": 0.62,
+    "roughHigh": 0.72,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Aerospace Primer",
+    "category": "Coatings & Treatments",
+    "description": "C09 · Yellow-green primer appearance; no chemical or process certification. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

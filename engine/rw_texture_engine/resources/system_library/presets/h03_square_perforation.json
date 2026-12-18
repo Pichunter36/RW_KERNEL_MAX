@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "h03_square_perforation",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "sheet_perforation",
+    "revisionSha256": "4fa8cf3578dadf0432172d2494679de041445690270f4e7ec9c13bb35bf36e33"
+  },
+  "tileSizeMm": [
+    48,
+    48
+  ],
+  "defaults": {
+    "periodMm": [
+      12,
+      12
+    ],
+    "featureSizeMm": [
+      7,
+      7
+    ],
+    "heightMm": 1,
+    "roughness": 0.42,
+    "periodicShape": "rectangle",
+    "bevelMm": 0.5
+  },
+  "presentation": {
+    "name": "Square Perforation",
+    "category": "Perforated Metal & Mesh",
+    "description": "H03 · Square openings. Visual surface approximation; dimensions in mm."
+  }
+}

@@ -1,0 +1,431 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "utility_decal",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_utility_decal",
+    "tile": {
+      "defaultSizeMm": [
+        160,
+        100
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "mainSizeMm",
+        "type": "U.vec2",
+        "default": [
+          120,
+          40
+        ],
+        "label": "Main Label Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "mainCenterMm",
+        "type": "U.vec2",
+        "default": [
+          0,
+          25
+        ],
+        "label": "Main Label Center",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "smallSizeMm",
+        "type": "U.vec2",
+        "default": [
+          50,
+          25
+        ],
+        "label": "Secondary Label Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "smallCenterA",
+        "type": "U.vec2",
+        "default": [
+          -35,
+          -25
+        ],
+        "label": "Secondary A Center",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "smallCenterB",
+        "type": "U.vec2",
+        "default": [
+          35,
+          -25
+        ],
+        "label": "Secondary B Center",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "backgroundColor",
+        "type": "U.color3",
+        "default": [
+          0.13,
+          0.14,
+          0.15
+        ],
+        "label": "Background Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "featureColor",
+        "type": "U.color3",
+        "default": [
+          0.55,
+          0.58,
+          0.61
+        ],
+        "label": "Feature Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "roughness",
+        "type": "U.float",
+        "default": 0.42,
+        "label": "Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "metalness",
+        "type": "U.float",
+        "default": 1,
+        "label": "Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "main",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "param": "mainCenterMm"
+          },
+          "sizeMm": {
+            "param": "mainSizeMm"
+          },
+          "cornerRadiusMm": {
+            "value": 2
+          }
+        }
+      },
+      {
+        "id": "labelA",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "param": "smallCenterA"
+          },
+          "sizeMm": {
+            "param": "smallSizeMm"
+          },
+          "cornerRadiusMm": {
+            "value": 2
+          }
+        }
+      },
+      {
+        "id": "labelB",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "param": "smallCenterB"
+          },
+          "sizeMm": {
+            "param": "smallSizeMm"
+          },
+          "cornerRadiusMm": {
+            "value": 2
+          }
+        }
+      },
+      {
+        "id": "mainD",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "main",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "mainM",
+        "op": "sdf.mask@1",
+        "inputs": {
+          "sdf": {
+            "node": "mainD",
+            "port": "sdf"
+          },
+          "featherMm": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "labelAD",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "labelA",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "labelAM",
+        "op": "sdf.mask@1",
+        "inputs": {
+          "sdf": {
+            "node": "labelAD",
+            "port": "sdf"
+          },
+          "featherMm": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "labelBD",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "labelB",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "labelBM",
+        "op": "sdf.mask@1",
+        "inputs": {
+          "sdf": {
+            "node": "labelBD",
+            "port": "sdf"
+          },
+          "featherMm": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "small",
+        "op": "mask.union@1",
+        "inputs": {
+          "a": {
+            "node": "labelAM",
+            "port": "mask"
+          },
+          "b": {
+            "node": "labelBM",
+            "port": "mask"
+          }
+        }
+      },
+      {
+        "id": "marks",
+        "op": "mask.union@1",
+        "inputs": {
+          "a": {
+            "node": "mainM",
+            "port": "mask"
+          },
+          "b": {
+            "node": "small",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "coverage",
+        "op": "mask.toScalar@1",
+        "inputs": {
+          "mask": {
+            "node": "marks",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "height",
+        "op": "height.fromScalar@1",
+        "inputs": {
+          "source": {
+            "node": "coverage",
+            "port": "out"
+          },
+          "amplitudeMm": {
+            "value": 0.02
+          },
+          "baseMm": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "surfaceColor",
+        "op": "mask.colorize@1",
+        "inputs": {
+          "mask": {
+            "node": "marks",
+            "port": "out"
+          },
+          "background": {
+            "param": "backgroundColor"
+          },
+          "foreground": {
+            "param": "featureColor"
+          }
+        }
+      },
+      {
+        "id": "roughness",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "roughness"
+          }
+        }
+      },
+      {
+        "id": "metalness",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "metalness"
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "height",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "height",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": 0
+          },
+          "maxHeightMm": {
+            "value": 0.1
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "surfaceColor",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "roughness",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metalness",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      },
+      {
+        "id": "featureMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "marks",
+          "port": "out"
+        }
+      },
+      {
+        "id": "mainLabelMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "mainM",
+          "port": "mask"
+        }
+      },
+      {
+        "id": "secondaryAMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "labelAM",
+          "port": "mask"
+        }
+      },
+      {
+        "id": "secondaryBMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "labelBM",
+          "port": "mask"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "c05_satin_enamel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "coating_finish",
+    "revisionSha256": "b623043259b3db9d1222341e271ec8794577a41bb5059430d6778522fbab7b10"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "satin",
+    "periodMm": [
+      1,
+      0.5
+    ],
+    "axis": "u",
+    "reliefMm": 0.002,
+    "colorLow": [
+      0.26,
+      0.29,
+      0.3
+    ],
+    "colorHigh": [
+      0.29,
+      0.32,
+      0.33
+    ],
+    "roughLow": 0.38,
+    "roughHigh": 0.45,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Satin Enamel",
+    "category": "Coatings & Treatments",
+    "description": "C05 · Uniform muted satin coating. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

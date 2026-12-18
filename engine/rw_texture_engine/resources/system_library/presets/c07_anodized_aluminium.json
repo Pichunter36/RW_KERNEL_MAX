@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "c07_anodized_aluminium",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "conversion_finish",
+    "revisionSha256": "2b06131aea544cbc7e8b6733264d447c0666b6ab89c54be1bb8983fb8a43df3b"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "brushed",
+    "periodMm": [
+      2,
+      0.125
+    ],
+    "axis": "u",
+    "reliefMm": 0.003,
+    "colorLow": [
+      0.09,
+      0.15,
+      0.21
+    ],
+    "colorHigh": [
+      0.18,
+      0.27,
+      0.35
+    ],
+    "roughLow": 0.27,
+    "roughHigh": 0.39,
+    "metalness": 0.8
+  },
+  "presentation": {
+    "name": "Anodized Aluminium",
+    "category": "Coatings & Treatments",
+    "description": "C07 · Blue anodized appearance; single-layer approximation. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

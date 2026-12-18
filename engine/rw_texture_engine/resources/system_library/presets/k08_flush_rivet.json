@@ -1,0 +1,28 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k08_flush_rivet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_flush",
+    "revisionSha256": "c216d21380dafc5f1e20a0ab3282c978c9e799d9071728ea79e46d7fb5c9d08c"
+  },
+  "tileSizeMm": [
+    20,
+    20
+  ],
+  "defaults": {
+    "radiusMm": 4,
+    "seatDepthMm": 0.08,
+    "seatWidthMm": 0.25,
+    "featureColor": [
+      0.49,
+      0.51,
+      0.53
+    ]
+  },
+  "presentation": {
+    "name": "Flush Rivet",
+    "category": "Fasteners",
+    "description": "K08 · Nominally flush circular face with narrow perimeter seam. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

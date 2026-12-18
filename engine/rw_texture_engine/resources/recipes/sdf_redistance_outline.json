@@ -1,0 +1,206 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "sdf_redistance_outline",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "width",
+      "type": "U.float",
+      "default": 4,
+      "label": "Outline Width",
+      "min": 1,
+      "max": 12,
+      "unit": "mm",
+      "group": "Geometry"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.roundedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            76,
+            42
+          ]
+        },
+        "cornerRadiusMm": {
+          "value": 6
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            32,
+            0
+          ]
+        },
+        "radiusMm": {
+          "value": 15
+        }
+      }
+    },
+    {
+      "id": "difference",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "cut",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "sample",
+      "op": "shape2.distance@1",
+      "inputs": {
+        "shape": {
+          "node": "difference",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "distance",
+      "op": "sdf.redistance@1",
+      "inputs": {
+        "sdf": {
+          "node": "sample",
+          "port": "sdf"
+        }
+      }
+    },
+    {
+      "id": "outline",
+      "op": "sdf.outline@1",
+      "inputs": {
+        "sdf": {
+          "node": "distance",
+          "port": "sdf"
+        },
+        "widthMm": {
+          "param": "width"
+        }
+      }
+    },
+    {
+      "id": "mask",
+      "op": "sdf.mask@1",
+      "inputs": {
+        "sdf": {
+          "node": "outline",
+          "port": "sdf"
+        },
+        "featherMm": {
+          "value": 0.5
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "mask",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "mask",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "SDF Redistance Outline",
+    "description": "Sample a composed contour, reinitialize signed distance to opposite-class texel centers, then create a sampled outline. Resolution dependent.",
+    "category": "Fundamentals",
+    "nodePositions": {
+      "panel": [
+        0,
+        0
+      ],
+      "cut": [
+        220,
+        0
+      ],
+      "difference": [
+        440,
+        0
+      ],
+      "sample": [
+        660,
+        0
+      ],
+      "distance": [
+        0,
+        180
+      ],
+      "outline": [
+        220,
+        180
+      ],
+      "mask": [
+        440,
+        180
+      ],
+      "color": [
+        660,
+        180
+      ]
+    }
+  }
+}

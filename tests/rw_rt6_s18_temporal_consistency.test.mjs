@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {RT_DENOISE_VIEWS,validDenoiseView} from '../ui/modules/rw-rt-quality/policy.js';
+const src=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('S18 freeze after 128 and single sample with no mean',()=>{
+ const rt=src('engine/rw_kernel_gpu/backends/rt_beauty/rt3c2_pathtrace.hlsl');
+ assert.match(rt,/rt6Qa==34u && index>=128u/);
+ assert.match(rt,/demodSpecular=oldSpecular;/);
+ assert.match(rt,/specHitT=oldSpecularMean.w;/);
+ assert.match(rt,/rwRt3bQaView\(\)<=37u/);
+ const policy=src('engine/rw_kernel_gpu/backends/rt_beauty/rt6_mean_temporal_policy.h');
+ assert.match(policy,/diagnostic_view>=47u && diagnostic_view<=51u/);
+ assert.doesNotMatch(policy,/diagnostic_view>=46u && diagnostic_view<=50u/);
+ const spatial=src('engine/rw_kernel_gpu/backends/rt_beauty/rt6_relax_spatial_probe.h');
+ assert.match(spatial,/settings.diffuseMaxAccumulatedFrameNum=8u/);
+ assert.match(spatial,/settings.specularMaxAccumulatedFrameNum=8u/);
+ assert.doesNotMatch(spatial,/settings\.maxAccumulatedFrameNum/);
+ assert.match(src('engine/rw_kernel_gpu/backends/rt_beauty/rt3c2b_compose.hlsl'),/DebugView>=46u&&DebugView<=50u/);
+});

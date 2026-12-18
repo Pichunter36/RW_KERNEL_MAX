@@ -1,0 +1,44 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i13_rack_front_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_rack",
+    "revisionSha256": "3570185421803149cd38242fec9c7616ed7d99d30df38c059b4f2e769f72d7cb"
+  },
+  "tileSizeMm": [
+    300,
+    160
+  ],
+  "defaults": {
+    "panelSizeMm": [
+      280,
+      140
+    ],
+    "headSpanMm": [
+      248,
+      110
+    ],
+    "zoneSizeMm": [
+      220,
+      112
+    ],
+    "displaySizeMm": [
+      110,
+      32
+    ],
+    "displayCenter": [
+      -28,
+      22
+    ],
+    "portOffset": [
+      0,
+      -32
+    ]
+  },
+  "presentation": {
+    "name": "Rack Front Panel",
+    "category": "Industrial Panels",
+    "description": "I13 · Display aperture and circular port row. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

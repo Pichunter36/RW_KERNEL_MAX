@@ -1,0 +1,203 @@
+{
+  "contract": "RW_KERNEL_GPU_RT_DATA_0_1",
+  "kind": "LOGICAL_RENDER_DATA_CONTRACT",
+  "scope": "RW_KERNEL_GPU_ONLY",
+  "allocationPolicy": "NO_AOV_REMOVAL_NO_ALIASING",
+  "sourceBaseline": "S20F_2A",
+  "interactiveStatus": "GPU_ONLY_EXPERIMENT_WINDOWS_RTX_PENDING",
+  "logicalSignals": [
+    {
+      "id": "LINEAR_HDR_CURRENT",
+      "resource": "rt.hdr_mean",
+      "format": "R32G32B32A32_FLOAT",
+      "lifetime": "CURRENT_FRAME",
+      "semantics": "RT_INTERACTIVE_CURRENT_RADIANCE",
+      "evidence": "PROOF_REQUIRES_RTX"
+    },
+    {
+      "id": "LINEAR_HDR_PROGRESSIVE",
+      "resource": "rt.hdr_mean",
+      "format": "R32G32B32A32_FLOAT",
+      "lifetime": "PERSISTENT",
+      "semantics": "PROGRESSIVE_HDR_MEAN",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "DIFFUSE_CURRENT",
+      "resource": "rt.sample0",
+      "format": "R32G32B32A32_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "NRD_SAMPLE_DIFFUSE_HITT",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "SPECULAR_CURRENT",
+      "resource": "rt.sample1",
+      "format": "R32G32B32A32_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "NRD_SAMPLE_SPECULAR_HITT",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "GUIDE_WORLD_NORMAL_ROUGHNESS",
+      "resource": "rt.sample2",
+      "format": "R32G32B32A32_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "NRD_VENDOR_PACK_RAW_NORMAL",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "GUIDE_SHADING_NORMAL",
+      "resource": "rt.canonical0",
+      "format": "R32G32B32A32_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "WORLD_SHADING_NORMAL_ROUGHNESS",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "GUIDE_GEOMETRY_NORMAL_DEPTH",
+      "resource": "rt.canonical1",
+      "format": "R32G32B32A32_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "WORLD_GEOMETRIC_NORMAL_VIEWZ_MM",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "GUIDE_INSTANCE_ID",
+      "resource": "rt.canonical2",
+      "format": "R32_UINT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "STABLE_INSTANCE_ID_CURRENT",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "GUIDE_SECONDARY_HITT",
+      "resource": "rt.canonical3",
+      "format": "R32G32_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "SECONDARY_HITT_MM",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "NRD_DEPTH_METRIC",
+      "resource": "rt.aov3",
+      "format": "R32_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "METRES_PRODUCTION_RELAX",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "NRD_MOTION_CAMERA",
+      "resource": "rt.aov4",
+      "format": "R16G16B16A16_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "PREV_MINUS_CURRENT_PIXELS",
+      "evidence": "SOURCE_VERIFIED_CAMERA_ONLY"
+    },
+    {
+      "id": "ALBEDO_DIFFUSE_FACTOR",
+      "resource": "rt.aov5",
+      "format": "R16G16B16A16_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "MATERIAL_BRDF_FACTOR_NOT_FULL_DLSS_ALBEDO",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "ALBEDO_SPECULAR_FACTOR",
+      "resource": "rt.aov6",
+      "format": "R16G16B16A16_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "MATERIAL_BRDF_FACTOR_NOT_FULL_DLSS_ALBEDO",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "COVERAGE_CURRENT",
+      "resource": "rt.coverage",
+      "format": "R32G32_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "CURRENT_OR_PROGRESSIVE_DEPENDING_PROFILE",
+      "evidence": "PROOF_REQUIRES_RTX"
+    },
+    {
+      "id": "IDENTITY_ANCHOR",
+      "resource": "rt.identity_anchor",
+      "format": "R32_UINT",
+      "lifetime": "EPOCH",
+      "semantics": "HISTORY_IDENTITY_CHECK",
+      "evidence": "PROOF_REQUIRES_RTX"
+    },
+    {
+      "id": "NRD_RELAX_DIFFUSE",
+      "resource": "rt.reconstructed_diffuse",
+      "format": "R16G16B16A16_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "NRD_OUTPUT",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "NRD_RELAX_SPECULAR",
+      "resource": "rt.reconstructed_specular",
+      "format": "R16G16B16A16_FLOAT",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "NRD_OUTPUT",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "RT_COMPOSED",
+      "resource": "rt.composed",
+      "format": "R8G8B8A8_UNORM",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "DISPLAY_OUTPUT",
+      "evidence": "SOURCE_VERIFIED"
+    },
+    {
+      "id": "MOTION_PER_OBJECT_PREV_TRANSFORMS",
+      "resource": "rt.previous_instances",
+      "format": "STRUCTURED_BUFFER_80_BYTES_PER_INSTANCE",
+      "lifetime": "FRAME_LOCAL",
+      "semantics": "GPU_ONLY_INTERACTIVE_STABLE_UID_PREVIOUS_MODEL_RT_INTERACTIVE_0B",
+      "evidence": "SOURCE_VERIFIED_RTX_PENDING"
+    },
+    {
+      "id": "DLSS_RR_COMPLETE_GUIDES",
+      "resource": null,
+      "format": null,
+      "lifetime": "MISSING",
+      "semantics": "FUTURE_DLSS_RR_INPUT_CONTRACT",
+      "evidence": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "VDB_VOLUME_TRANSMITTANCE",
+      "resource": null,
+      "format": null,
+      "lifetime": "MISSING",
+      "semantics": "FUTURE_VOLUMETRIC_PIPELINE",
+      "evidence": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "CAMERA_PHYSICAL_EXPOSURE",
+      "resource": null,
+      "format": null,
+      "lifetime": "PARTIAL",
+      "semantics": "EXPOSURE_SCALAR_EXISTS_NO_PHYSICAL_CAMERA",
+      "evidence": "NOT_IMPLEMENTED"
+    },
+    {
+      "id": "PBR_TEXTURED_MATERIAL_INPUT",
+      "resource": null,
+      "format": null,
+      "lifetime": "MISSING",
+      "semantics": "FUTURE_TEXTURE_GRAPH",
+      "evidence": "NOT_IMPLEMENTED"
+    }
+  ],
+  "notes": [
+    "These are logical signals, not one texture per signal.",
+    "RW material factors are NOT equivalent to the complete DLSS RR albedo input contract.",
+    "Per-instance motion and animated object correspondence remain missing.",
+    "NRD internal history cannot be inferred from CPU pass receipts.",
+    "Never approve aliasing using this table."
+  ],
+  "aliasingApproved": false,
+  "pixelParityVerified": false
+}

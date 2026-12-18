@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m13_circular_machined_metal",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_tooling",
+    "revisionSha256": "83ce58c5f3531e8e91ae9c1ee3831a18ef4f01056b85dafccf9113d7763d56f0"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "circular",
+    "periodMm": [
+      8,
+      8
+    ],
+    "axis": "u",
+    "reliefMm": 0.008,
+    "colorLow": [
+      0.54,
+      0.57,
+      0.6
+    ],
+    "colorHigh": [
+      0.74,
+      0.77,
+      0.8
+    ],
+    "roughLow": 0.22,
+    "roughHigh": 0.39,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Circular Machined Metal",
+    "category": "Metals & Machining",
+    "description": "M13 · Concentric circular tool marks within one repeat cell; not a turned solid. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

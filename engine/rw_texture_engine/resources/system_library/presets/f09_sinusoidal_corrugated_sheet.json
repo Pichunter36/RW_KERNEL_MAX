@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "f09_sinusoidal_corrugated_sheet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "formed_continuous",
+    "revisionSha256": "d9bf8a3abe12fe89986a2c252a1018ddc0846e1fb63434839b79b629f18c2fb4"
+  },
+  "tileSizeMm": [
+    96,
+    48
+  ],
+  "defaults": {
+    "periodMm": [
+      24,
+      24
+    ],
+    "featureSizeMm": [
+      12,
+      12
+    ],
+    "heightMm": 6,
+    "roughness": 0.42,
+    "periodicRelief": "sinusoidal"
+  },
+  "presentation": {
+    "name": "Sinusoidal Corrugated Sheet",
+    "category": "Formed & Embossed Sheets",
+    "description": "F09 · Smooth periodic wave cross-section. Visual surface approximation; dimensions in mm."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "contract": "RW_KERNEL_PROFILE2D_2.0",
+  "profileUid": "profile_semantic_circle",
+  "units": "mm",
+  "coordinateFrame": "LOCAL_UV",
+  "elements": [
+    {
+      "elementUid": "element_outer_circle",
+      "operation": "ADD",
+      "loopUid": "outer_circle",
+      "points": [],
+      "shape": {
+        "shapeUid": "shape_circle_1",
+        "kind": "circle",
+        "centerU": 10,
+        "centerV": 0,
+        "radius": 8
+      }
+    }
+  ]
+}

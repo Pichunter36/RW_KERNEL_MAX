@@ -1,0 +1,349 @@
+{
+  "contract": "RW_KERNEL_MAX_OPERATION_GRAPH_0.3",
+  "stage": "S3.9C.4",
+  "note": "Development canonical editable Parametric PIPE; no legacy RZ Source, no Workpiece adapter",
+  "graph": {
+    "nextDynamicPortId": 5,
+    "dynamicPorts": [
+      {
+        "nodeId": "output",
+        "groupKey": "bodies",
+        "portUid": "port_0001",
+        "label": "Body 1"
+      },
+      {
+        "nodeId": "profile",
+        "groupKey": "values",
+        "portUid": "port_0002",
+        "label": "OD"
+      },
+      {
+        "nodeId": "profile",
+        "groupKey": "values",
+        "portUid": "port_0003",
+        "label": "ID"
+      },
+      {
+        "nodeId": "profile",
+        "groupKey": "values",
+        "portUid": "port_0004",
+        "label": "Length"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "profile",
+        "operationId": "rw.operation.profile.2d",
+        "parameters": {
+          "profile2d": {
+            "contract": "RW_KERNEL_PROFILE2D_2.0",
+            "profileUid": "profile_0001",
+            "units": "mm",
+            "coordinateFrame": "LOCAL_UV",
+            "elements": [
+              {
+                "elementUid": "element_outer_0001",
+                "operation": "ADD",
+                "loopUid": "outer_0001",
+                "points": [
+                  {
+                    "pointUid": "point_0001",
+                    "u": {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "port_0002"
+                        },
+                        {
+                          "const": 2
+                        }
+                      ]
+                    },
+                    "v": {
+                      "op": "neg",
+                      "args": [
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "input": "port_0004"
+                            },
+                            {
+                              "const": 2
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "treatment": {
+                      "kind": "corner"
+                    }
+                  },
+                  {
+                    "pointUid": "point_0002",
+                    "u": {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "port_0002"
+                        },
+                        {
+                          "const": 2
+                        }
+                      ]
+                    },
+                    "v": {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "port_0004"
+                        },
+                        {
+                          "const": 2
+                        }
+                      ]
+                    },
+                    "treatment": {
+                      "kind": "corner"
+                    }
+                  },
+                  {
+                    "pointUid": "point_0003",
+                    "u": {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "port_0003"
+                        },
+                        {
+                          "const": 2
+                        }
+                      ]
+                    },
+                    "v": {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "port_0004"
+                        },
+                        {
+                          "const": 2
+                        }
+                      ]
+                    },
+                    "treatment": {
+                      "kind": "corner"
+                    }
+                  },
+                  {
+                    "pointUid": "point_0004",
+                    "u": {
+                      "op": "div",
+                      "args": [
+                        {
+                          "input": "port_0003"
+                        },
+                        {
+                          "const": 2
+                        }
+                      ]
+                    },
+                    "v": {
+                      "op": "neg",
+                      "args": [
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "input": "port_0004"
+                            },
+                            {
+                              "const": 2
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "treatment": {
+                      "kind": "corner"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "position": [
+          315,
+          75
+        ]
+      },
+      {
+        "id": "adapter",
+        "operationId": "rw.operation.profile.convert.rz",
+        "parameters": {},
+        "position": [
+          545,
+          75
+        ]
+      },
+      {
+        "id": "revolve",
+        "operationId": "rw.operation.geometry.revolve",
+        "parameters": {
+          "segments": 48
+        },
+        "position": [
+          765,
+          75
+        ]
+      },
+      {
+        "id": "output",
+        "operationId": "rw.operation.output.geometry",
+        "parameters": {},
+        "position": [
+          985,
+          75
+        ]
+      },
+      {
+        "id": "param_1",
+        "operationId": "rw.operation.input.parameter",
+        "parameters": {
+          "parameterUid": "gp_outer"
+        },
+        "position": [
+          42,
+          50
+        ]
+      },
+      {
+        "id": "param_2",
+        "operationId": "rw.operation.input.parameter",
+        "parameters": {
+          "parameterUid": "gp_inner"
+        },
+        "position": [
+          42,
+          144
+        ]
+      },
+      {
+        "id": "param_3",
+        "operationId": "rw.operation.input.parameter",
+        "parameters": {
+          "parameterUid": "gp_length"
+        },
+        "position": [
+          42,
+          238
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "fromNode": "profile",
+        "fromPort": "profile2d",
+        "toNode": "adapter",
+        "toPort": "profile2d"
+      },
+      {
+        "fromNode": "adapter",
+        "fromPort": "profile",
+        "toNode": "revolve",
+        "toPort": "profile"
+      },
+      {
+        "fromNode": "revolve",
+        "fromPort": "geometry",
+        "toNode": "output",
+        "toPort": "port_0001"
+      },
+      {
+        "fromNode": "param_1",
+        "fromPort": "value",
+        "toNode": "profile",
+        "toPort": "port_0002"
+      },
+      {
+        "fromNode": "param_2",
+        "fromPort": "value",
+        "toNode": "profile",
+        "toPort": "port_0003"
+      },
+      {
+        "fromNode": "param_3",
+        "fromPort": "value",
+        "toNode": "profile",
+        "toPort": "port_0004"
+      }
+    ],
+    "outputNode": "output",
+    "interfaceParameters": [
+      {
+        "uid": "gp_outer",
+        "label": "OD",
+        "valueType": "length",
+        "unit": "mm",
+        "defaultValue": 24,
+        "min": 2,
+        "max": 10000,
+        "animatable": true,
+        "visibility": "public",
+        "editable": true,
+        "directHandle": {
+          "axis": 0,
+          "sign": 1,
+          "extentFactor": 1,
+          "dimensionAxes": [
+            0,
+            1
+          ]
+        },
+        "bindings": []
+      },
+      {
+        "uid": "gp_inner",
+        "label": "ID",
+        "valueType": "length",
+        "unit": "mm",
+        "defaultValue": 16,
+        "min": 0.1,
+        "max": 9999,
+        "animatable": true,
+        "visibility": "public",
+        "editable": true,
+        "directHandle": {
+          "axis": 1,
+          "sign": 1,
+          "extentFactor": 1,
+          "dimensionAxes": []
+        },
+        "bindings": []
+      },
+      {
+        "uid": "gp_length",
+        "label": "Length",
+        "valueType": "length",
+        "unit": "mm",
+        "defaultValue": 60,
+        "min": 0.1,
+        "max": 100000,
+        "animatable": true,
+        "visibility": "public",
+        "editable": true,
+        "directHandle": {
+          "axis": 2,
+          "sign": 1,
+          "extentFactor": 1,
+          "dimensionAxes": [
+            2
+          ]
+        },
+        "bindings": []
+      }
+    ],
+    "nextParameterId": 1
+  }
+}

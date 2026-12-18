@@ -1,0 +1,180 @@
+{
+  "contract": "rw.gpu.typedTextureFormats/0.1",
+  "encodings": [
+    {
+      "id": 1,
+      "name": "LinearColor"
+    },
+    {
+      "id": 2,
+      "name": "SrgbColor"
+    },
+    {
+      "id": 3,
+      "name": "ScalarData"
+    },
+    {
+      "id": 4,
+      "name": "RgData"
+    },
+    {
+      "id": 5,
+      "name": "RgbaData"
+    },
+    {
+      "id": 6,
+      "name": "NormalXyzUnorm"
+    },
+    {
+      "id": 7,
+      "name": "NormalXyUnorm"
+    },
+    {
+      "id": 8,
+      "name": "HeightBoundsRgUnorm"
+    }
+  ],
+  "formats": [
+    {
+      "id": 1,
+      "name": "R8Unorm",
+      "dxgi": "R8_UNORM",
+      "bytes": 1,
+      "encodings": [
+        "ScalarData"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Rg8Unorm",
+      "dxgi": "R8G8_UNORM",
+      "bytes": 2,
+      "encodings": [
+        "RgData",
+        "NormalXyUnorm"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Rgba8Unorm",
+      "dxgi": "R8G8B8A8_UNORM",
+      "bytes": 4,
+      "encodings": [
+        "LinearColor",
+        "RgbaData",
+        "NormalXyzUnorm"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Rgba8Srgb",
+      "dxgi": "R8G8B8A8_UNORM_SRGB",
+      "bytes": 4,
+      "encodings": [
+        "SrgbColor"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "R16Unorm",
+      "dxgi": "R16_UNORM",
+      "bytes": 2,
+      "encodings": [
+        "ScalarData"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Rg16Unorm",
+      "dxgi": "R16G16_UNORM",
+      "bytes": 4,
+      "encodings": [
+        "RgData",
+        "NormalXyUnorm",
+        "HeightBoundsRgUnorm"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "R16Float",
+      "dxgi": "R16_FLOAT",
+      "bytes": 2,
+      "encodings": [
+        "ScalarData"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "R32Float",
+      "dxgi": "R32_FLOAT",
+      "bytes": 4,
+      "encodings": [
+        "ScalarData"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Rgba16Float",
+      "dxgi": "R16G16B16A16_FLOAT",
+      "bytes": 8,
+      "encodings": [
+        "LinearColor",
+        "RgbaData",
+        "NormalXyzUnorm"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Rgba32Float",
+      "dxgi": "R32G32B32A32_FLOAT",
+      "bytes": 16,
+      "encodings": [
+        "LinearColor",
+        "RgbaData",
+        "NormalXyzUnorm"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Bc4Unorm",
+      "dxgi": "BC4_UNORM",
+      "bytes": 8,
+      "block": 4,
+      "encodings": [
+        "ScalarData"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Bc5Unorm",
+      "dxgi": "BC5_UNORM",
+      "bytes": 16,
+      "block": 4,
+      "encodings": [
+        "RgData",
+        "NormalXyUnorm"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Bc7Unorm",
+      "dxgi": "BC7_UNORM",
+      "bytes": 16,
+      "block": 4,
+      "encodings": [
+        "LinearColor",
+        "RgbaData"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Bc7Srgb",
+      "dxgi": "BC7_UNORM_SRGB",
+      "bytes": 16,
+      "block": 4,
+      "encodings": [
+        "SrgbColor"
+      ]
+    }
+  ]
+}

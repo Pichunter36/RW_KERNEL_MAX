@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s01_gold_mli_blanket",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "thermal_blanket",
+    "revisionSha256": "10bd72c3207dca19827dc4cf098596200f78ab961105ffd13298ccee66e9ed27"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Gold MLI Blanket",
+    "category": "Spacecraft Surfaces",
+    "description": "S01 · Coherent folded gold-tone outer foil approximation. Visual appearance only; not engineering simulation."
+  }
+}

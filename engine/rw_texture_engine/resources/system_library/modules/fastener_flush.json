@@ -1,0 +1,174 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Flush Rivet Core",
+  "moduleId": "fastener_flush",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_fastener_flush",
+    "tile": {
+      "defaultSizeMm": [
+        24,
+        24
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          0
+        ],
+        "label": "Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "radiusMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Head Radius",
+        "group": "Dimensions",
+        "min": 1.2,
+        "max": 60,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "seatDepthMm",
+        "type": "U.float",
+        "default": 0.12,
+        "label": "Perimeter Seat Depth",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 2,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "seatWidthMm",
+        "type": "U.float",
+        "default": 0.4,
+        "label": "Perimeter Seat Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 2,
+        "step": 0.05,
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "outer",
+        "op": "shape2.circle@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "radiusMm": {
+            "param": "radiusMm"
+          }
+        }
+      },
+      {
+        "id": "headDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "outer",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "body",
+        "op": "profile.uGroove@1",
+        "inputs": {
+          "sdf": {
+            "node": "headDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "seatDepthMm"
+          },
+          "widthMm": {
+            "param": "seatWidthMm"
+          },
+          "coreFraction": {
+            "value": 0.15
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "headFace",
+        "op": "sdf.mask@1",
+        "inputs": {
+          "sdf": {
+            "node": "headDistance",
+            "port": "sdf"
+          },
+          "featherMm": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "bodyMask",
+        "op": "mask.union@1",
+        "inputs": {
+          "a": {
+            "node": "headFace",
+            "port": "mask"
+          },
+          "b": {
+            "node": "body",
+            "port": "feature"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "outer",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "body",
+          "port": "height"
+        }
+      },
+      {
+        "id": "feature",
+        "type": "F.mask",
+        "source": {
+          "node": "bodyMask",
+          "port": "out"
+        }
+      },
+      {
+        "id": "edge",
+        "type": "F.mask",
+        "source": {
+          "node": "body",
+          "port": "edge"
+        }
+      }
+    ]
+  }
+}

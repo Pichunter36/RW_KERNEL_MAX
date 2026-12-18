@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m12_machined_flat_metal",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_tooling",
+    "revisionSha256": "83ce58c5f3531e8e91ae9c1ee3831a18ef4f01056b85dafccf9113d7763d56f0"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "milled",
+    "periodMm": [
+      0.5,
+      2
+    ],
+    "axis": "u",
+    "reliefMm": 0.008,
+    "colorLow": [
+      0.54,
+      0.56,
+      0.58
+    ],
+    "colorHigh": [
+      0.72,
+      0.74,
+      0.77
+    ],
+    "roughLow": 0.25,
+    "roughHigh": 0.4,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Machined Flat Metal",
+    "category": "Metals & Machining",
+    "description": "M12 · Directional periodic tool tracks with modulation. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

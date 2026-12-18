@@ -1,0 +1,28 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "v06_hexagonal_grille",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "vent_hex",
+    "revisionSha256": "30babf0d2933b1cafbe5b899c069fe9b99fed9c23cb33dbcfae78c4e32af4ab5"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "periodMm": [
+      12,
+      10
+    ],
+    "featureSizeMm": [
+      9,
+      7.5
+    ]
+  },
+  "presentation": {
+    "name": "Hexagonal Grille",
+    "category": "Ventilation & Cooling",
+    "description": "V06 · Bounded hexagonal openings. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

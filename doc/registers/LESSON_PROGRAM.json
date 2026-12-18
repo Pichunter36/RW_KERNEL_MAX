@@ -1,0 +1,3136 @@
+{
+  "schema": "rw.artist.plan5.lessonProgram/1",
+  "status": "DEV_34 / Master Plan 5.4 D23: DEV_33 owner native 591/0/7; II engineering started; formal acceptance deferred, all criteria retained.",
+  "lessons": [
+    {
+      "id": "E01",
+      "title": "Stripes / Hazard Mask",
+      "targetGraph": "Stripe → Mask Output",
+      "editExercise": "8→12, duty .5→.25, 0→45° через Transform при необходимости; полосы не исчезают",
+      "level": "foundation",
+      "firstBlock": "I",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "pattern.checker@2",
+        "pattern.stripe@2",
+        "pattern.grid@2",
+        "pattern.gradient@1",
+        "pattern.brick@2",
+        "pattern.dot@2"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "integrationFixture": "engine/rw_texture_engine/resources/artist_examples/E01.json",
+      "browserSource": "existing Generator Browser / Examples (editable copy) and Material Generator library / EXAMPLES (exact source; native admission not_run)",
+      "bundledSourceId": "lesson_e01",
+      "previewAdmissionExtent": 1024,
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)",
+      "activeAuthoringSource": "engine/rw_texture_engine/resources/pcs_foundation/E01.json",
+      "activeAuthoringSchema": "rw.texture.recipe/0.4"
+    },
+    {
+      "id": "E02",
+      "title": "Checker / UV calibration",
+      "targetGraph": "Checker → Mask",
+      "editExercise": "8×8→12×6, чётные repeats; режим Clamp для конечного рисунка",
+      "level": "foundation",
+      "firstBlock": "I",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "pattern.checker@2",
+        "pattern.stripe@2",
+        "pattern.grid@2",
+        "pattern.gradient@1",
+        "pattern.brick@2",
+        "pattern.dot@2"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "integrationFixture": "engine/rw_texture_engine/resources/artist_examples/E02.json",
+      "browserSource": "existing Generator Browser / Examples (editable copy) and Material Generator library / EXAMPLES (exact source; native admission not_run)",
+      "bundledSourceId": "lesson_e02",
+      "previewAdmissionExtent": 1024,
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)",
+      "activeAuthoringSource": "engine/rw_texture_engine/resources/pcs_foundation/E02.json",
+      "activeAuthoringSchema": "rw.texture.recipe/0.4"
+    },
+    {
+      "id": "E03",
+      "title": "Grid / Panel divisions",
+      "targetGraph": "Grid → Mask",
+      "editExercise": "шаг/толщина; пересечение и union без смены ресурса",
+      "level": "foundation",
+      "firstBlock": "I",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "pattern.checker@2",
+        "pattern.stripe@2",
+        "pattern.grid@2",
+        "pattern.gradient@1",
+        "pattern.brick@2",
+        "pattern.dot@2",
+        "mask.colorize@1",
+        "mask.toScalar@1",
+        "mask.constant@1",
+        "mask.fromScalar@1",
+        "mask.threshold@1",
+        "mask.union@1",
+        "mask.intersection@1",
+        "mask.difference@1",
+        "mask.xor@1",
+        "mask.multiply@1",
+        "mask.add@1",
+        "mask.invert@1",
+        "mask.distance@1",
+        "mask.dilate@1",
+        "mask.erode@1",
+        "mask.outline@1",
+        "mask.feather@1",
+        "mask.innerEdge@1",
+        "mask.outerEdge@1",
+        "mask.range@1",
+        "mask.blend@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "integrationFixture": "engine/rw_texture_engine/resources/artist_examples/E03.json",
+      "browserSource": "existing Generator Browser / Examples (editable copy) and Material Generator library / EXAMPLES (exact source; native admission not_run)",
+      "bundledSourceId": "lesson_e03",
+      "previewAdmissionExtent": 1024,
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)",
+      "activeAuthoringSource": "engine/rw_texture_engine/resources/pcs_foundation/E03.json",
+      "activeAuthoringSchema": "rw.texture.recipe/0.4"
+    },
+    {
+      "id": "E04",
+      "title": "Dots / Hole layout",
+      "targetGraph": "Dot → Mask",
+      "editExercise": "count и radius; отличие normalized from metric",
+      "level": "foundation",
+      "firstBlock": "I",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "pattern.checker@2",
+        "pattern.stripe@2",
+        "pattern.grid@2",
+        "pattern.gradient@1",
+        "pattern.brick@2",
+        "pattern.dot@2"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "integrationFixture": "engine/rw_texture_engine/resources/artist_examples/E04.json",
+      "browserSource": "existing Generator Browser / Examples (editable copy) and Material Generator library / EXAMPLES (exact source; native admission not_run)",
+      "bundledSourceId": "lesson_e04",
+      "previewAdmissionExtent": 1024,
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)",
+      "activeAuthoringSource": "engine/rw_texture_engine/resources/pcs_foundation/E04.json",
+      "activeAuthoringSchema": "rw.texture.recipe/0.4"
+    },
+    {
+      "id": "E05",
+      "title": "Gradient / Direction mask",
+      "targetGraph": "Gradient → Output",
+      "editExercise": "direction, invert, режимы linear/saw/triangle",
+      "level": "foundation",
+      "firstBlock": "I",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "coord.uv@1",
+        "coord.transform@1",
+        "coord.wrap@1",
+        "coord.split@1",
+        "coord.combine@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "integrationFixture": "engine/rw_texture_engine/resources/artist_examples/E05.json",
+      "browserSource": "existing Generator Browser / Examples (editable copy) and Material Generator library / EXAMPLES (exact source; native admission not_run)",
+      "bundledSourceId": "lesson_e05",
+      "previewAdmissionExtent": 1024,
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)",
+      "activeAuthoringSource": "engine/rw_texture_engine/resources/pcs_foundation/E05.json",
+      "activeAuthoringSchema": "rw.texture.recipe/0.4"
+    },
+    {
+      "id": "E06",
+      "title": "Transform / Offset / Warp",
+      "targetGraph": "Default UV → Transform/warp → Noise or Stripe (либо explicit resample для готового field)",
+      "editExercise": "угол 90°, offset, scale; preview default vs explicit UV; vector warp advanced variant",
+      "level": "foundation",
+      "firstBlock": "I",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "coord.uv@1",
+        "coord.transform@1",
+        "coord.wrap@1",
+        "coord.split@1",
+        "coord.combine@1",
+        "vector.add2@1",
+        "vector.scale2@1",
+        "vector.length2@1",
+        "warp.displace@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "integrationFixture": "engine/rw_texture_engine/resources/artist_examples/E06.json",
+      "browserSource": "existing Generator Browser / Examples (editable copy) and Material Generator library / EXAMPLES (exact source; native admission not_run)",
+      "bundledSourceId": "lesson_e06",
+      "previewAdmissionExtent": 1024,
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)",
+      "activeAuthoringSource": "engine/rw_texture_engine/resources/pcs_foundation/E06.json",
+      "activeAuthoringSchema": "rw.texture.recipe/0.4"
+    },
+    {
+      "id": "E07",
+      "title": "Math / Intensity",
+      "targetGraph": "Noise → Multiply (local .5) → Clamp",
+      "editExercise": ".5→.8; add/scale-bias variants, finite ranges",
+      "level": "foundation",
+      "firstBlock": "I",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "field.constant.float@1",
+        "field.constant.vec2@1",
+        "field.constant.vec3@1",
+        "field.constant.color3@1",
+        "field.constant.color4@1",
+        "field.resample.float@1",
+        "field.resample.color3@1",
+        "field.resample.color4@1",
+        "math.add@1",
+        "math.subtract@1",
+        "math.multiply@1",
+        "math.divide@1",
+        "math.min@1",
+        "math.max@1",
+        "math.pow@1",
+        "math.abs@1",
+        "math.negate@1",
+        "math.oneMinus@1",
+        "math.fract@1",
+        "math.floor@1",
+        "math.sqrt@1",
+        "math.scaleBias@1",
+        "math.clamp@1",
+        "math.mix@1",
+        "math.remap@1",
+        "math.smoothstep@1",
+        "math.threshold@1",
+        "math.blend@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "integrationFixture": "engine/rw_texture_engine/resources/artist_examples/E07.json",
+      "browserSource": "existing Generator Browser / Examples (editable copy) and Material Generator library / EXAMPLES (exact source; native admission not_run)",
+      "bundledSourceId": "lesson_e07",
+      "previewAdmissionExtent": 1024,
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)",
+      "activeAuthoringSource": "engine/rw_texture_engine/resources/pcs_foundation/E07.json",
+      "activeAuthoringSchema": "rw.texture.recipe/0.4"
+    },
+    {
+      "id": "E08",
+      "title": "Noise patterns",
+      "targetGraph": "Value / Gradient / fBm / Worley → scalar",
+      "editExercise": "scale, seed, octaves, jitter; separate cards for four kinds",
+      "level": "foundation",
+      "firstBlock": "I",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "noise.value@1",
+        "noise.fbm@1",
+        "noise.worley@1",
+        "noise.gradient@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "integrationFixture": "engine/rw_texture_engine/resources/artist_examples/E08.json",
+      "browserSource": "existing Generator Browser / Examples (editable copy) and Material Generator library / EXAMPLES (exact source; native admission not_run)",
+      "bundledSourceId": "lesson_e08",
+      "previewAdmissionExtent": 256,
+      "previewAdmissionNote": "Existing 8B CPU Preview work budget; 256px all-output admission, exact explicit requests never silently resized; native admission not_run",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)",
+      "activeAuthoringSource": "engine/rw_texture_engine/resources/pcs_foundation/E08.json",
+      "activeAuthoringSchema": "rw.texture.recipe/0.4"
+    },
+    {
+      "id": "E09",
+      "title": "Colorize / Hazard paint",
+      "targetGraph": "Stripe → Colorize / Color Mix",
+      "editExercise": "две краски, mask color projection; no helper constants",
+      "level": "foundation",
+      "firstBlock": "I",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "math.add@1",
+        "math.subtract@1",
+        "math.multiply@1",
+        "math.divide@1",
+        "math.min@1",
+        "math.max@1",
+        "math.pow@1",
+        "math.abs@1",
+        "math.negate@1",
+        "math.oneMinus@1",
+        "math.fract@1",
+        "math.floor@1",
+        "math.sqrt@1",
+        "math.scaleBias@1",
+        "math.clamp@1",
+        "math.mix@1",
+        "math.remap@1",
+        "math.smoothstep@1",
+        "math.threshold@1",
+        "color.mix@1",
+        "color.multiply@1",
+        "color.scaleBias@1",
+        "color.ramp@1",
+        "color.luminance@1",
+        "color.saturation@1",
+        "color.gamma@1",
+        "color.over@1",
+        "color.curves@1",
+        "math.blend@1",
+        "color.blend@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "integrationFixture": "engine/rw_texture_engine/resources/artist_examples/E09.json",
+      "browserSource": "existing Generator Browser / Examples (editable copy) and Material Generator library / EXAMPLES (exact source; native admission not_run)",
+      "bundledSourceId": "lesson_e09",
+      "previewAdmissionExtent": 1024,
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)",
+      "activeAuthoringSource": "engine/rw_texture_engine/resources/pcs_foundation/E09.json",
+      "activeAuthoringSchema": "rw.texture.recipe/0.4"
+    },
+    {
+      "id": "E10",
+      "title": "Mask composition",
+      "targetGraph": "Circle Mask + Grid → Union/Intersection/Subtract",
+      "editExercise": "выбор операции, invert; сравнить coverage algebra vs shape CSG",
+      "level": "foundation",
+      "firstBlock": "I",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "math.add@1",
+        "math.subtract@1",
+        "math.multiply@1",
+        "math.divide@1",
+        "math.min@1",
+        "math.max@1",
+        "math.pow@1",
+        "math.abs@1",
+        "math.negate@1",
+        "math.oneMinus@1",
+        "math.fract@1",
+        "math.floor@1",
+        "math.sqrt@1",
+        "math.scaleBias@1",
+        "math.clamp@1",
+        "math.mix@1",
+        "math.remap@1",
+        "math.smoothstep@1",
+        "math.threshold@1",
+        "math.blend@1",
+        "mask.colorize@1",
+        "mask.toScalar@1",
+        "mask.constant@1",
+        "mask.fromScalar@1",
+        "mask.threshold@1",
+        "mask.union@1",
+        "mask.intersection@1",
+        "mask.difference@1",
+        "mask.xor@1",
+        "mask.multiply@1",
+        "mask.add@1",
+        "mask.invert@1",
+        "mask.distance@1",
+        "mask.dilate@1",
+        "mask.erode@1",
+        "mask.outline@1",
+        "mask.feather@1",
+        "mask.innerEdge@1",
+        "mask.outerEdge@1",
+        "mask.range@1",
+        "mask.blend@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "integrationFixture": "engine/rw_texture_engine/resources/artist_examples/E10.json",
+      "browserSource": "existing Generator Browser / Examples (editable copy) and Material Generator library / EXAMPLES (exact source; native admission not_run)",
+      "bundledSourceId": "lesson_e10",
+      "previewAdmissionExtent": 1024,
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)",
+      "activeAuthoringSource": "engine/rw_texture_engine/resources/pcs_foundation/E10.json",
+      "activeAuthoringSchema": "rw.texture.recipe/0.4"
+    },
+    {
+      "id": "E11",
+      "title": "Color ramp",
+      "targetGraph": "Gradient or Noise → Ramp",
+      "editExercise": "black/white→palette, move stop; нормальный редактор ramp",
+      "level": "foundation",
+      "firstBlock": "I",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "color.mix@1",
+        "color.multiply@1",
+        "color.scaleBias@1",
+        "color.ramp@1",
+        "color.luminance@1",
+        "color.saturation@1",
+        "color.gamma@1",
+        "color.over@1",
+        "color.curves@1",
+        "color.blend@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "integrationFixture": "engine/rw_texture_engine/resources/artist_examples/E11.json",
+      "browserSource": "existing Generator Browser / Examples (editable copy) and Material Generator library / EXAMPLES (exact source; native admission not_run)",
+      "bundledSourceId": "lesson_e11",
+      "previewAdmissionExtent": 1024,
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)",
+      "activeAuthoringSource": "engine/rw_texture_engine/resources/pcs_foundation/E11.json",
+      "activeAuthoringSchema": "rw.texture.recipe/0.4"
+    },
+    {
+      "id": "E12",
+      "title": "Image as mask",
+      "targetGraph": "Image → Y/R/G/B/A → Mask Output",
+      "editExercise": "реальная RGB/RGBA fixture; Alpha только при наличии; exact source",
+      "level": "foundation",
+      "firstBlock": "II",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "channel.splitRGB@1",
+        "channel.combineRGB@1",
+        "channel.packData@1",
+        "channel.splitData@1",
+        "channel.withAlpha@1",
+        "channel.splitRGBA@1",
+        "image.sampleColor@1",
+        "image.sampleData@1",
+        "image.sampleScalar@1",
+        "image.sampleNormal@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E13",
+      "title": "Grow, shrink, feather",
+      "targetGraph": "Shape Mask → Outline/Feather",
+      "editExercise": "width 1→3 mm, resolution comparison; px filter variant отдельно",
+      "level": "practical",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "filter.blur@1",
+        "filter.blurColor@1",
+        "filter.dilate@1",
+        "filter.erode@1",
+        "filter.levels@1",
+        "filter.normalize@1",
+        "filter.curves@1",
+        "mask.colorize@1",
+        "mask.toScalar@1",
+        "mask.constant@1",
+        "mask.fromScalar@1",
+        "mask.threshold@1",
+        "mask.union@1",
+        "mask.intersection@1",
+        "mask.difference@1",
+        "mask.xor@1",
+        "mask.multiply@1",
+        "mask.add@1",
+        "mask.invert@1",
+        "mask.distance@1",
+        "mask.dilate@1",
+        "mask.erode@1",
+        "mask.outline@1",
+        "mask.feather@1",
+        "mask.innerEdge@1",
+        "mask.outerEdge@1",
+        "mask.range@1",
+        "mask.blend@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E14",
+      "title": "Repeat patterns",
+      "targetGraph": "Brick / Perforation / Tread / Weave variants",
+      "editExercise": "count/pitch, diameter, duty, finite/seamless distinction; each separate graph",
+      "level": "practical",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "pattern.checker@2",
+        "pattern.stripe@2",
+        "pattern.grid@2",
+        "pattern.gradient@1",
+        "pattern.brick@2",
+        "pattern.dot@2",
+        "surface.microstructure@1",
+        "surface.periodicDistance@1",
+        "surface.periodicRelief@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E15",
+      "title": "Fine surface grain",
+      "targetGraph": "Noise/Microstructure → roughness or height",
+      "editExercise": "fine/coarse, seed, physical period; no forced full PBR",
+      "level": "practical",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "noise.value@1",
+        "noise.fbm@1",
+        "noise.worley@1",
+        "noise.gradient@1",
+        "surface.microstructure@1",
+        "surface.periodicDistance@1",
+        "surface.periodicRelief@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E16",
+      "title": "Finish / Color & roughness",
+      "targetGraph": "Grain → Color Ramp; scalar remap",
+      "editExercise": "color, roughness, intensity; not baked lighting or fake BRDF",
+      "level": "practical",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "color.mix@1",
+        "color.multiply@1",
+        "color.scaleBias@1",
+        "color.ramp@1",
+        "color.luminance@1",
+        "color.saturation@1",
+        "color.gamma@1",
+        "color.over@1",
+        "color.curves@1",
+        "color.blend@1",
+        "surface.microstructure@1",
+        "surface.periodicDistance@1",
+        "surface.periodicRelief@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E17",
+      "title": "Blur / Levels / Curves",
+      "targetGraph": "noise/image → filter → scalar/color",
+      "editExercise": "radius px, gamma, black/white, compare before/after",
+      "level": "practical",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "filter.blur@1",
+        "filter.blurColor@1",
+        "filter.dilate@1",
+        "filter.erode@1",
+        "filter.levels@1",
+        "filter.normalize@1",
+        "filter.curves@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E18",
+      "title": "Relief / Normal",
+      "targetGraph": "mask/noise → Height from Scalar → Normal",
+      "editExercise": ".2→1 mm, resolution and physical tile; physical vs normalized height",
+      "level": "practical",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "normal.fromHeight@1",
+        "normal.flat@1",
+        "normal.strength@1",
+        "normal.flipGreen@1",
+        "normal.combine@1",
+        "height.fromScalar@1",
+        "height.add@1",
+        "height.encode@1",
+        "height.normal@1",
+        "height.min@1",
+        "height.max@1",
+        "height.blend@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E19",
+      "title": "Primitive shapes",
+      "targetGraph": "Circle/Rectangle/Slot/Polygon/Arc variants → Coverage",
+      "editExercise": "width, radius, angle, center; separate analytic and direct mask examples",
+      "level": "practical",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "shape2.circle@1",
+        "shape2.rectangle@1",
+        "shape2.union@1",
+        "shape2.intersection@1",
+        "shape2.difference@1",
+        "shape2.coverage@1",
+        "shape2.roundedRect@1",
+        "shape2.polygon@1",
+        "shape2.slot@1",
+        "shape2.ring@1",
+        "shape2.distance@1",
+        "maskShape.circle@1",
+        "maskShape.rectangle@1",
+        "maskShape.roundedRect@1",
+        "maskShape.polygon@1",
+        "maskShape.slot@1",
+        "maskShape.ring@1",
+        "shape2.chamferedRect@1",
+        "maskShape.chamferedRect@1",
+        "shape2.ellipse@1",
+        "maskShape.ellipse@1",
+        "shape2.line@1",
+        "maskShape.line@1",
+        "shape2.arc@1",
+        "maskShape.arc@1",
+        "shape2.sector@1",
+        "maskShape.sector@1",
+        "shape2.translate@1",
+        "shape2.rotate@1",
+        "shape2.scale@1",
+        "shape2.mirror@1",
+        "shape2.offset@1",
+        "shape2.outline@1",
+        "shape2.smoothUnion@1",
+        "shape2.smoothIntersection@1",
+        "shape2.smoothDifference@1",
+        "shape2.invert@1",
+        "shape2.chamferUnion@1",
+        "shape2.chamferIntersection@1",
+        "shape2.chamferDifference@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E20",
+      "title": "Panel with opening",
+      "targetGraph": "Rounded Rect − Circle/Slot → Coverage",
+      "editExercise": "panel width, hole center, R constraint, no baked image",
+      "level": "practical",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "shape2.circle@1",
+        "shape2.rectangle@1",
+        "shape2.union@1",
+        "shape2.intersection@1",
+        "shape2.difference@1",
+        "shape2.coverage@1",
+        "mask.colorize@1",
+        "mask.toScalar@1",
+        "mask.constant@1",
+        "mask.fromScalar@1",
+        "mask.threshold@1",
+        "mask.union@1",
+        "mask.intersection@1",
+        "mask.difference@1",
+        "mask.xor@1",
+        "mask.multiply@1",
+        "mask.add@1",
+        "mask.invert@1",
+        "shape2.roundedRect@1",
+        "shape2.polygon@1",
+        "shape2.slot@1",
+        "shape2.ring@1",
+        "shape2.distance@1",
+        "maskShape.circle@1",
+        "maskShape.rectangle@1",
+        "maskShape.roundedRect@1",
+        "maskShape.polygon@1",
+        "maskShape.slot@1",
+        "maskShape.ring@1",
+        "mask.distance@1",
+        "mask.dilate@1",
+        "mask.erode@1",
+        "mask.outline@1",
+        "mask.feather@1",
+        "shape2.chamferedRect@1",
+        "maskShape.chamferedRect@1",
+        "shape2.ellipse@1",
+        "maskShape.ellipse@1",
+        "shape2.line@1",
+        "maskShape.line@1",
+        "shape2.arc@1",
+        "maskShape.arc@1",
+        "shape2.sector@1",
+        "maskShape.sector@1",
+        "mask.innerEdge@1",
+        "mask.outerEdge@1",
+        "mask.range@1",
+        "mask.blend@1",
+        "shape2.translate@1",
+        "shape2.rotate@1",
+        "shape2.scale@1",
+        "shape2.mirror@1",
+        "shape2.offset@1",
+        "shape2.outline@1",
+        "shape2.smoothUnion@1",
+        "shape2.smoothIntersection@1",
+        "shape2.smoothDifference@1",
+        "shape2.invert@1",
+        "shape2.chamferUnion@1",
+        "shape2.chamferIntersection@1",
+        "shape2.chamferDifference@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E21",
+      "title": "Frame / Outline",
+      "targetGraph": "shape → Offset/Outline → Coverage or Distance→Mask",
+      "editExercise": "frame width mm, exact distance vs mask feather",
+      "level": "practical",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "shape2.circle@1",
+        "shape2.rectangle@1",
+        "shape2.union@1",
+        "shape2.intersection@1",
+        "shape2.difference@1",
+        "shape2.coverage@1",
+        "shape2.roundedRect@1",
+        "shape2.polygon@1",
+        "shape2.slot@1",
+        "shape2.ring@1",
+        "shape2.distance@1",
+        "sdf.mask@1",
+        "shape2.chamferedRect@1",
+        "shape2.ellipse@1",
+        "shape2.line@1",
+        "shape2.arc@1",
+        "shape2.sector@1",
+        "shape2.translate@1",
+        "shape2.rotate@1",
+        "shape2.scale@1",
+        "shape2.mirror@1",
+        "shape2.offset@1",
+        "shape2.outline@1",
+        "shape2.smoothUnion@1",
+        "shape2.smoothIntersection@1",
+        "shape2.smoothDifference@1",
+        "shape2.invert@1",
+        "shape2.chamferUnion@1",
+        "shape2.chamferIntersection@1",
+        "shape2.chamferDifference@1",
+        "sdf.redistance@1",
+        "sdf.offset@1",
+        "sdf.outline@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E22",
+      "title": "Image distance & redistance",
+      "targetGraph": "mask → Distance → Outline / SDF redistance",
+      "editExercise": "threshold, sample density, approximate metric distance",
+      "level": "practical",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "sdf.mask@1",
+        "sdf.redistance@1",
+        "sdf.offset@1",
+        "sdf.outline@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E23",
+      "title": "Vent / linear array",
+      "targetGraph": "Slot → Linear Array → Coverage",
+      "editExercise": "count, pitch, offset; rectangular/staggered separate variants",
+      "level": "industrial",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "array.linear@1",
+        "array.rectangular@1",
+        "array.radial@1",
+        "array.staggered@1",
+        "array.concentric@1",
+        "array.mirror@1",
+        "array.border@1",
+        "array.corner@1",
+        "array.scatter@1",
+        "array.instanceData@2",
+        "array.path@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E24",
+      "title": "Flange / radial pattern",
+      "targetGraph": "Circle→Radial Array; Ring−Array",
+      "editExercise": "pitch circle diameter, 6→8 holes, rotation 45°; concentric variant",
+      "level": "industrial",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "array.linear@1",
+        "array.rectangular@1",
+        "array.radial@1",
+        "array.staggered@1",
+        "array.concentric@1",
+        "array.mirror@1",
+        "array.border@1",
+        "array.corner@1",
+        "array.scatter@1",
+        "array.instanceData@2",
+        "array.path@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E25",
+      "title": "Perimeter & path layout",
+      "targetGraph": "shape→Border/Corner/Path/Mirror array",
+      "editExercise": "margins and spacing; path editable, duplicate positions handled",
+      "level": "industrial",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "array.linear@1",
+        "array.rectangular@1",
+        "array.radial@1",
+        "array.staggered@1",
+        "array.concentric@1",
+        "array.mirror@1",
+        "array.border@1",
+        "array.corner@1",
+        "array.scatter@1",
+        "array.instanceData@2",
+        "array.path@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E26",
+      "title": "Profile / beveled panel",
+      "targetGraph": "Rounded Rect→Distance→Raised/Recess→Height+Normal",
+      "editExercise": "width, height, bevel, sign; V/U groove & rim variants",
+      "level": "industrial",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "mask.colorize@1",
+        "mask.toScalar@1",
+        "mask.constant@1",
+        "mask.fromScalar@1",
+        "mask.threshold@1",
+        "mask.union@1",
+        "mask.intersection@1",
+        "mask.difference@1",
+        "mask.xor@1",
+        "mask.multiply@1",
+        "mask.add@1",
+        "mask.invert@1",
+        "mask.distance@1",
+        "mask.dilate@1",
+        "mask.erode@1",
+        "mask.outline@1",
+        "mask.feather@1",
+        "mask.innerEdge@1",
+        "mask.outerEdge@1",
+        "mask.range@1",
+        "mask.blend@1",
+        "profile.raised@1",
+        "profile.recess@1",
+        "height.fromScalar@1",
+        "height.add@1",
+        "height.encode@1",
+        "height.normal@1",
+        "profile.vGroove@1",
+        "profile.uGroove@1",
+        "profile.rim@1",
+        "profile.countersink@1",
+        "profile.stepped@1",
+        "height.min@1",
+        "height.max@1",
+        "height.blend@1",
+        "profile.custom@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E27",
+      "title": "Fastener / section",
+      "targetGraph": "shape→Countersink/Stepped/Custom→Height+Normal",
+      "editExercise": "inner width, step, ordered knots; fixed reference export range or explicit adapted range",
+      "level": "industrial",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "profile.raised@1",
+        "profile.recess@1",
+        "height.fromScalar@1",
+        "height.add@1",
+        "height.encode@1",
+        "height.normal@1",
+        "profile.vGroove@1",
+        "profile.uGroove@1",
+        "profile.rim@1",
+        "profile.countersink@1",
+        "profile.stepped@1",
+        "height.min@1",
+        "height.max@1",
+        "height.blend@1",
+        "profile.custom@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E28",
+      "title": "Variation",
+      "targetGraph": "Array→Instance Data→random/region→Color/Roughness",
+      "editExercise": "seed, count, per-instance variation; no position-based noise substitute",
+      "level": "industrial",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "noise.value@1",
+        "noise.fbm@1",
+        "noise.worley@1",
+        "noise.gradient@1",
+        "array.linear@1",
+        "array.rectangular@1",
+        "array.radial@1",
+        "array.staggered@1",
+        "array.concentric@1",
+        "array.mirror@1",
+        "array.border@1",
+        "array.corner@1",
+        "array.scatter@1",
+        "array.instanceData@2",
+        "instance.select@1",
+        "instance.visualize@1",
+        "array.path@1",
+        "instance.suppress@1",
+        "instance.toShape@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E29",
+      "title": "Coordinate engineering",
+      "targetGraph": "UV Split / Vector / Combine / Resample",
+      "editExercise": "signed coords, wrap/clamp, interpolation; micro-exercises by exact op",
+      "level": "engineering",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "coord.uv@1",
+        "coord.transform@1",
+        "coord.wrap@1",
+        "coord.split@1",
+        "coord.combine@1",
+        "field.constant.float@1",
+        "field.constant.vec2@1",
+        "field.constant.vec3@1",
+        "field.constant.color3@1",
+        "field.constant.color4@1",
+        "field.resample.float@1",
+        "field.resample.color3@1",
+        "field.resample.color4@1",
+        "vector.add2@1",
+        "vector.scale2@1",
+        "vector.length2@1",
+        "warp.displace@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E30",
+      "title": "Scalar engineering",
+      "targetGraph": "small independent math examples",
+      "editExercise": "divide zero, signed pow domain, clamp/remap, math min/max, fract/floor; reusable tiny recipes",
+      "level": "engineering",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "math.add@1",
+        "math.subtract@1",
+        "math.multiply@1",
+        "math.divide@1",
+        "math.min@1",
+        "math.max@1",
+        "math.pow@1",
+        "math.abs@1",
+        "math.negate@1",
+        "math.oneMinus@1",
+        "math.fract@1",
+        "math.floor@1",
+        "math.sqrt@1",
+        "math.scaleBias@1",
+        "math.clamp@1",
+        "math.mix@1",
+        "math.remap@1",
+        "math.smoothstep@1",
+        "math.threshold@1",
+        "math.blend@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E31",
+      "title": "Color engineering",
+      "targetGraph": "Saturation/Gamma/Curves/Blend/Multiply variants",
+      "editExercise": "linear decode, extremes, clamp rules; color effect not data effect",
+      "level": "engineering",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "color.mix@1",
+        "color.multiply@1",
+        "color.scaleBias@1",
+        "color.ramp@1",
+        "color.luminance@1",
+        "color.saturation@1",
+        "color.gamma@1",
+        "color.over@1",
+        "filter.blur@1",
+        "filter.blurColor@1",
+        "filter.dilate@1",
+        "filter.erode@1",
+        "filter.levels@1",
+        "filter.normalize@1",
+        "filter.curves@1",
+        "color.curves@1",
+        "color.blend@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E32",
+      "title": "Channels & data",
+      "targetGraph": "image COLOR/DATA→Split→Pack; separate alpha",
+      "editExercise": "packed channels preserve values, no double sRGB; unsupported RGBA helpers not shown as ready",
+      "level": "engineering",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "channel.splitRGB@1",
+        "channel.combineRGB@1",
+        "channel.packData@1",
+        "channel.splitData@1",
+        "channel.withAlpha@1",
+        "channel.splitRGBA@1",
+        "image.sampleColor@1",
+        "image.sampleData@1",
+        "image.sampleScalar@1",
+        "image.sampleNormal@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E33",
+      "title": "Height and normal composition",
+      "targetGraph": "raised/recessed heights→min/max/add/blend→Normal; normal strength/combine variants",
+      "editExercise": "mm sign, frame convention, flat normal, strength 0/1; no implicit mixing unrelated frames",
+      "level": "engineering",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "normal.fromHeight@1",
+        "normal.flat@1",
+        "normal.strength@1",
+        "normal.flipGreen@1",
+        "normal.combine@1",
+        "height.fromScalar@1",
+        "height.add@1",
+        "height.encode@1",
+        "height.normal@1",
+        "height.min@1",
+        "height.max@1",
+        "height.blend@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E34",
+      "title": "Reusable module",
+      "targetGraph": "editable module definition→exact call→result",
+      "editExercise": "change parameters, reuse two independent instances; check domain policy/closure",
+      "level": "engineering",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "recipe.call@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E35",
+      "title": "Precise vs approximate SDF",
+      "targetGraph": "shape boolean→distance→profile; smooth/chamfer/redistance variants",
+      "editExercise": "inspect distance quality, explicitly consent to approximation or choose exact route",
+      "level": "engineering",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "shape2.circle@1",
+        "shape2.rectangle@1",
+        "shape2.union@1",
+        "shape2.intersection@1",
+        "shape2.difference@1",
+        "shape2.coverage@1",
+        "shape2.roundedRect@1",
+        "shape2.polygon@1",
+        "shape2.slot@1",
+        "shape2.ring@1",
+        "shape2.distance@1",
+        "sdf.mask@1",
+        "shape2.chamferedRect@1",
+        "shape2.ellipse@1",
+        "shape2.line@1",
+        "shape2.arc@1",
+        "shape2.sector@1",
+        "shape2.translate@1",
+        "shape2.rotate@1",
+        "shape2.scale@1",
+        "shape2.mirror@1",
+        "shape2.offset@1",
+        "shape2.outline@1",
+        "shape2.smoothUnion@1",
+        "shape2.smoothIntersection@1",
+        "shape2.smoothDifference@1",
+        "shape2.invert@1",
+        "shape2.chamferUnion@1",
+        "shape2.chamferIntersection@1",
+        "shape2.chamferDifference@1",
+        "sdf.redistance@1",
+        "sdf.offset@1",
+        "sdf.outline@1",
+        "profile.raised@1",
+        "profile.recess@1",
+        "profile.vGroove@1",
+        "profile.uGroove@1",
+        "profile.rim@1",
+        "profile.countersink@1",
+        "profile.stepped@1",
+        "profile.custom@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    },
+    {
+      "id": "E36",
+      "title": "Instance engineering",
+      "targetGraph": "finite array→suppress/select→coverage/ID view",
+      "editExercise": "stable selected ID, suppression, instance-to-shape, out-of-range diagnostic",
+      "level": "engineering",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null,
+      "relatedOperators": [
+        "instance.select@1",
+        "instance.visualize@1",
+        "instance.suppress@1",
+        "instance.toShape@1"
+      ],
+      "actualCoverageRefs": [],
+      "authoringPolicy": "new graph on final semantic palette; no old authored asset reuse",
+      "targetBrowser": "GENERATOR / Examples or Reference (D17; native + visible result before production admission)"
+    }
+  ],
+  "starterFamilies": [
+    {
+      "baselineFamilyId": "utility_stripe",
+      "qualification": "not_run",
+      "targetBlock": "III",
+      "newGraphRef": null,
+      "authoringPolicy": "new professional definition; baseline ID is idea/provenance only"
+    },
+    {
+      "baselineFamilyId": "sheet_perforation",
+      "qualification": "not_run",
+      "targetBlock": "III",
+      "newGraphRef": null,
+      "authoringPolicy": "new professional definition; baseline ID is idea/provenance only"
+    },
+    {
+      "baselineFamilyId": "formed_raised",
+      "qualification": "not_run",
+      "targetBlock": "III",
+      "newGraphRef": null,
+      "authoringPolicy": "new professional definition; baseline ID is idea/provenance only"
+    },
+    {
+      "baselineFamilyId": "formed_continuous",
+      "qualification": "not_run",
+      "targetBlock": "III",
+      "newGraphRef": null,
+      "authoringPolicy": "new professional definition; baseline ID is idea/provenance only"
+    },
+    {
+      "baselineFamilyId": "metal_directional",
+      "qualification": "not_run",
+      "targetBlock": "III",
+      "newGraphRef": null,
+      "authoringPolicy": "new professional definition; baseline ID is idea/provenance only"
+    },
+    {
+      "baselineFamilyId": "coating_finish",
+      "qualification": "not_run",
+      "targetBlock": "III",
+      "newGraphRef": null,
+      "authoringPolicy": "new professional definition; baseline ID is idea/provenance only"
+    },
+    {
+      "baselineFamilyId": "panel_service",
+      "qualification": "not_run",
+      "targetBlock": "III",
+      "newGraphRef": null,
+      "authoringPolicy": "new professional definition; baseline ID is idea/provenance only"
+    },
+    {
+      "baselineFamilyId": "fastener_socket",
+      "qualification": "not_run",
+      "targetBlock": "III",
+      "newGraphRef": null,
+      "authoringPolicy": "new professional definition; baseline ID is idea/provenance only"
+    }
+  ],
+  "coveragePolicy": {
+    "baselineMathCapabilities": 172,
+    "requireAllFinalActiveAuthoringNodesBothEditors": true,
+    "requireAllFinalActiveFeatures": true,
+    "targetQualifiedCoveragePercent": 100,
+    "denominator": "actual qualified final palette/capability inventory plus new features, not fixed 172",
+    "requiredEvidence": [
+      "exact new graph ref",
+      "editor",
+      "exercised node/capability/ports/parameters/features",
+      "expected predicates",
+      "actual native and Windows evidence"
+    ],
+    "coverageRows": [],
+    "status": "not_run",
+    "pcsCoverageRequired": true
+  },
+  "pcsFixtures": [
+    {
+      "id": "PCS01",
+      "title": "Circle + Outline",
+      "targetBlock": "I-B",
+      "qualification": "not_run",
+      "graphRef": null,
+      "expected": "r=20/t=5 → 25; r=30 → 35; fixed and relative; unbind restores local",
+      "candidateFixture": "engine/rw_texture_engine/resources/pcs_candidates/CIRCLE_OUTLINE.json",
+      "candidateEvidence": "source_only; native_not_run; not catalogue admission, target scenario not completely qualified"
+    },
+    {
+      "id": "PCS02",
+      "title": "Rectangle + Circle",
+      "targetBlock": "I-B",
+      "qualification": "not_run",
+      "graphRef": null,
+      "expected": "Size=60, Margin=5 → radius=25; width/height bound; vector center partial",
+      "candidateFixture": "engine/rw_texture_engine/resources/pcs_candidates/RECTANGLE_CIRCLE.json",
+      "candidateEvidence": "source_only; native_not_run; not catalogue admission, target scenario not completely qualified"
+    },
+    {
+      "id": "PCS03",
+      "title": "Perforated Panel",
+      "targetBlock": "I-B",
+      "qualification": "not_run",
+      "graphRef": null,
+      "expected": "Length/Pitch/Count relation; exact integer and invalid count diagnostic",
+      "candidateFixture": "engine/rw_texture_engine/resources/pcs_candidates/PERFORATED_PANEL.json",
+      "candidateEvidence": "source_only; native_not_run; not catalogue admission, target scenario not completely qualified"
+    },
+    {
+      "id": "PCS04",
+      "title": "Radial Pattern",
+      "targetBlock": "I-B",
+      "qualification": "not_run",
+      "graphRef": null,
+      "expected": "Radius/Angle/Count; uniform math and typed errors",
+      "candidateFixture": "engine/rw_texture_engine/resources/pcs_candidates/RADIAL_PATTERN.json",
+      "candidateEvidence": "source_only; native_not_run; not catalogue admission, target scenario not completely qualified"
+    },
+    {
+      "id": "PCS05",
+      "title": "Composite Industrial Panel",
+      "targetBlock": "I-B",
+      "qualification": "not_run",
+      "graphRef": null,
+      "expected": "public Width/Height, internal controls; two isolated instances; extract/expand/publish/round-trip",
+      "candidateFixture": "engine/rw_texture_engine/resources/pcs_candidates/COMPOSITE_INDUSTRIAL_PANEL.json",
+      "candidateEvidence": "DEV_34 source fixture and native test authored: exact revision readback, independent calls, pixel parity and local Expand; native_not_run; not catalogue admission"
+    }
+  ],
+  "planRevision": "5.3",
+  "currentBaseline": {
+    "build": "0.7.0-dev.17/R8-RC358",
+    "sha256": "c8bb1bd512c71dcb4442ab99dd7115425d0532b9067b9ab95d6fb156845a6633"
+  },
+  "materialGeometryExercises": [
+    {
+      "id": "MG-L01",
+      "title": "Opacity cutout vs dielectric transmission",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null
+    },
+    {
+      "id": "MG-L02",
+      "title": "Frosted stripe glass / roughness",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null
+    },
+    {
+      "id": "MG-L03",
+      "title": "Tinted glass attenuation vs path length",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null
+    },
+    {
+      "id": "MG-L04",
+      "title": "Partial Bundle and property override",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null
+    },
+    {
+      "id": "MG-L05",
+      "title": "Multi-body slot / cap and side",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null
+    },
+    {
+      "id": "MG-L06",
+      "title": "Vertex Color seam and Blend mask",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null
+    },
+    {
+      "id": "MG-L07",
+      "title": "Geometry Context and two independent instances",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null
+    },
+    {
+      "id": "MG-L08",
+      "title": "Material Mix vs property Blend vs Layer",
+      "firstBlock": "III",
+      "qualification": "not_run",
+      "graphRef": null
+    },
+    {
+      "id": "MG-L09",
+      "title": "Geometry derived wear/dirt",
+      "firstBlock": "IV",
+      "qualification": "not_run",
+      "graphRef": null
+    },
+    {
+      "id": "MG-L10",
+      "title": "Paint + explicit reprojection",
+      "firstBlock": "IV",
+      "qualification": "not_run",
+      "graphRef": null
+    },
+    {
+      "id": "MG-L11",
+      "title": "Professional optical material master and instance",
+      "firstBlock": "V",
+      "qualification": "not_run",
+      "graphRef": null
+    },
+    {
+      "id": "MG-L12",
+      "title": "RT/FINAL immutable scene and optical example",
+      "firstBlock": "V",
+      "qualification": "not_run",
+      "graphRef": null
+    }
+  ],
+  "coveragePolicy5_3": "100% active final math/operator/feature coverage, expanded after IV/V/VI; no reserved capability counted as covered.",
+  "pcsMaterialCandidateFixture": "engine/rw_material_system/resources/pcs_candidates/SHARED_MATERIAL_BLEND.json",
+  "exampleVariantCoverageDEV12": {
+    "policy": "Complete examples must cover every active variant/feature of both editors, including typed variants, ports, defaults, boundary cases and future additions; candidate presence is not qualification. Existing lesson program remains normative; this inventory is initial tracking, not exhaustive final coverage. No DEV UI at production acceptance.",
+    "rows": [
+      {
+        "domain": "Generator",
+        "variantId": "coord.uv@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "coord.transform@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "coord.wrap@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "coord.split@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "coord.combine@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "field.constant.float@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "field.constant.vec2@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "field.constant.vec3@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "field.constant.color3@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/COLOR_SWATCH.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "field.constant.color4@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "field.resample.float@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "field.resample.color3@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "pattern.checker@2",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "pattern.stripe@2",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALAR_MATH.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/STRIPE_BROADCAST.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "pattern.grid@2",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "pattern.gradient@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "pattern.brick@2",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/BRICK_STAGGER.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "pattern.dot@2",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "noise.value@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "noise.fbm@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "noise.worley@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "noise.gradient@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.add@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.subtract@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.multiply@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALAR_MATH.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/STRIPE_BROADCAST.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.divide@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.min@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.max@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.pow@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.abs@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.negate@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.oneMinus@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.fract@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.floor@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.sqrt@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.scaleBias@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.clamp@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.mix@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.remap@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.smoothstep@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.threshold@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "vector.add2@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "vector.scale2@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "vector.length2@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "color.mix@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "color.multiply@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "color.scaleBias@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "color.ramp@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "color.luminance@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "color.saturation@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "color.gamma@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "channel.splitRGB@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "channel.combineRGB@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "channel.packData@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "channel.splitData@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "warp.displace@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "filter.blur@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "filter.blurColor@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "filter.dilate@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "filter.erode@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "filter.levels@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "normal.fromHeight@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "normal.flat@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "normal.strength@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "normal.flipGreen@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "normal.combine@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "image.sampleColor@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "image.sampleData@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "image.sampleScalar@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "image.sampleNormal@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "filter.curves@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "color.curves@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "math.blend@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "color.blend@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.circle@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/CIRCLE_OUTLINE.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/PERFORATED_PANEL.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/RECTANGLE_CIRCLE.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALED_WASHER.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.rectangle@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/PERFORATED_PANEL.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/RECTANGLE_CIRCLE.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.union@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.intersection@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.difference@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/CIRCLE_OUTLINE.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/PERFORATED_PANEL.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/RECTANGLE_CIRCLE.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALED_WASHER.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.coverage@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.colorize@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.toScalar@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.constant@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.fromScalar@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.threshold@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.union@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.intersection@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.difference@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.xor@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.multiply@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.add@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.invert@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.roundedRect@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.polygon@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/ANGLE_PHASE.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.slot@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/RADIAL_PATTERN.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.ring@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.distance@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "sdf.mask@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "maskShape.circle@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "maskShape.rectangle@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "maskShape.roundedRect@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "maskShape.polygon@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "maskShape.slot@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "maskShape.ring@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.distance@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.dilate@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.erode@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.outline@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.feather@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.chamferedRect@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "maskShape.chamferedRect@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.ellipse@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "maskShape.ellipse@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.line@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "maskShape.line@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.arc@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "maskShape.arc@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.sector@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "maskShape.sector@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.innerEdge@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.outerEdge@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.range@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "mask.blend@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.translate@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.rotate@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.scale@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.mirror@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.offset@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.outline@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.smoothUnion@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.smoothIntersection@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.smoothDifference@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.invert@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.chamferUnion@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.chamferIntersection@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "shape2.chamferDifference@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "sdf.redistance@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "sdf.offset@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "sdf.outline@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "array.linear@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "array.rectangular@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/PERFORATED_PANEL.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "array.radial@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/RADIAL_PATTERN.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "array.staggered@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "array.concentric@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "array.mirror@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "array.border@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "array.corner@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "array.scatter@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "array.instanceData@2",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "instance.select@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "instance.visualize@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "array.path@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "instance.suppress@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "instance.toShape@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "profile.raised@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "profile.recess@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "height.fromScalar@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "height.add@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "height.encode@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "height.normal@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "profile.vGroove@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "profile.uGroove@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "profile.rim@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "profile.countersink@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "profile.stepped@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "height.min@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "height.max@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "height.blend@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "profile.custom@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "surface.microstructure@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "surface.periodicDistance@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Generator",
+        "variantId": "surface.periodicRelief@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "action.material@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "action.generator@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "action.texture@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "material.blend@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "material.overlay@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "material.combine@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "material.split@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "value.float@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "value.color@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "value.parameter@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "value.mask@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "value.normal@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "mask.invert@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "mask.union@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "mask.intersect@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "mask.subtract@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "mask.multiply@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "mask.xor@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "mask.add@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "normal.blend@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "normal.combine@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "mapping.metric@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Material",
+        "variantId": "mapping.sample@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.number@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALAR_MATH.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/STRIPE_BROADCAST.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.length@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/CIRCLE_OUTLINE.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALED_WASHER.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.angle@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/ANGLE_PHASE.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.integer@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/RADIAL_PATTERN.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALAR_MATH.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/STRIPE_BROADCAST.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.boolean@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/BRICK_STAGGER.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.vector2@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.vector3@1",
+        "candidateExampleRefs": [],
+        "status": "needs_exact_example",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.color@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/COLOR_SWATCH.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.add.scalar@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALAR_MATH.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.sub.scalar@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALAR_MATH.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.mul.scalar@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALAR_MATH.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.div.scalar@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALAR_MATH.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.add.length@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/CIRCLE_OUTLINE.json",
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALED_WASHER.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.sub.length@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALED_WASHER.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.mul.lengthScalar@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALED_WASHER.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.div.lengthScalar@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALED_WASHER.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.div.lengthLength@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/SCALED_WASHER.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.add.angle@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/ANGLE_PHASE.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      },
+      {
+        "domain": "Shared Control",
+        "variantId": "control.sub.angle@1",
+        "candidateExampleRefs": [
+          "engine/rw_texture_engine/resources/pcs_candidates/ANGLE_PHASE.json"
+        ],
+        "status": "candidate_source_only",
+        "qualification": "not_run"
+      }
+    ],
+    "counts": {
+      "generatorBaseline": 172,
+      "materialBaselineActive": 23,
+      "sharedControlCandidates": 19,
+      "sharedControlWithCandidateExample": 17
+    },
+    "candidateExamples": [
+      {
+        "id": "ANGLE_PHASE",
+        "recipeRef": "engine/rw_texture_engine/resources/pcs_candidates/ANGLE_PHASE.json",
+        "qualification": "not_run_DEV12",
+        "browser": "Examples / Parameters & Relationships (editable transient; Save/Bake/3D pending)"
+      },
+      {
+        "id": "BRICK_STAGGER",
+        "recipeRef": "engine/rw_texture_engine/resources/pcs_candidates/BRICK_STAGGER.json",
+        "qualification": "not_run_DEV12",
+        "browser": "Examples / Parameters & Relationships (editable transient; Save/Bake/3D pending)"
+      },
+      {
+        "id": "CIRCLE_OUTLINE",
+        "recipeRef": "engine/rw_texture_engine/resources/pcs_candidates/CIRCLE_OUTLINE.json",
+        "qualification": "not_run_DEV12",
+        "browser": "Examples / Parameters & Relationships (editable transient; Save/Bake/3D pending)"
+      },
+      {
+        "id": "COLOR_SWATCH",
+        "recipeRef": "engine/rw_texture_engine/resources/pcs_candidates/COLOR_SWATCH.json",
+        "qualification": "not_run_DEV12",
+        "browser": "Examples / Parameters & Relationships (editable transient; Save/Bake/3D pending)"
+      },
+      {
+        "id": "PERFORATED_PANEL",
+        "recipeRef": "engine/rw_texture_engine/resources/pcs_candidates/PERFORATED_PANEL.json",
+        "qualification": "not_run_DEV12",
+        "browser": "Examples / Parameters & Relationships (editable transient; Save/Bake/3D pending)"
+      },
+      {
+        "id": "RADIAL_PATTERN",
+        "recipeRef": "engine/rw_texture_engine/resources/pcs_candidates/RADIAL_PATTERN.json",
+        "qualification": "not_run_DEV12",
+        "browser": "Examples / Parameters & Relationships (editable transient; Save/Bake/3D pending)"
+      },
+      {
+        "id": "RECTANGLE_CIRCLE",
+        "recipeRef": "engine/rw_texture_engine/resources/pcs_candidates/RECTANGLE_CIRCLE.json",
+        "qualification": "not_run_DEV12",
+        "browser": "Examples / Parameters & Relationships (editable transient; Save/Bake/3D pending)"
+      },
+      {
+        "id": "SCALAR_MATH",
+        "recipeRef": "engine/rw_texture_engine/resources/pcs_candidates/SCALAR_MATH.json",
+        "qualification": "not_run_DEV12",
+        "browser": "Examples / Parameters & Relationships (editable transient; Save/Bake/3D pending)"
+      },
+      {
+        "id": "SCALED_WASHER",
+        "recipeRef": "engine/rw_texture_engine/resources/pcs_candidates/SCALED_WASHER.json",
+        "qualification": "not_run_DEV12",
+        "browser": "Examples / Parameters & Relationships (editable transient; Save/Bake/3D pending)"
+      },
+      {
+        "id": "STRIPE_BROADCAST",
+        "recipeRef": "engine/rw_texture_engine/resources/pcs_candidates/STRIPE_BROADCAST.json",
+        "qualification": "not_run_DEV12",
+        "browser": "Examples / Parameters & Relationships (editable transient; Save/Bake/3D pending)"
+      }
+    ]
+  },
+  "d17CatalogPolicy": {
+    "status": "planned_not_run",
+    "ownerWorkspace": "GENERATOR (existing procedural)",
+    "roles": [
+      "Examples",
+      "Reference"
+    ],
+    "graphPalette": "insertable nodes and exact node sources only",
+    "creation": "open/create independent editable example from GENERATOR; edit in owning existing Graph Editor",
+    "coverage": "all active final typed variants, capabilities and supported functions of both graphs; native and visible output evidence; I-B core plus III full coverage, later blocks extend",
+    "historicalBrowserFields": "AS-IS DEV_12 or earlier; not target placement",
+    "dev12UserFeedback": "Examples opened; visual result not confirmed, do not promote qualification."
+  },
+  "valueNodeExampleDEV18": {
+    "fixture": "engine/rw_texture_engine/resources/pcs_candidates/COLOR_SWATCH.json",
+    "status": "source_migrated_native_not_run",
+    "oneAuthoringNode": true,
+    "role": "generic Color (RGB) Field; Base Color may be added using Field",
+    "materialDetailedReviewExamples": "all approved exact Material variants required; not yet authored"
+  },
+  "dualShapeExamplesDEV24": {
+    "status": "source_added_native_and_windows_not_run",
+    "ownerWorkspace": "GENERATOR / SYSTEM / EXAMPLES / Shapes · Shape & Mask",
+    "nativeFactory": "engine/rw_texture_engine/src/pcs/recipe_candidate.rs::shape_example",
+    "operators": [
+      "shape2.circle@1",
+      "shape2.rectangle@1",
+      "shape2.roundedRect@1",
+      "shape2.chamferedRect@1",
+      "shape2.polygon@1",
+      "shape2.slot@1",
+      "shape2.ring@1",
+      "shape2.ellipse@1",
+      "shape2.line@1",
+      "shape2.arc@1",
+      "shape2.sector@1"
+    ],
+    "coverage": "11/11 dual primitives have generated example declarations with native default public PCS controls and actual Mask Output; existing analytic port remains available; broader operator/variant coverage pending",
+    "qualification": "native 64px parity and public center override, outputless no coverage, shared mask conversion and 512px Host transport tests authored; NOT RUN",
+    "catalog": "21 PCS lessons plus 11 existing Foundation lessons, no new browser or graph palette examples"
+  }
+}

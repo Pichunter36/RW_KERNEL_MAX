@@ -1,0 +1,25 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k10_blind_rivet",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_blind",
+    "revisionSha256": "f85ca4fcc75638ce6bb7945a9c0bc0af4a4ceae772f47ac07142477331119406"
+  },
+  "tileSizeMm": [
+    20,
+    20
+  ],
+  "defaults": {
+    "radiusMm": 4.5,
+    "heightMm": 1.1,
+    "bevelMm": 1.4,
+    "driveRadiusMm": 1,
+    "driveDepthMm": 0.5
+  },
+  "presentation": {
+    "name": "Blind Rivet",
+    "category": "Fasteners",
+    "description": "K10 · Round crown with center mandrel depression. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

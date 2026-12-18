@@ -1,0 +1,29 @@
+# RW GPU Typed Texture D3D12 Upload — Candidate 0.1
+
+**RC229 / S20F226 · PT.3C.2 / TX.1B · SOURCE CANDIDATE.** Extends [carrier 0.1](RW_GPU_TYPED_TEXTURE_CARRIER_CANDIDATE_0_1.md) and [format registry](RW_TEXTURE_FORMAT_REGISTRY_1_0.md). Not a new DLL ABI or a production renderer route. No V8 conversion or fallback. Windows build and real device execution still required.
+
+## 1. Contract and ownership
+
+`engine/rw_kernel_gpu/backends/d3d12_raster/typed_texture/rw_d3d12_typed_texture.h`: Windows-only candidate common upload helper for an existing device and recording DIRECT command list. It does not create a device, queue, renderer, scheduler or resource registry. Inputs: checked TX.1A header/mip records, live immutable payload span, four explicit ceilings (tight bytes, copy bytes, default allocation, upload allocation), caller-owned CPU SRV descriptor slot, fresh UploadResult. Caller MUST verify payload identity/authorization upstream, supply real nonoverlapping live memory, a recording list from the same device and an unused descriptor slot, and keep returned resources, command allocator and descriptors alive through completion fence. The caller handles queue submission, error recovery, fence retirement, device removal, admission and descriptor reuse. No foreign raw pointer ABI. No upload recorded until all checks, allocations, Map/copy/Unmap have succeeded; out unchanged on failure. Successful return means commands recorded, not submitted/completed/resident. `CreateShaderResourceView` is void; valid slot and device are caller obligations. Device debug layer / hardware proof not inferred from return code.
+
+## 2. Device checks / layout
+
+Explicit RW-ID -> DXGI mapping for all 10 normalized uncompressed formats; QA compares names against canonical JSON. Unknown ID rejected. CheckFeatureSupport requires TEXTURE2D, MIP, SHADER_SAMPLE; unsupported format returns failure, never silently converted. Device dimensions/mip count are from canonical carrier. `GetCopyableFootprints` checks actual per-mip Format/Width/Height/Depth and returns row sizes/counts, aligned pitch/offset and total. The portable checker verifies all touched ranges, rowBytes/rows equality, 256-byte row pitch and 512-byte subresource offset alignment, no overlap, no arithmetic overflow, length/budget. Actual footprint need not equal conservative TX.1A planner (last row may omit trailing padding). The old planner remains a conservative admission bound; actual copy layout must also fit. `GetResourceAllocationInfo` reports independent default and upload allocation sizes; each is bounded before creation. These sizes are not actual resident VRAM; global GPU memory admission is TX.6.
+
+Allocate typed DEFAULT TEXTURE2D in COPY_DEST, UPLOAD buffer in GENERIC_READ. Copy tight rows into device footprints with zeroed padding; no data conversion on upload. One CopyTextureRegion per mip, then whole-resource transition to PIXEL_SHADER_RESOURCE | NON_PIXEL_SHADER_RESOURCE. SRV typed to exact format, full mip-chain, default component mapping. No UAV on source texture. For sRGB RGB conversion is performed by hardware on sampling, alpha linear. Scalar samples use R (missing G/B zero, A one), RG uses RG, RGBA uses all channels; NormalXyzUnorm still encoded XYZ, no positive-Z reconstruction or semantic mip filtering. These are sampling encodings, not material binding semantics. No compressed formats, sparse textures, streaming, render-target aliasing, HDR source admission or cache implemented.
+
+## 3. Independent hardware acceptance probe
+
+From workspace root in x64 Native Tools Command Prompt with Windows SDK/DXC:
+
+```bat
+engine\rw_kernel_gpu\backends\d3d12_raster\typed_texture\run_typed_texture_probe.bat
+```
+
+Optional argument: explicit DXGI adapter index (e.g. `...probe.bat 1`). Without it uses first hardware adapter supporting D3D12 creation; logs actual index, vendor/device/LUID. Does not use WARP/software adapter or silently choose another adapter if selected device/format/probe fails. The probe is an isolated qualification executable, not an application renderer. Requires SM6; compiles own cs_6_0 shader using DXC and executable with MSVC; errors are nonzero. Outputs in ignored local `build/` only. Not wired into everyday install/release acceptance automatically; must run explicitly and retain output. Do not treat Linux preflight as Windows compile or GPU test.
+
+10 formats × 3 shapes (7×5, 1×9, 257×3), full mip chain. Independent synthetic fixture varies channels, rows, mip and x/y, includes exact half/float values and quantized UNORM. Short carrier and allocation ceiling rejection checked before valid upload. GPU compute shader samples each texel center (point) and horizontal midpoint (linear clamp), explicit mip selection via SampleLevel. Raw float4 results read back after submitted fence (30 s timeout, device-removal check); CPU verifies all 4 components including absent channels/default alpha and sRGB nonlinear decode. Provisional absolute tolerances: 0.004 for 8-bit/sRGB formats, 0.001 others; these are smoke thresholds, not material-quality acceptance. Prints tight, actual copy bytes, allocation sizes, maximum observed error. A pass does not prove semantic mip policies, BCn quality, real project rendering, residency, DXR or FINAL. Probe fixtures are not Rust-produced payloads; Rust TX.1A golden/public API tests remain a separate required gate. End-to-end Rust→native production integration and ABI negotiation at TX.5.
+
+## 4. Portable QA
+
+`node scripts/tx1_typed_texture_qa.mjs` checks mapping, previous TX.1A and 50 upload row-copy cases (all 10 formats × 5 shapes). Simulated footprints include omission of trailing padding; guard bytes, invalid pitch/row size/count, unaligned/overlapping/out-of-range offsets, truncated source, total/budget reject before writing. Not D3D12 evidence. Hardware runtime + Windows compile remain OPEN. No active application changes.

@@ -1,0 +1,22 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i02_raised_cover",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_raised",
+    "revisionSha256": "3e18640bca7e632daf5bdd48b9f8a3b5be561393bde6ee98d49e1979b045c38d"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelHeightMm": 2.4,
+    "panelBevelMm": 4
+  },
+  "presentation": {
+    "name": "Raised Cover",
+    "category": "Industrial Panels",
+    "description": "I02 · Raised cover with shoulder. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

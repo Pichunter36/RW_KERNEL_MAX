@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m06_mirror_polished_metal",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_directional",
+    "revisionSha256": "918f1d140488ee056d54f48cb318d8eff78a0e9bcd4ecfcad7ac7ff866908254"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "flat",
+    "periodMm": [
+      1,
+      1
+    ],
+    "axis": "u",
+    "reliefMm": 0,
+    "colorLow": [
+      0.72,
+      0.74,
+      0.77
+    ],
+    "colorHigh": [
+      0.72,
+      0.74,
+      0.77
+    ],
+    "roughLow": 0.05,
+    "roughHigh": 0.05,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Mirror Polished Metal",
+    "category": "Metals & Machining",
+    "description": "M06 · Uniform highly polished conductor; reflections are renderer-dependent. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

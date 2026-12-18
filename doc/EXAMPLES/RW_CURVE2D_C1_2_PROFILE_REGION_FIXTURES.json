@@ -1,0 +1,2505 @@
+{
+  "contract": "RW_CURVE2D_C1_2_PROFILE_REGION_1.0",
+  "reference": "ui/profile2d_model.js",
+  "coordinateToleranceMm": 1e-8,
+  "description": "Canonical Profile2D 2.0 authored inputs and full derived JS Region2D points. No Tension. Rust must validate identical topology/UIDs and extrudable results.",
+  "cases": [
+    {
+      "name": "sharp_rectangle",
+      "authored": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "c12_rectangle",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_outer_0001",
+            "operation": "ADD",
+            "loopUid": "c12_rectangle_loop",
+            "points": [
+              {
+                "pointUid": "c12_rectangle_p1",
+                "u": -60,
+                "v": -35,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_rectangle_p2",
+                "u": 60,
+                "v": -35,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_rectangle_p3",
+                "u": 60,
+                "v": 35,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_rectangle_p4",
+                "u": -60,
+                "v": 35,
+                "treatment": {
+                  "kind": "corner"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "depthMm": 8,
+      "expected": {
+        "profileUid": "c12_rectangle",
+        "regions": [
+          {
+            "outerLoop": {
+              "loopUid": "c12_rectangle_loop",
+              "points": [
+                {
+                  "pointUid": "c12_rectangle_p1",
+                  "u": -60,
+                  "v": -35
+                },
+                {
+                  "pointUid": "c12_rectangle_p2",
+                  "u": 60,
+                  "v": -35
+                },
+                {
+                  "pointUid": "c12_rectangle_p3",
+                  "u": 60,
+                  "v": 35
+                },
+                {
+                  "pointUid": "c12_rectangle_p4",
+                  "u": -60,
+                  "v": 35
+                }
+              ]
+            },
+            "holes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "rectangle_with_hole",
+      "authored": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "c12_rectangle_hole",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_outer_0001",
+            "operation": "ADD",
+            "loopUid": "c12_rectangle_loop",
+            "points": [
+              {
+                "pointUid": "c12_rectangle_p1",
+                "u": -60,
+                "v": -35,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_rectangle_p2",
+                "u": 60,
+                "v": -35,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_rectangle_p3",
+                "u": 60,
+                "v": 35,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_rectangle_p4",
+                "u": -60,
+                "v": 35,
+                "treatment": {
+                  "kind": "corner"
+                }
+              }
+            ]
+          },
+          {
+            "elementUid": "c12_hole_element",
+            "operation": "SUBTRACT",
+            "loopUid": "c12_hole_loop",
+            "points": [],
+            "shape": {
+              "shapeUid": "c12_hole_shape",
+              "kind": "circle",
+              "centerU": 0,
+              "centerV": 0,
+              "radius": 10
+            }
+          }
+        ]
+      },
+      "depthMm": 12,
+      "expected": {
+        "profileUid": "c12_rectangle_hole",
+        "regions": [
+          {
+            "outerLoop": {
+              "loopUid": "c12_rectangle_loop",
+              "points": [
+                {
+                  "pointUid": "c12_rectangle_p1",
+                  "u": -60,
+                  "v": -35
+                },
+                {
+                  "pointUid": "c12_rectangle_p2",
+                  "u": 60,
+                  "v": -35
+                },
+                {
+                  "pointUid": "c12_rectangle_p3",
+                  "u": 60,
+                  "v": 35
+                },
+                {
+                  "pointUid": "c12_rectangle_p4",
+                  "u": -60,
+                  "v": 35
+                }
+              ]
+            },
+            "holes": [
+              {
+                "loopUid": "c12_hole_loop",
+                "points": [
+                  {
+                    "pointUid": "c12_hole_shape_sample_0",
+                    "u": 10,
+                    "v": 0
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_1",
+                    "u": 9.807852804032304,
+                    "v": 1.9509032201612824
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_2",
+                    "u": 9.238795325112868,
+                    "v": 3.826834323650898
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_3",
+                    "u": 8.314696123025453,
+                    "v": 5.555702330196022
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_4",
+                    "u": 7.0710678118654755,
+                    "v": 7.071067811865475
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_5",
+                    "u": 5.555702330196023,
+                    "v": 8.314696123025453
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_6",
+                    "u": 3.8268343236508984,
+                    "v": 9.238795325112868
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_7",
+                    "u": 1.9509032201612833,
+                    "v": 9.807852804032304
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_8",
+                    "u": 6.123233995736766e-16,
+                    "v": 10
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_9",
+                    "u": -1.950903220161282,
+                    "v": 9.807852804032304
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_10",
+                    "u": -3.826834323650897,
+                    "v": 9.238795325112868
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_11",
+                    "u": -5.55570233019602,
+                    "v": 8.314696123025453
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_12",
+                    "u": -7.071067811865475,
+                    "v": 7.0710678118654755
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_13",
+                    "u": -8.314696123025453,
+                    "v": 5.555702330196022
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_14",
+                    "u": -9.238795325112868,
+                    "v": 3.826834323650899
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_15",
+                    "u": -9.807852804032304,
+                    "v": 1.9509032201612861
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_16",
+                    "u": -10,
+                    "v": 1.2246467991473533e-15
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_17",
+                    "u": -9.807852804032304,
+                    "v": -1.9509032201612837
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_18",
+                    "u": -9.238795325112868,
+                    "v": -3.8268343236508966
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_19",
+                    "u": -8.314696123025454,
+                    "v": -5.55570233019602
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_20",
+                    "u": -7.071067811865477,
+                    "v": -7.071067811865475
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_21",
+                    "u": -5.555702330196022,
+                    "v": -8.314696123025453
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_22",
+                    "u": -3.8268343236509033,
+                    "v": -9.238795325112864
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_23",
+                    "u": -1.9509032201612866,
+                    "v": -9.807852804032303
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_24",
+                    "u": -1.8369701987210296e-15,
+                    "v": -10
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_25",
+                    "u": 1.950903220161283,
+                    "v": -9.807852804032304
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_26",
+                    "u": 3.8268343236509,
+                    "v": -9.238795325112866
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_27",
+                    "u": 5.555702330196018,
+                    "v": -8.314696123025454
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_28",
+                    "u": 7.071067811865474,
+                    "v": -7.071067811865477
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_29",
+                    "u": 8.314696123025453,
+                    "v": -5.555702330196022
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_30",
+                    "u": 9.238795325112864,
+                    "v": -3.826834323650904
+                  },
+                  {
+                    "pointUid": "c12_hole_shape_sample_31",
+                    "u": 9.807852804032303,
+                    "v": -1.9509032201612873
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "one_smooth_point",
+      "authored": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "c12_smooth",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_outer_0001",
+            "operation": "ADD",
+            "loopUid": "c12_smooth_loop",
+            "points": [
+              {
+                "pointUid": "c12_smooth_p1",
+                "u": -60,
+                "v": -30,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p2",
+                "u": 60,
+                "v": -30,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p3",
+                "u": 60,
+                "v": 20,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p4",
+                "u": 36,
+                "v": 37,
+                "treatment": {
+                  "kind": "smooth"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p5",
+                "u": 0,
+                "v": 23,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p6",
+                "u": -36,
+                "v": 37,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p7",
+                "u": -60,
+                "v": 20,
+                "treatment": {
+                  "kind": "corner"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "depthMm": 6,
+      "expected": {
+        "profileUid": "c12_smooth",
+        "regions": [
+          {
+            "outerLoop": {
+              "loopUid": "c12_smooth_loop",
+              "points": [
+                {
+                  "pointUid": "c12_smooth_p1",
+                  "u": -60,
+                  "v": -30
+                },
+                {
+                  "pointUid": "c12_smooth_p2",
+                  "u": 60,
+                  "v": -30
+                },
+                {
+                  "pointUid": "c12_smooth_p3",
+                  "u": 60,
+                  "v": 20
+                },
+                {
+                  "pointUid": "c12_smooth_p3__c12_smooth_p4__sample_0",
+                  "u": 58.51265069797328,
+                  "v": 21.112356866196002
+                },
+                {
+                  "pointUid": "c12_smooth_p3__c12_smooth_p4__sample_1",
+                  "u": 57.04722927243357,
+                  "v": 22.31113230046507
+                },
+                {
+                  "pointUid": "c12_smooth_p3__c12_smooth_p4__sample_2",
+                  "u": 54.16192893405794,
+                  "v": 24.888167887308796
+                },
+                {
+                  "pointUid": "c12_smooth_p3__c12_smooth_p4__sample_3",
+                  "u": 51.30361675135863,
+                  "v": 27.571564788703988
+                },
+                {
+                  "pointUid": "c12_smooth_p3__c12_smooth_p4__sample_4",
+                  "u": 48.431810490821164,
+                  "v": 30.201781032823448
+                },
+                {
+                  "pointUid": "c12_smooth_p3__c12_smooth_p4__sample_5",
+                  "u": 45.50602791893105,
+                  "v": 32.61927464783998
+                },
+                {
+                  "pointUid": "c12_smooth_p3__c12_smooth_p4__sample_6",
+                  "u": 44.01024481825549,
+                  "v": 33.69839360323864
+                },
+                {
+                  "pointUid": "c12_smooth_p3__c12_smooth_p4__sample_7",
+                  "u": 42.48578680217381,
+                  "v": 34.664503661926375
+                },
+                {
+                  "pointUid": "c12_smooth_p3__c12_smooth_p4__sample_8",
+                  "u": 40.92759359149674,
+                  "v": 35.49766207742478
+                },
+                {
+                  "pointUid": "c12_smooth_p3__c12_smooth_p4__sample_9",
+                  "u": 39.33060490703495,
+                  "v": 36.177926103255444
+                },
+                {
+                  "pointUid": "c12_smooth_p3__c12_smooth_p4__sample_10",
+                  "u": 37.68976046959915,
+                  "v": 36.68535299293998
+                },
+                {
+                  "pointUid": "c12_smooth_p4",
+                  "u": 36,
+                  "v": 37
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_0",
+                  "u": 33.999219548141596,
+                  "v": 37.107183409276715
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_1",
+                  "u": 31.934195834984465,
+                  "v": 36.96118176193988
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_2",
+                  "u": 29.811574715145717,
+                  "v": 36.58818661557021
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_3",
+                  "u": 27.638002043242473,
+                  "v": 36.014389527748406
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_4",
+                  "u": 25.420123673891833,
+                  "v": 35.265982056055186
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_5",
+                  "u": 23.164585461710907,
+                  "v": 34.36915575807126
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_6",
+                  "u": 20.878033261316805,
+                  "v": 33.350102191377346
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_7",
+                  "u": 18.56711292732664,
+                  "v": 32.235012913554144
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_8",
+                  "u": 13.898751277026545,
+                  "v": 29.82149345484276
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_9",
+                  "u": 9.212667347747491,
+                  "v": 27.338129842582802
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_10",
+                  "u": 4.562027976426352,
+                  "v": 24.994454537419983
+                },
+                {
+                  "pointUid": "c12_smooth_p4__c12_smooth_p5__sample_11",
+                  "u": 2.266614636542773,
+                  "v": 23.940478893951777
+                },
+                {
+                  "pointUid": "c12_smooth_p5",
+                  "u": 0,
+                  "v": 23
+                },
+                {
+                  "pointUid": "c12_smooth_p6",
+                  "u": -36,
+                  "v": 37
+                },
+                {
+                  "pointUid": "c12_smooth_p7",
+                  "u": -60,
+                  "v": 20
+                }
+              ]
+            },
+            "holes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed_local_corners",
+      "authored": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "c12_mixed",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_outer_0001",
+            "operation": "ADD",
+            "loopUid": "c12_mixed_loop",
+            "points": [
+              {
+                "pointUid": "c12_mixed_p1",
+                "u": -55,
+                "v": -30,
+                "treatment": {
+                  "kind": "fillet",
+                  "radiusMm": 4
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p2",
+                "u": 55,
+                "v": -30,
+                "treatment": {
+                  "kind": "chamfer",
+                  "setbackMm": 3
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p3",
+                "u": 55,
+                "v": 22,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p4",
+                "u": 26,
+                "v": 38,
+                "treatment": {
+                  "kind": "smooth"
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p5",
+                "u": -12,
+                "v": 25,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p6",
+                "u": -55,
+                "v": 20,
+                "treatment": {
+                  "kind": "corner"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "depthMm": 9,
+      "expected": {
+        "profileUid": "c12_mixed",
+        "regions": [
+          {
+            "outerLoop": {
+              "loopUid": "c12_mixed_loop",
+              "points": [
+                {
+                  "pointUid": "c12_mixed_p1__corner_0",
+                  "u": -55,
+                  "v": -26
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_1",
+                  "u": -54.804226065180615,
+                  "v": -27.23606797749979
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_2",
+                  "u": -54.236067977499786,
+                  "v": -28.351141009169893
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_3",
+                  "u": -53.35114100916989,
+                  "v": -29.23606797749979
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_4",
+                  "u": -52.23606797749979,
+                  "v": -29.804226065180615
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_5",
+                  "u": -51,
+                  "v": -30
+                },
+                {
+                  "pointUid": "c12_mixed_p2__corner_0",
+                  "u": 52,
+                  "v": -30
+                },
+                {
+                  "pointUid": "c12_mixed_p2__corner_1",
+                  "u": 55,
+                  "v": -27
+                },
+                {
+                  "pointUid": "c12_mixed_p3",
+                  "u": 55,
+                  "v": 22
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_0",
+                  "u": 53.19710076326915,
+                  "v": 23.048461890016828
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_1",
+                  "u": 51.41084284953814,
+                  "v": 24.18092438939616
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_2",
+                  "u": 47.87288976984507,
+                  "v": 26.620312192215422
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_3",
+                  "u": 44.3554183184595,
+                  "v": 29.16308536040392
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_4",
+                  "u": 40.82770605292017,
+                  "v": 31.654165845907798
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_5",
+                  "u": 37.25903053076583,
+                  "v": 33.9384756006732
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_6",
+                  "u": 35.449730785188876,
+                  "v": 34.954629564012144
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_7",
+                  "u": 33.61866930953519,
+                  "v": 35.860936576646274
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_8",
+                  "u": 31.762005798497118,
+                  "v": 36.63801188256886
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_9",
+                  "u": 29.875899946767003,
+                  "v": 37.26647072577316
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_10",
+                  "u": 27.95651144903718,
+                  "v": 37.72692835025245
+                },
+                {
+                  "pointUid": "c12_mixed_p4",
+                  "u": 26,
+                  "v": 38
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_0",
+                  "u": 23.799626797767694,
+                  "v": 38.06896581997353
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_1",
+                  "u": 21.55423868766638,
+                  "v": 37.91070933968721
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_2",
+                  "u": 19.2684923843032,
+                  "v": 37.548736314340346
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_3",
+                  "u": 16.947044602285295,
+                  "v": 37.00655249913222
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_4",
+                  "u": 14.594552056219797,
+                  "v": 36.30766364926214
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_5",
+                  "u": 12.215671460713848,
+                  "v": 35.47557551992939
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_6",
+                  "u": 9.815059530374587,
+                  "v": 34.53379386633328
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_7",
+                  "u": 7.39737297980915,
+                  "v": 33.505824443673085
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_8",
+                  "u": 2.5294028764283087,
+                  "v": 31.285345311957638
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_9",
+                  "u": -2.350985132571569,
+                  "v": 29.002184166377408
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_10",
+                  "u": -7.206537330333375,
+                  "v": 26.844387048526745
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_11",
+                  "u": -9.613358213482154,
+                  "v": 25.871264387998234
+                },
+                {
+                  "pointUid": "c12_mixed_p5",
+                  "u": -12,
+                  "v": 25
+                },
+                {
+                  "pointUid": "c12_mixed_p6",
+                  "u": -55,
+                  "v": 20
+                }
+              ]
+            },
+            "holes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "uniform_fillet_with_sharp_override",
+      "authored": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "c12_uniform",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_outer_0001",
+            "operation": "ADD",
+            "loopUid": "c12_uniform_loop",
+            "points": [
+              {
+                "pointUid": "c12_uniform_p1",
+                "u": -45,
+                "v": -26,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_uniform_p2",
+                "u": 45,
+                "v": -26,
+                "treatment": {
+                  "kind": "sharp"
+                }
+              },
+              {
+                "pointUid": "c12_uniform_p3",
+                "u": 45,
+                "v": 26,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_uniform_p4",
+                "u": -45,
+                "v": 26,
+                "treatment": {
+                  "kind": "corner"
+                }
+              }
+            ],
+            "cornerTreatment": {
+              "kind": "fillet",
+              "radiusMm": 5
+            }
+          }
+        ]
+      },
+      "depthMm": 5,
+      "expected": {
+        "profileUid": "c12_uniform",
+        "regions": [
+          {
+            "outerLoop": {
+              "loopUid": "c12_uniform_loop",
+              "points": [
+                {
+                  "pointUid": "c12_uniform_p1__corner_0",
+                  "u": -45,
+                  "v": -21
+                },
+                {
+                  "pointUid": "c12_uniform_p1__corner_1",
+                  "u": -44.829629131445344,
+                  "v": -22.294095225512603
+                },
+                {
+                  "pointUid": "c12_uniform_p1__corner_2",
+                  "u": -44.3301270189222,
+                  "v": -23.5
+                },
+                {
+                  "pointUid": "c12_uniform_p1__corner_3",
+                  "u": -43.53553390593274,
+                  "v": -24.535533905932738
+                },
+                {
+                  "pointUid": "c12_uniform_p1__corner_4",
+                  "u": -42.5,
+                  "v": -25.33012701892219
+                },
+                {
+                  "pointUid": "c12_uniform_p1__corner_5",
+                  "u": -41.294095225512606,
+                  "v": -25.82962913144534
+                },
+                {
+                  "pointUid": "c12_uniform_p1__corner_6",
+                  "u": -40,
+                  "v": -26
+                },
+                {
+                  "pointUid": "c12_uniform_p2",
+                  "u": 45,
+                  "v": -26
+                },
+                {
+                  "pointUid": "c12_uniform_p3__corner_0",
+                  "u": 45,
+                  "v": 21
+                },
+                {
+                  "pointUid": "c12_uniform_p3__corner_1",
+                  "u": 44.829629131445344,
+                  "v": 22.294095225512603
+                },
+                {
+                  "pointUid": "c12_uniform_p3__corner_2",
+                  "u": 44.33012701892219,
+                  "v": 23.5
+                },
+                {
+                  "pointUid": "c12_uniform_p3__corner_3",
+                  "u": 43.53553390593274,
+                  "v": 24.535533905932738
+                },
+                {
+                  "pointUid": "c12_uniform_p3__corner_4",
+                  "u": 42.5,
+                  "v": 25.33012701892219
+                },
+                {
+                  "pointUid": "c12_uniform_p3__corner_5",
+                  "u": 41.294095225512606,
+                  "v": 25.82962913144534
+                },
+                {
+                  "pointUid": "c12_uniform_p3__corner_6",
+                  "u": 40,
+                  "v": 26
+                },
+                {
+                  "pointUid": "c12_uniform_p4__corner_0",
+                  "u": -40,
+                  "v": 26
+                },
+                {
+                  "pointUid": "c12_uniform_p4__corner_1",
+                  "u": -41.294095225512606,
+                  "v": 25.82962913144534
+                },
+                {
+                  "pointUid": "c12_uniform_p4__corner_2",
+                  "u": -42.5,
+                  "v": 25.330127018922195
+                },
+                {
+                  "pointUid": "c12_uniform_p4__corner_3",
+                  "u": -43.53553390593274,
+                  "v": 24.535533905932738
+                },
+                {
+                  "pointUid": "c12_uniform_p4__corner_4",
+                  "u": -44.33012701892219,
+                  "v": 23.5
+                },
+                {
+                  "pointUid": "c12_uniform_p4__corner_5",
+                  "u": -44.829629131445344,
+                  "v": 22.294095225512603
+                },
+                {
+                  "pointUid": "c12_uniform_p4__corner_6",
+                  "u": -45,
+                  "v": 21
+                }
+              ]
+            },
+            "holes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed_curve_with_hole",
+      "authored": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "c12_mixed_hole",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_outer_0001",
+            "operation": "ADD",
+            "loopUid": "c12_mixed_loop",
+            "points": [
+              {
+                "pointUid": "c12_mixed_p1",
+                "u": -55,
+                "v": -30,
+                "treatment": {
+                  "kind": "fillet",
+                  "radiusMm": 4
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p2",
+                "u": 55,
+                "v": -30,
+                "treatment": {
+                  "kind": "chamfer",
+                  "setbackMm": 3
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p3",
+                "u": 55,
+                "v": 22,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p4",
+                "u": 26,
+                "v": 38,
+                "treatment": {
+                  "kind": "smooth"
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p5",
+                "u": -12,
+                "v": 25,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p6",
+                "u": -55,
+                "v": 20,
+                "treatment": {
+                  "kind": "corner"
+                }
+              }
+            ]
+          },
+          {
+            "elementUid": "c12_hole_circle_element",
+            "operation": "SUBTRACT",
+            "loopUid": "c12_hole_circle_loop",
+            "points": [],
+            "shape": {
+              "shapeUid": "c12_hole_circle_shape",
+              "kind": "circle",
+              "centerU": 0,
+              "centerV": 0,
+              "radius": 7
+            }
+          }
+        ]
+      },
+      "depthMm": 14,
+      "expected": {
+        "profileUid": "c12_mixed_hole",
+        "regions": [
+          {
+            "outerLoop": {
+              "loopUid": "c12_mixed_loop",
+              "points": [
+                {
+                  "pointUid": "c12_mixed_p1__corner_0",
+                  "u": -55,
+                  "v": -26
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_1",
+                  "u": -54.804226065180615,
+                  "v": -27.23606797749979
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_2",
+                  "u": -54.236067977499786,
+                  "v": -28.351141009169893
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_3",
+                  "u": -53.35114100916989,
+                  "v": -29.23606797749979
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_4",
+                  "u": -52.23606797749979,
+                  "v": -29.804226065180615
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_5",
+                  "u": -51,
+                  "v": -30
+                },
+                {
+                  "pointUid": "c12_mixed_p2__corner_0",
+                  "u": 52,
+                  "v": -30
+                },
+                {
+                  "pointUid": "c12_mixed_p2__corner_1",
+                  "u": 55,
+                  "v": -27
+                },
+                {
+                  "pointUid": "c12_mixed_p3",
+                  "u": 55,
+                  "v": 22
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_0",
+                  "u": 53.19710076326915,
+                  "v": 23.048461890016828
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_1",
+                  "u": 51.41084284953814,
+                  "v": 24.18092438939616
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_2",
+                  "u": 47.87288976984507,
+                  "v": 26.620312192215422
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_3",
+                  "u": 44.3554183184595,
+                  "v": 29.16308536040392
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_4",
+                  "u": 40.82770605292017,
+                  "v": 31.654165845907798
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_5",
+                  "u": 37.25903053076583,
+                  "v": 33.9384756006732
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_6",
+                  "u": 35.449730785188876,
+                  "v": 34.954629564012144
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_7",
+                  "u": 33.61866930953519,
+                  "v": 35.860936576646274
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_8",
+                  "u": 31.762005798497118,
+                  "v": 36.63801188256886
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_9",
+                  "u": 29.875899946767003,
+                  "v": 37.26647072577316
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_10",
+                  "u": 27.95651144903718,
+                  "v": 37.72692835025245
+                },
+                {
+                  "pointUid": "c12_mixed_p4",
+                  "u": 26,
+                  "v": 38
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_0",
+                  "u": 23.799626797767694,
+                  "v": 38.06896581997353
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_1",
+                  "u": 21.55423868766638,
+                  "v": 37.91070933968721
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_2",
+                  "u": 19.2684923843032,
+                  "v": 37.548736314340346
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_3",
+                  "u": 16.947044602285295,
+                  "v": 37.00655249913222
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_4",
+                  "u": 14.594552056219797,
+                  "v": 36.30766364926214
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_5",
+                  "u": 12.215671460713848,
+                  "v": 35.47557551992939
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_6",
+                  "u": 9.815059530374587,
+                  "v": 34.53379386633328
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_7",
+                  "u": 7.39737297980915,
+                  "v": 33.505824443673085
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_8",
+                  "u": 2.5294028764283087,
+                  "v": 31.285345311957638
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_9",
+                  "u": -2.350985132571569,
+                  "v": 29.002184166377408
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_10",
+                  "u": -7.206537330333375,
+                  "v": 26.844387048526745
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_11",
+                  "u": -9.613358213482154,
+                  "v": 25.871264387998234
+                },
+                {
+                  "pointUid": "c12_mixed_p5",
+                  "u": -12,
+                  "v": 25
+                },
+                {
+                  "pointUid": "c12_mixed_p6",
+                  "u": -55,
+                  "v": 20
+                }
+              ]
+            },
+            "holes": [
+              {
+                "loopUid": "c12_hole_circle_loop",
+                "points": [
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_0",
+                    "u": 7,
+                    "v": 0
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_1",
+                    "u": 6.811314094058766,
+                    "v": 1.6143110951970812
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_2",
+                    "u": 6.255428482263886,
+                    "v": 3.141594261403235
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_3",
+                    "u": 5.362311101832846,
+                    "v": 4.499513267805774
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_4",
+                    "u": 4.180110141919503,
+                    "v": 5.614862349285306
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_5",
+                    "u": 2.7725583622740984,
+                    "v": 6.427512748161918
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_6",
+                    "u": 1.2155372436685128,
+                    "v": 6.893654271085456
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_7",
+                    "u": -0.4070138023733304,
+                    "v": 6.988157107898878
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_8",
+                    "u": -2.0076226289776313,
+                    "v": 6.705926586208422
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_9",
+                    "u": -3.4999999999999982,
+                    "v": 6.062177826491071
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_10",
+                    "u": -4.803691465081134,
+                    "v": 5.091615491011342
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_11",
+                    "u": -5.848414679890554,
+                    "v": 3.846562846495644
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_12",
+                    "u": -6.5778483455013586,
+                    "v": 2.394141003279682
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_13",
+                    "u": -6.952668504193602,
+                    "v": 0.8126503988766095
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_14",
+                    "u": -6.952668504193602,
+                    "v": -0.8126503988766108
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_15",
+                    "u": -6.577848345501359,
+                    "v": -2.3941410032796773
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_16",
+                    "u": -5.848414679890555,
+                    "v": -3.846562846495642
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_17",
+                    "u": -4.803691465081135,
+                    "v": -5.091615491011341
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_18",
+                    "u": -3.500000000000003,
+                    "v": -6.0621778264910695
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_19",
+                    "u": -2.0076226289776344,
+                    "v": -6.705926586208421
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_20",
+                    "u": -0.4070138023733337,
+                    "v": -6.988157107898878
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_21",
+                    "u": 1.215537243668516,
+                    "v": -6.893654271085456
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_22",
+                    "u": 2.7725583622740957,
+                    "v": -6.427512748161919
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_23",
+                    "u": 4.180110141919501,
+                    "v": -5.614862349285308
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_24",
+                    "u": 5.362311101832844,
+                    "v": -4.499513267805777
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_25",
+                    "u": 6.255428482263885,
+                    "v": -3.1415942614032373
+                  },
+                  {
+                    "pointUid": "c12_hole_circle_shape_sample_26",
+                    "u": 6.811314094058768,
+                    "v": -1.6143110951970772
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "smooth_with_boundary_cut",
+      "authored": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "c12_notch",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_outer_0001",
+            "operation": "ADD",
+            "loopUid": "c12_notch_loop",
+            "points": [
+              {
+                "pointUid": "c12_notch_p1",
+                "u": -50,
+                "v": -30,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_notch_p2",
+                "u": 50,
+                "v": -30,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_notch_p3",
+                "u": 50,
+                "v": 30,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_notch_p4",
+                "u": -50,
+                "v": 30,
+                "treatment": {
+                  "kind": "smooth"
+                }
+              }
+            ]
+          },
+          {
+            "elementUid": "c12_notch_cut_element",
+            "operation": "SUBTRACT",
+            "loopUid": "c12_notch_cut_loop",
+            "points": [],
+            "shape": {
+              "shapeUid": "c12_notch_cut_shape",
+              "kind": "circle",
+              "centerU": 51,
+              "centerV": 0,
+              "radius": 12
+            }
+          }
+        ]
+      },
+      "depthMm": 10,
+      "expected": {
+        "profileUid": "c12_notch",
+        "regions": [
+          {
+            "outerLoop": {
+              "loopUid": "region_0000_outer",
+              "points": [
+                {
+                  "pointUid": "region_0000_outer_p_0000",
+                  "u": -54.99398248689829,
+                  "v": 15.11832220060171
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0001",
+                  "u": -54.95270990436193,
+                  "v": 11.336352595638061
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0002",
+                  "u": -54.680310859622026,
+                  "v": 7.375353202877969
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0003",
+                  "u": -54.22631245172219,
+                  "v": 3.273687548277813
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0004",
+                  "u": -53.640241779706024,
+                  "v": -0.930280842206024
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0005",
+                  "u": -52.971625942617166,
+                  "v": -5.1981884426171625
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0006",
+                  "u": -51.58486716939582,
+                  "v": -13.772367169395821
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0007",
+                  "u": -50.96577843135057,
+                  "v": -18.001911243850582
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0008",
+                  "u": -50.46225292440711,
+                  "v": -22.141940424407117
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0009",
+                  "u": -50.12381774760905,
+                  "v": -26.15409118510905
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0010",
+                  "u": -50,
+                  "v": -30
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0011",
+                  "u": 50,
+                  "v": -30
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0012",
+                  "u": 50,
+                  "v": -11.925385845032052
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0013",
+                  "u": 48.32974879252423,
+                  "v": -11.699134946181884
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0014",
+                  "u": 46.283699620152916,
+                  "v": -11.034333270617406
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0015",
+                  "u": 44.389236222574766,
+                  "v": -10.01487904465563
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0016",
+                  "u": 42.70724821215762,
+                  "v": -8.673538365928692
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0017",
+                  "u": 41.29179606750063,
+                  "v": -7.053423027509677
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0018",
+                  "u": 40.18837358517097,
+                  "v": -5.206604869410696
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0019",
+                  "u": 39.43244567164976,
+                  "v": -3.1924421468000994
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0020",
+                  "u": 39.04830847205713,
+                  "v": -1.0756717068412003
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0021",
+                  "u": 39.04830847205713,
+                  "v": 1.0756717068412032
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0022",
+                  "u": 39.43244567164976,
+                  "v": 3.1924421468001025
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0023",
+                  "u": 40.18837358517097,
+                  "v": 5.2066048694106986
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0024",
+                  "u": 41.291796067500634,
+                  "v": 7.0534230275096785
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0025",
+                  "u": 42.70724821215762,
+                  "v": 8.6735383659287
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0026",
+                  "u": 44.38923622257477,
+                  "v": 10.014879044655633
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0027",
+                  "u": 46.283699620152916,
+                  "v": 11.03433327061741
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0028",
+                  "u": 48.32974879252423,
+                  "v": 11.699134946181884
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0029",
+                  "u": 50,
+                  "v": 11.925385845032054
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0030",
+                  "u": 50,
+                  "v": 30
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0031",
+                  "u": 46.82168958089055,
+                  "v": 30.04129407307805
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0032",
+                  "u": 43.543637087318245,
+                  "v": 30.159848024818253
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0033",
+                  "u": 36.72957845932147,
+                  "v": 30.596765959321473
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0034",
+                  "u": 29.640369281082368,
+                  "v": 31.246814593582364
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0035",
+                  "u": 22.35855471767363,
+                  "v": 32.04605471767363
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0036",
+                  "u": 7.547290095638058,
+                  "v": 33.83635259563806
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0037",
+                  "u": 0.1829303671566218,
+                  "v": 34.69953192965662
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0038",
+                  "u": -7.043854086203649,
+                  "v": 35.45614591379635
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0039",
+                  "u": -14.050518099370056,
+                  "v": 36.04225533812994
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0040",
+                  "u": -20.754516507269898,
+                  "v": 36.3939209927301
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0041",
+                  "u": -23.96722074515964,
+                  "v": 36.461856403277864
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0042",
+                  "u": -27.07330414483048,
+                  "v": 36.44720366766951
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0043",
+                  "u": -30.06244856064833,
+                  "v": 36.341970384664165
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0044",
+                  "u": -32.924335846979105,
+                  "v": 36.138164153020895
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0045",
+                  "u": -35.64864785818871,
+                  "v": 35.82779257149879
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0046",
+                  "u": -38.22506644864307,
+                  "v": 35.40286323885694
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0047",
+                  "u": -40.64327347270809,
+                  "v": 34.855383753854426
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0048",
+                  "u": -42.89295078474967,
+                  "v": 34.17736171525033
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0049",
+                  "u": -44.96378023913374,
+                  "v": 33.36080472180376
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0050",
+                  "u": -46.84544369022622,
+                  "v": 32.39772037227379
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0051",
+                  "u": -48.52762299239299,
+                  "v": 31.280116265419508
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0052",
+                  "u": -50,
+                  "v": 30
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0053",
+                  "u": -50.9915737954358,
+                  "v": 28.893069759251706
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0054",
+                  "u": -51.85726621413573,
+                  "v": 27.688632223364273
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0055",
+                  "u": -52.60326814348024,
+                  "v": 26.391482833082257
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0056",
+                  "u": -53.2357704708498,
+                  "v": 25.006417029150203
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0057",
+                  "u": -53.76096408362485,
+                  "v": 23.53823025231266
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0058",
+                  "u": -54.18503986918584,
+                  "v": 21.991717943314164
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0059",
+                  "u": -54.51418871491323,
+                  "v": 20.371675542899276
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0060",
+                  "u": -54.75460150818746,
+                  "v": 18.68289849181254
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0061",
+                  "u": -54.912469136389,
+                  "v": 16.9301822307985
+                }
+              ]
+            },
+            "holes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "two_islands_smooth_and_sharp",
+      "authored": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "c12_two_islands",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_outer_0001",
+            "operation": "ADD",
+            "loopUid": "c12_smooth_loop",
+            "points": [
+              {
+                "pointUid": "c12_smooth_p1",
+                "u": -60,
+                "v": -30,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p2",
+                "u": 60,
+                "v": -30,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p3",
+                "u": 60,
+                "v": 20,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p4",
+                "u": 36,
+                "v": 37,
+                "treatment": {
+                  "kind": "smooth"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p5",
+                "u": 0,
+                "v": 23,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p6",
+                "u": -36,
+                "v": 37,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_smooth_p7",
+                "u": -60,
+                "v": 20,
+                "treatment": {
+                  "kind": "corner"
+                }
+              }
+            ]
+          },
+          {
+            "elementUid": "island2_e",
+            "operation": "ADD",
+            "loopUid": "island2_loop",
+            "points": [
+              {
+                "pointUid": "island2_a",
+                "u": 100,
+                "v": -12,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "island2_b",
+                "u": 135,
+                "v": -12,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "island2_c",
+                "u": 135,
+                "v": 13,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "island2_d",
+                "u": 100,
+                "v": 13,
+                "treatment": {
+                  "kind": "corner"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "depthMm": 4,
+      "expected": {
+        "profileUid": "c12_two_islands",
+        "regions": [
+          {
+            "outerLoop": {
+              "loopUid": "region_0000_outer",
+              "points": [
+                {
+                  "pointUid": "region_0000_outer_p_0000",
+                  "u": -60,
+                  "v": -30
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0001",
+                  "u": 60,
+                  "v": -30
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0002",
+                  "u": 60,
+                  "v": 20
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0003",
+                  "u": 58.51265069797328,
+                  "v": 21.112356866196002
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0004",
+                  "u": 57.04722927243357,
+                  "v": 22.31113230046507
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0005",
+                  "u": 54.16192893405794,
+                  "v": 24.888167887308796
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0006",
+                  "u": 51.30361675135863,
+                  "v": 27.571564788703988
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0007",
+                  "u": 48.431810490821164,
+                  "v": 30.201781032823448
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0008",
+                  "u": 45.50602791893105,
+                  "v": 32.61927464783998
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0009",
+                  "u": 44.01024481825549,
+                  "v": 33.69839360323864
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0010",
+                  "u": 42.48578680217381,
+                  "v": 34.664503661926375
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0011",
+                  "u": 40.92759359149674,
+                  "v": 35.49766207742478
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0012",
+                  "u": 39.33060490703495,
+                  "v": 36.177926103255444
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0013",
+                  "u": 37.68976046959915,
+                  "v": 36.68535299293998
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0014",
+                  "u": 36,
+                  "v": 37
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0015",
+                  "u": 33.999219548141596,
+                  "v": 37.107183409276715
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0016",
+                  "u": 31.934195834984465,
+                  "v": 36.96118176193988
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0017",
+                  "u": 29.811574715145717,
+                  "v": 36.58818661557021
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0018",
+                  "u": 27.638002043242473,
+                  "v": 36.014389527748406
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0019",
+                  "u": 25.420123673891833,
+                  "v": 35.265982056055186
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0020",
+                  "u": 23.164585461710907,
+                  "v": 34.36915575807126
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0021",
+                  "u": 20.878033261316805,
+                  "v": 33.350102191377346
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0022",
+                  "u": 18.56711292732664,
+                  "v": 32.235012913554144
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0023",
+                  "u": 13.898751277026545,
+                  "v": 29.82149345484276
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0024",
+                  "u": 9.212667347747491,
+                  "v": 27.338129842582802
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0025",
+                  "u": 4.562027976426352,
+                  "v": 24.994454537419983
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0026",
+                  "u": 2.266614636542773,
+                  "v": 23.940478893951777
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0027",
+                  "u": 0,
+                  "v": 23
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0028",
+                  "u": -36,
+                  "v": 37
+                },
+                {
+                  "pointUid": "region_0000_outer_p_0029",
+                  "u": -60,
+                  "v": 20
+                }
+              ]
+            },
+            "holes": []
+          },
+          {
+            "outerLoop": {
+              "loopUid": "region_0001_outer",
+              "points": [
+                {
+                  "pointUid": "region_0001_outer_p_0000",
+                  "u": 100,
+                  "v": -12
+                },
+                {
+                  "pointUid": "region_0001_outer_p_0001",
+                  "u": 135,
+                  "v": -12
+                },
+                {
+                  "pointUid": "region_0001_outer_p_0002",
+                  "u": 135,
+                  "v": 13
+                },
+                {
+                  "pointUid": "region_0001_outer_p_0003",
+                  "u": 100,
+                  "v": 13
+                }
+              ]
+            },
+            "holes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "temporarily_disabled_hole",
+      "authored": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "c12_disabled_hole",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_outer_0001",
+            "operation": "ADD",
+            "loopUid": "c12_mixed_loop",
+            "points": [
+              {
+                "pointUid": "c12_mixed_p1",
+                "u": -55,
+                "v": -30,
+                "treatment": {
+                  "kind": "fillet",
+                  "radiusMm": 4
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p2",
+                "u": 55,
+                "v": -30,
+                "treatment": {
+                  "kind": "chamfer",
+                  "setbackMm": 3
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p3",
+                "u": 55,
+                "v": 22,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p4",
+                "u": 26,
+                "v": 38,
+                "treatment": {
+                  "kind": "smooth"
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p5",
+                "u": -12,
+                "v": 25,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_mixed_p6",
+                "u": -55,
+                "v": 20,
+                "treatment": {
+                  "kind": "corner"
+                }
+              }
+            ]
+          },
+          {
+            "elementUid": "c12_hole_circle_element",
+            "operation": "SUBTRACT",
+            "loopUid": "c12_hole_circle_loop",
+            "points": [],
+            "shape": {
+              "shapeUid": "c12_hole_circle_shape",
+              "kind": "circle",
+              "centerU": 0,
+              "centerV": 0,
+              "radius": 7
+            },
+            "enabled": false
+          }
+        ]
+      },
+      "depthMm": 10,
+      "expected": {
+        "profileUid": "c12_disabled_hole",
+        "regions": [
+          {
+            "outerLoop": {
+              "loopUid": "c12_mixed_loop",
+              "points": [
+                {
+                  "pointUid": "c12_mixed_p1__corner_0",
+                  "u": -55,
+                  "v": -26
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_1",
+                  "u": -54.804226065180615,
+                  "v": -27.23606797749979
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_2",
+                  "u": -54.236067977499786,
+                  "v": -28.351141009169893
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_3",
+                  "u": -53.35114100916989,
+                  "v": -29.23606797749979
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_4",
+                  "u": -52.23606797749979,
+                  "v": -29.804226065180615
+                },
+                {
+                  "pointUid": "c12_mixed_p1__corner_5",
+                  "u": -51,
+                  "v": -30
+                },
+                {
+                  "pointUid": "c12_mixed_p2__corner_0",
+                  "u": 52,
+                  "v": -30
+                },
+                {
+                  "pointUid": "c12_mixed_p2__corner_1",
+                  "u": 55,
+                  "v": -27
+                },
+                {
+                  "pointUid": "c12_mixed_p3",
+                  "u": 55,
+                  "v": 22
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_0",
+                  "u": 53.19710076326915,
+                  "v": 23.048461890016828
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_1",
+                  "u": 51.41084284953814,
+                  "v": 24.18092438939616
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_2",
+                  "u": 47.87288976984507,
+                  "v": 26.620312192215422
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_3",
+                  "u": 44.3554183184595,
+                  "v": 29.16308536040392
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_4",
+                  "u": 40.82770605292017,
+                  "v": 31.654165845907798
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_5",
+                  "u": 37.25903053076583,
+                  "v": 33.9384756006732
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_6",
+                  "u": 35.449730785188876,
+                  "v": 34.954629564012144
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_7",
+                  "u": 33.61866930953519,
+                  "v": 35.860936576646274
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_8",
+                  "u": 31.762005798497118,
+                  "v": 36.63801188256886
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_9",
+                  "u": 29.875899946767003,
+                  "v": 37.26647072577316
+                },
+                {
+                  "pointUid": "c12_mixed_p3__c12_mixed_p4__sample_10",
+                  "u": 27.95651144903718,
+                  "v": 37.72692835025245
+                },
+                {
+                  "pointUid": "c12_mixed_p4",
+                  "u": 26,
+                  "v": 38
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_0",
+                  "u": 23.799626797767694,
+                  "v": 38.06896581997353
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_1",
+                  "u": 21.55423868766638,
+                  "v": 37.91070933968721
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_2",
+                  "u": 19.2684923843032,
+                  "v": 37.548736314340346
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_3",
+                  "u": 16.947044602285295,
+                  "v": 37.00655249913222
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_4",
+                  "u": 14.594552056219797,
+                  "v": 36.30766364926214
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_5",
+                  "u": 12.215671460713848,
+                  "v": 35.47557551992939
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_6",
+                  "u": 9.815059530374587,
+                  "v": 34.53379386633328
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_7",
+                  "u": 7.39737297980915,
+                  "v": 33.505824443673085
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_8",
+                  "u": 2.5294028764283087,
+                  "v": 31.285345311957638
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_9",
+                  "u": -2.350985132571569,
+                  "v": 29.002184166377408
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_10",
+                  "u": -7.206537330333375,
+                  "v": 26.844387048526745
+                },
+                {
+                  "pointUid": "c12_mixed_p4__c12_mixed_p5__sample_11",
+                  "u": -9.613358213482154,
+                  "v": 25.871264387998234
+                },
+                {
+                  "pointUid": "c12_mixed_p5",
+                  "u": -12,
+                  "v": 25
+                },
+                {
+                  "pointUid": "c12_mixed_p6",
+                  "u": -55,
+                  "v": 20
+                }
+              ]
+            },
+            "holes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "reject_overlap_setback",
+      "authored": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "c12_invalid_fillet",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_outer_0001",
+            "operation": "ADD",
+            "loopUid": "c12_rectangle_loop",
+            "points": [
+              {
+                "pointUid": "c12_rectangle_p1",
+                "u": -60,
+                "v": -35,
+                "treatment": {
+                  "kind": "fillet",
+                  "radiusMm": 100
+                }
+              },
+              {
+                "pointUid": "c12_rectangle_p2",
+                "u": 60,
+                "v": -35,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_rectangle_p3",
+                "u": 60,
+                "v": 35,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_rectangle_p4",
+                "u": -60,
+                "v": 35,
+                "treatment": {
+                  "kind": "corner"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expectedError": "PROFILE2D_POINT_OVERLAPPING_SETBACKS"
+    },
+    {
+      "name": "reject_bow_tie",
+      "authored": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "c12_invalid_cross",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "element_outer_0001",
+            "operation": "ADD",
+            "loopUid": "c12_invalid_cross_loop",
+            "points": [
+              {
+                "pointUid": "c12_invalid_cross_p1",
+                "u": 0,
+                "v": 0,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_invalid_cross_p2",
+                "u": 25,
+                "v": 25,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_invalid_cross_p3",
+                "u": 0,
+                "v": 25,
+                "treatment": {
+                  "kind": "corner"
+                }
+              },
+              {
+                "pointUid": "c12_invalid_cross_p4",
+                "u": 25,
+                "v": 0,
+                "treatment": {
+                  "kind": "corner"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expectedError": "PROFILE2D_SELF_INTERSECTION"
+    }
+  ]
+}

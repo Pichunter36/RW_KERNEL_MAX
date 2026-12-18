@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "h06_diamond_perforation",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "sheet_perforation",
+    "revisionSha256": "4fa8cf3578dadf0432172d2494679de041445690270f4e7ec9c13bb35bf36e33"
+  },
+  "tileSizeMm": [
+    48,
+    64
+  ],
+  "defaults": {
+    "periodMm": [
+      12,
+      16
+    ],
+    "featureSizeMm": [
+      7,
+      10
+    ],
+    "heightMm": 1,
+    "roughness": 0.42,
+    "periodicShape": "diamond",
+    "bevelMm": 0.6
+  },
+  "presentation": {
+    "name": "Diamond Perforation",
+    "category": "Perforated Metal & Mesh",
+    "description": "H06 · Diamond apertures. Visual surface approximation; dimensions in mm."
+  }
+}

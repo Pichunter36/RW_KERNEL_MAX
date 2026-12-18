@@ -1,0 +1,35 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s06_white_radiator_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_flush",
+    "revisionSha256": "4b065bdd85345c76552e7cbe5dedf12be9d6a11335ae84ab8f0033cdc5c750ed"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelHeightMm": 0.15,
+    "panelBevelMm": 0.8,
+    "headHeightMm": 0.1,
+    "panelColor": [
+      0.88,
+      0.9,
+      0.91
+    ],
+    "roughness": 0.8,
+    "metalness": 0,
+    "backgroundColor": [
+      0.16,
+      0.17,
+      0.18
+    ]
+  },
+  "presentation": {
+    "name": "White Radiator Panel",
+    "category": "Spacecraft Surfaces",
+    "description": "S06 · White thermal-control coating on shallow finite radiator panel with mounting heads; no emissivity model. Visual appearance only; not engineering simulation."
+  }
+}

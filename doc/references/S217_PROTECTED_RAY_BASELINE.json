@@ -1,0 +1,30 @@
+{
+  "sourceBuild": "0.7.0-dev.17/R8-RC358-S216_34",
+  "rayDxilSHA256": "e185559c909fa3bde94626bb5068096db1d44fe028bb025d87c5e87af9807e2b",
+  "sourceDependencies": {
+    "engine/rw_kernel_gpu/backends/d3d12_raster/material_execution/rw_material_execution_core.hlsli": "ec51d6c225d2c9021daf1610f817e2f2ceb832ad7370670f4427101a308fa343",
+    "engine/rw_kernel_gpu/backends/d3d12_raster/material_execution/rw_material_execution_dynamic.hlsli": "967ded280d53be7bbb635d4d43249a1a996979578c5f5e8f44590a31242dc3ea",
+    "engine/rw_kernel_gpu/backends/d3d12_raster/material_execution/rw_material_execution_ids.h": "8df5ca8d5666fafdb75b6a9c99e3a745f16a38fbae6783d3cc6777bbde8a86a9",
+    "engine/rw_kernel_gpu/backends/d3d12_raster/rw_material_normal_frame.hlsli": "b82fd16d38012b9b6c90afd030900b01bfdfdfa37fe43f0b0ee1bf38d5d35044",
+    "engine/rw_kernel_gpu/backends/dxr/dxr_first_frame.hlsl": "c14815b175b3b236e5bd0952d45b292349958f36aae76e981dbd1bd93f2f5169",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rt3c2_pathtrace.hlsl": "ce5ea7ca527feb4f675965a60644c1006d379f867499753eca99bc2b7d0df8ae",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rt6_studio_area.hlsli": "ab5524046c1fae0a13c5aed2315fd7019532ef044e1c6faabdf1e799b28d125e",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rr_opaque_guide.hlsli": "d91fb8def9f2adeedcc5d66e080f22893dfec7316511ba4ed9269f450588afe0",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_material_factors.hlsli": "f282d7261cac1c11c17f01ec7054b36ebfdbaa1816fc152901bc1177a7cf84b7",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_material_maps.hlsli": "f1250f5f556787700d0416e8e3ccc5a202c95bcfd493f903526b81c6d3ab2018",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_optical_transport.hlsli": "d6f7490e27d4d32c4c0073dfadba2fec85a2fb39e87bba91a10a9698ad8e47c3",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_property_index.hlsli": "792b32d0cae3bd62aa4122d2475ce20cb323b57ae3d605384f1b37d84b9c2e4b",
+    "engine/rw_kernel_gpu/backends/rt_beauty/rw_rt_regional_surfaces.hlsli": "6e9995adc9af4ed00fe65e6db9881dc00a87412d489422220ab436bfde3ec42c",
+    "engine/rw_kernel_gpu/backends/shared/rw_advanced_optics_core.hlsli": "6bc5054e90d372547755787b63cceaae6e4980a36704b9268c66eb7f5ccb447f",
+    "engine/rw_kernel_gpu/backends/shared/rw_closure_core.hlsli": "0790e980d50aa3f733448a05f98482e949acc53f33e7a1a812d43247994f18d4",
+    "engine/rw_kernel_gpu/backends/shared/rw_dielectric_core.hlsli": "a01896c16dd1baf65f0c7905d67f84eaf1184eb24159b4817247c791db1272f7",
+    "engine/rw_kernel_gpu/backends/shared/rw_light_measure_core.hlsli": "30733a14e5cc0382de227dea4d1fb839d714e7eddab5a1299396b5d00d87b58a",
+    "engine/rw_kernel_gpu/backends/shared/rw_opaque_anisotropy.hlsli": "5a859f5a8994097f11c9a2db958a3d3f7603e7214eb6a2cd239c50e975d38547",
+    "engine/rw_kernel_gpu/backends/shared/rw_opaque_base_specular.hlsli": "4f33cdd4618a4a3377bc715efaa27ceb847de57a07d5cbe7eea922053cc706ee",
+    "engine/rw_kernel_gpu/backends/shared/rw_opaque_coat.hlsli": "6f4898c2427ea1b369696533e4c54417ee7d0158f73850bdf92c27ab84834b9c",
+    "engine/rw_kernel_gpu/backends/shared/rw_opaque_lobes.hlsli": "77e2bfca9864ca9c07dc017479a26363f319f0d3a0f2dfe7d0afbe12a004ed54",
+    "engine/rw_kernel_gpu/backends/shared/rw_opaque_microfacet_core.hlsli": "6b3c73ed9f7cb38918a8706455c017b37bd8ff6abb9a6e476269d33a6c834823",
+    "engine/rw_kernel_gpu/backends/shared/rw_property_index_read.hlsli": "f98136da38101533e367f4e10a128f8497a860ad9d95b12fc6bc9593b1d749a8"
+  },
+  "checkpointSHA256": "4ad9d428891249bdaf5551b8370264b5a06caffa2639d75c66a283d4b304e923"
+}

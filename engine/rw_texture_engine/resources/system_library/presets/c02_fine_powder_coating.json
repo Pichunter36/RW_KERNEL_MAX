@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "c02_fine_powder_coating",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "coating_finish",
+    "revisionSha256": "b623043259b3db9d1222341e271ec8794577a41bb5059430d6778522fbab7b10"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "powder",
+    "periodMm": [
+      0.25,
+      0.25
+    ],
+    "axis": "u",
+    "reliefMm": 0.008,
+    "colorLow": [
+      0.1,
+      0.115,
+      0.13
+    ],
+    "colorHigh": [
+      0.13,
+      0.15,
+      0.17
+    ],
+    "roughLow": 0.5,
+    "roughHigh": 0.62,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Fine Powder Coating",
+    "category": "Coatings & Treatments",
+    "description": "C02 · Fine orange-peel powder coat. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

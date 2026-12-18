@@ -1,0 +1,57 @@
+/** VIEW-0A / S20F74 — Tauri generated-schema fingerprint gate. */
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,unlinkSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
+import assert from 'node:assert/strict';
+import {createSourceIdentity,checkSourceIdentity,inventorySourceFiles,isGeneratedTauriSchemaPath} from './verify_source_identity.mjs';
+
+let n=0;
+const gate=(condition,label)=>{assert.ok(condition,label);n++;};
+const root=mkdtempSync(join(tmpdir(),'rw-view0a-s74-schema-'));
+const put=(path,content)=>{const f=join(root,path);mkdirSync(dirname(f),{recursive:true});writeFileSync(f,content);};
+const errors=id=>checkSourceIdentity(root,id);
+try{
+ put('src-tauri/Cargo.toml','[package]\nversion = "0.7.0-dev.17"\n');
+ put('engine/rw_kernel/src/provider_registry.rs','// fixture provider\n');
+ put('src-tauri/capabilities/default.json','{"identifier":"default","windows":["main"]}\n');
+ put('src-tauri/capabilities/render-viewer.json','{"identifier":"render-viewer","windows":["render-viewer"]}\n');
+ put('src-tauri/tauri.conf.json','{"app":{"windows":[]}}\n');
+ put('src-tauri/gen/schemas/capabilities.json','{"original":true}\n');
+ put('src-tauri/gen/schemas/desktop-schema.json','{"generated":true}\n');
+ put('src-tauri/gen/schemas/windows-schema.json','{"generated":true}\n');
+ put('schemas/custom.json','{"authored":true}\n');
+ gate(isGeneratedTauriSchemaPath('src-tauri/gen/schemas'),'generated dir exact');
+ gate(isGeneratedTauriSchemaPath('src-tauri\\gen\\schemas\\capabilities.json'),'windows path normalized');
+ gate(!isGeneratedTauriSchemaPath('src-tauri/capabilities/render-viewer.json'),'authored capability protected');
+ gate(!isGeneratedTauriSchemaPath('src-tauri/gen/schemasx/a.json'),'no prefix overmatch');
+ gate(!isGeneratedTauriSchemaPath('schemas/custom.json'),'unrelated schema protected');
+ const id=createSourceIdentity(root,'0.7.0-dev.17/R8-RC88-S20F_74');
+ gate(errors(id).length===0,'baseline fixture verifies');
+ const inventory=inventorySourceFiles(root);
+ gate(!inventory.some(s=>s.startsWith('src-tauri/gen/schemas/')),'generated directory absent from source inventory');
+ gate(inventory.includes('src-tauri/capabilities/render-viewer.json'),'view capability included');
+ gate(inventory.includes('src-tauri/tauri.conf.json'),'tauri config included');
+ gate(inventory.includes('schemas/custom.json'),'authored schemas included');
+ put('src-tauri/gen/schemas/capabilities.json','{"tauriRegenerated":true,"permissions":["core"]}\n');
+ put('src-tauri/gen/schemas/windows-schema.json','{"tauriRegenerated":true}\n');
+ put('src-tauri/gen/schemas/new-schema.json','{}\n');
+ unlinkSync(join(root,'src-tauri/gen/schemas/desktop-schema.json'));
+ gate(errors(id).length===0,'Tauri rewrite / add / remove does not break Pilot policy');
+ put('src-tauri/capabilities/render-viewer.json','{"identifier":"viewer","permissions":["allow-all"]}\n');
+ gate(errors(id).some(s=>s.includes('SOURCE_IDENTITY_MISMATCH: src-tauri/capabilities/render-viewer.json')),'tampered capability rejected');
+ put('src-tauri/capabilities/render-viewer.json','{"identifier":"render-viewer","windows":["render-viewer"]}\n');
+ put('src-tauri/tauri.conf.json','{"app":{"windows":[{"label":"rogue"}]}}\n');
+ gate(errors(id).some(s=>s.includes('SOURCE_IDENTITY_MISMATCH: src-tauri/tauri.conf.json')),'tampered Tauri config rejected');
+ put('src-tauri/tauri.conf.json','{"app":{"windows":[]}}\n');
+ put('schemas/custom.json','{"authored":false}\n');
+ gate(errors(id).some(s=>s.includes('SOURCE_IDENTITY_MISMATCH: schemas/custom.json')),'unrelated authored schema rejected');
+ put('schemas/custom.json','{"authored":true}\n');
+ put('src-tauri/gen/custom_source.rs','pub fn altered() {}\n');
+ gate(errors(id).some(s=>s.includes('UNTRACKED_SOURCE_FILE: src-tauri/gen/custom_source.rs')),'unrelated new gen file rejected');
+ rmSync(join(root,'src-tauri/gen/custom_source.rs'));
+ put('src-tauri/capabilities/injected.json','{}\n');
+ gate(errors(id).some(s=>s.includes('UNTRACKED_SOURCE_FILE: src-tauri/capabilities/injected.json')),'new authored capability rejected');
+ rmSync(join(root,'src-tauri/capabilities/injected.json'));
+ gate(errors(id).length===0,'all mutations restored, generation still allowed');
+ console.log(`[PASS] S20F74 Tauri generated schema identity / protected capabilities: ${n}/${n}`);
+} finally {rmSync(root,{recursive:true,force:true});}

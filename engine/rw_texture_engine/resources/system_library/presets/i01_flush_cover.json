@@ -1,0 +1,22 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i01_flush_cover",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_flush",
+    "revisionSha256": "4b065bdd85345c76552e7cbe5dedf12be9d6a11335ae84ab8f0033cdc5c750ed"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelHeightMm": 0.2,
+    "panelBevelMm": 1
+  },
+  "presentation": {
+    "name": "Flush Cover",
+    "category": "Industrial Panels",
+    "description": "I01 · Flush cover face with recessed perimeter seat. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

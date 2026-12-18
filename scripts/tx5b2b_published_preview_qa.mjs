@@ -1,0 +1,27 @@
+import {readFileSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),read=p=>readFileSync(resolve(root,p),'utf8');
+const host=read('src-tauri/src/rw08_material_preview.rs'),reg=read('src-tauri/src/procedural_texture_registry.rs'),compile=read('src-tauri/src/material_published_preview.rs');
+const cmd=host.slice(host.indexOf('pub async fn rw08_material_preview_published_frame'),host.indexOf('pub async fn rw08_material_preview_frame'));
+let prior=-1;for(const needle of ['procedural_texture_preview::editor(&window)','input.validate()','input.workspace_textures.is_some()','published::admit','admission().preview(false)','session.production_connection()','app_local_data_dir()','spawn_blocking','resolve_verified_image(pilot,&binding)','published::service','published::compile','TypedMaterialPacket::new','native::render_compiled','frame.compiled_texture=Some']){const i=cmd.indexOf(needle);assert(i>prior,needle);prior=i;}
+assert(!cmd.includes('native::render(input')&&!cmd.includes('editor_dispatch')&&!cmd.includes('data_base64'));
+const provider=reg.slice(reg.indexOf('pub(crate) fn resolve_verified_image'),reg.indexOf('fn prepare_binding_receipt'));
+for(const needle of ['binding.descriptor()','image_pinned_ref','image_unpack','verified_binding_provider'])assert(provider.includes(needle));
+assert(compile.includes('c.compile(provider,&binding.reference,settings(profile),None,||false)'));
+assert(compile.includes('include_bytes!("../../engine/rw_texture_compiler/src/lib.rs")')&&!compile.includes('include_bytes!("../../SOURCE_IDENTITY.json")')&&compile.includes('MAX_EXTENT:u32=2048'));
+assert(host.includes('symbol::<CompiledRender>(handle,b"rw08_host_material_preview_compiled_v1\\0")')&&!host.includes('rw08_host_material_preview_textured_v8'));
+const close=host.slice(host.indexOf('pub(super) fn close()'));assert(close.indexOf('(module.close)()')<close.indexOf('*guard=None')&&close.includes('RW_TX_PREVIEW_CLOSE_DEFERRED'));
+const main=read('src-tauri/src/main.rs');assert(!main.includes('rw08_material_preview::rw08_material_preview_published_frame'));assert(main.includes('rw08_material_preview::rw08_material_preview_workspace_frame'));assert(!/procedural_texture_registry::rw_pt_/.test(main));
+assert(read('src-tauri/Cargo.toml').includes('rw_texture_compiler = { path = "../engine/rw_texture_compiler"'));
+const lock=read('Cargo.lock').split('[[package]]').find(s=>s.includes('name = "rw_kernel_max"'));assert(lock.includes('"rw_texture_compiler"'));
+const picker=read('ui/material_editor/components/workspace_texture_picker.js'),view=read('ui/material_editor/components/material_preview.js');
+assert(picker.includes('workspaceReference(s.row,s.output)')&&picker.includes('previewPublished(null)')&&picker.includes("['SCENE','LIBRARY']")&&picker.includes('onAssignWorkspace'));
+const local=host.slice(host.indexOf('pub async fn rw08_material_preview_workspace_frame'),host.indexOf('/// Explicit editor-only candidate route.'));for(const n of ['session.production_connection()','prepare_texture_bundle','prepare_resident_source','render_resident_source'])assert(local.includes(n));assert(!local.includes('resolve_verified_image'));assert(host.includes('native::render_resident')&&host.includes('actual_profile'));
+const production=read('ui/material_editor/components/procedural_preview.js'),output=read('ui/texture_graph/unified_output.js'),saved=read('ui/material_editor/components/saved_production.js');const construction=read('ui/texture_graph/workspace.js');assert(!production.includes('mountUnifiedOutput(')&&construction.includes('mountUnifiedOutput(productionHost,outputSession')&&output.includes("actionRow('Save Texture Set'")&&output.includes("actionRow('Bake all outputs'")&&output.includes("actionRow('Inspect '")&&output.includes('if(!result||result.saved||!valid())return false;')&&output.includes('rw_pt_production_inspect'));assert(!/rw_pt_(registry|image)_publish/.test(saved+picker+production+output+construction));assert(saved.includes('rw_pt_workspace_catalog')&&saved.includes('createImageBitmap'));
+assert(view.includes('getPublished:m=>published?.id===m.id?published.value:null')&&view.includes('renderer.setMaterial(m)')&&view.includes('if(value&&(m.opticalProfile||nativeBaseColorInput(getDrafts(),{assignments:{preview:m.id}})))')&&view.includes('nativeForegroundMaterialInput('));
+assert(!picker.includes('editor_dispatch')&&!picker.includes('assignTextureAsset'));
+const r=spawnSync(process.execPath,['--test','tests/rw_texture_published_preview.test.mjs'],{cwd:root,stdio:'inherit'});if(r.status!==0)process.exit(1);
+console.log('[PASS] TA.1 workspace authoring route, retired publication ingress, scoped candidate and fail-closed native close (source / mocked IPC only)');

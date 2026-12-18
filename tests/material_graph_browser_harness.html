@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Material Graph browser QA (mock IPC)</title><link rel="stylesheet" href="../ui/tokens.css"><link rel="stylesheet" href="../ui/shell.css"><style>html,body,#test{margin:0;width:100%;height:100%;}#test{display:flex;position:relative;}#test>.rw-material-workspace{height:100%;width:100%;position:relative;flex:1;}</style><main id="test"></main><script type="module">
+import {createMaterialEditor} from '../ui/material_editor.js';
+import {createPreviewMaterialStore,DEFAULT_PREVIEW_MATERIAL_ID} from '../ui/preview_materials.js';
+import {DEFAULT_LIGHTING} from '../ui/preview_lighting.js';
+import {emptyGeneratorSources,connectGenerator} from '../ui/scene_generator_sources.js';
+import {buildGraphCandidate,buildGraphMaterialCandidate} from '../ui/material_editor/services/scene_material_graph.js';
+const outputs=[{id:'color',semantic:'baseColor',encoding:'srgb8.rgb'},{id:'normal',semantic:'normalTS',encoding:'normal8.rgb'},{id:'roughness',semantic:'roughness',encoding:'data8.r'},{id:'metallic',semantic:'metalness',encoding:'data8.r'},{id:'markingMask',semantic:'mask',encoding:'data8.r'}];
+const row={id:'carbon_test',thumbnailIdentity:'a'.repeat(64),revision:1,presentation:{name:'Carbon Fiber — Satin Weave',category:'Industrial',description:'QA fixture'},tile:{defaultSizeMm:[100,100],boundary:'tile'},parameters:[],outputs};
+const store=createPreviewMaterialStore(),a=store.createUser(store.resolve(DEFAULT_PREVIEW_MATERIAL_ID)),id='gi_'+'a'.repeat(32),newId='gi_'+'b'.repeat(32);store.commitGeneratorSources(connectGenerator(emptyGeneratorSources(),row,{overrides:{},seed:0,tile:[100,100]},a.id,id,128,128));store.assign(['body'],a.id);
+window.store=store;window.ids={material:a.id,surface:id,newId};window.calls=[];window.reported=[];window.rejectNext=false;window.pending=false;
+const invoke=async(name,args)=>{
+ if(name==='rw_uss_instance_interface')return {schema:'rw.uss.interface/1',definition:args.instance.definition,interface:{recipeId:row.id,outputs,parameters:[]}};
+ if(name==='rw08_material_preview_frame'){const {width,height}=args.input;calls.push({name,input:args.input});return {contract:'rw.material-preview/0.1',width,height,rgbaBase64:btoa('\x80'.repeat(width*height*4))};}
+ if(name==='rw_pt_builtin_catalog')return {schema:'rw.pt.builtinCatalogReport/1',recipes:[row],rejected:[]};
+ if(name==='rw_generator_recipe_list')return [];
+ if(name==='rw_generator_graph_catalog')return {catalog:{schema:'rw.generator.graphCatalog/1',graphs:{}},catalogHash:null,storageMode:'SPLIT',documentHashes:{}};
+ if(name==='rw_pt_preview'){const r=JSON.parse(args.requestJson),c=document.createElement('canvas');c.width=r.width;c.height=r.height;const ctx=c.getContext('2d');ctx.fillStyle='#777';ctx.fillRect(0,0,c.width,c.height);return Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]),x=>x.charCodeAt(0));}
+ if(name==='rw_pt_recipe_thumbnail')return new Uint8Array([3]);
+ if(name==='rw_pt_workspace_catalog')return {offset:args.offset,total:0,next:null,rows:[],errors:[],catalog:{schema:'rw.kernel.textureLibrary/1',folders:{},entries:{}},catalogHash:null};
+ if(name==='rw_project_library_list')return {etag:'a'.repeat(64),catalog:{schema:'rw.projectLibrary.catalog/1',projectKey:'b'.repeat(64),entries:[],folders:[]}};
+ if(name==='rw_pt_cancel'||name==='rw08_material_preview_close')return true;
+ throw Error('Unexpected mocked IPC '+name);
+};
+const remoteIntent=async p=>{calls.push({name:p.kind,action:p.action});if(p.kind==='assign'){store.assign(p.selection??['body'],p.id??a.id);return {id:a.id};}if(p.kind==='graphPresentation'){window.pending=true;await new Promise(r=>setTimeout(r,500));window.pending=false;if(window.rejectNext){window.rejectNext=false;throw Error('QA deliberate rejection');}store.editGraphPresentation(p.action);return {id:a.id,presentationOnly:true};}if(p.kind==='graphMaterial'){const id='user:qa-material-'+calls.filter(c=>c.name==='graphMaterial'&&c.action?.kind==='createMaterial').length;const n=buildGraphMaterialCandidate(store.exportProjectState(),store.list(),p.action,{allocateMaterialId:()=>id});store.restoreHistoryState(n.project);return {id};}if(p.kind==='graphEdit'){const n=buildGraphCandidate(store.generatorSources(),store.textureDrafts(),new Set(store.list().filter(m=>m.id.startsWith('user:')).map(m=>m.id)),p.action,{allocateId:()=>newId});store.commitSourceAssignment(n.sources,n.drafts);return {id:a.id,instanceId:n.createdInstanceId};}throw Error('Unexpected command '+p.kind);};
+const editor=createMaterialEditor(store,{getSelection:()=>['body'],getLighting:()=>DEFAULT_LIGHTING,invoke,remoteIntent,remotePreview:()=>{},message:(...a)=>reported.push(a)});window.editor=editor;document.querySelector('#test').append(editor.element);editor.setEditingMaterial(a.id);editor.show();window.ready=true;
+</script></html>

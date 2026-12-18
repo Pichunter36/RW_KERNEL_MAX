@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "j10_sealant_bead",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "sealant_bead",
+    "revisionSha256": "d486b5094c4fe515bd94deaa7fe24af3d5bf2e231e2d2c6c613889c53676adb0"
+  },
+  "tileSizeMm": [
+    60,
+    24
+  ],
+  "defaults": {
+    "lengthMm": 46,
+    "widthMm": 5,
+    "heightMm": 1.4,
+    "bevelMm": 2.5,
+    "profileMode": "round",
+    "featureColor": [
+      0.065,
+      0.07,
+      0.075
+    ],
+    "featureRoughness": 0.65,
+    "featureMetalness": 0
+  },
+  "presentation": {
+    "name": "Sealant Bead",
+    "category": "Joints, Seams & Seals",
+    "description": "J10 · Raised continuous sealant on metal substrate. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

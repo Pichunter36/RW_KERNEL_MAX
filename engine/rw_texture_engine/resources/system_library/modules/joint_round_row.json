@@ -1,0 +1,253 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Round Feature Row Core",
+  "moduleId": "joint_round_row",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_joint_round_row",
+    "tile": {
+      "defaultSizeMm": [
+        100,
+        24
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          0
+        ],
+        "label": "Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "rotationDeg",
+        "type": "U.float",
+        "default": 0,
+        "label": "Rotation",
+        "group": "Placement",
+        "min": -360,
+        "max": 360,
+        "step": 1,
+        "unit": "deg"
+      },
+      {
+        "id": "count",
+        "type": "U.int",
+        "default": 8,
+        "label": "Count",
+        "group": "Layout",
+        "min": 1,
+        "max": 16,
+        "step": 1
+      },
+      {
+        "id": "pitchMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Center Pitch",
+        "group": "Layout",
+        "min": 0.5,
+        "max": 500,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 1.2,
+        "label": "Relief Height",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "bevelMm",
+        "type": "U.float",
+        "default": 1,
+        "label": "Shoulder Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 20,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "profileMode",
+        "type": "U.enum",
+        "default": "round",
+        "label": "Cross-section",
+        "group": "Physical Profile",
+        "values": [
+          "linear",
+          "smooth",
+          "round"
+        ]
+      },
+      {
+        "id": "radiusMm",
+        "type": "U.float",
+        "default": 4,
+        "label": "Spot / Head Radius",
+        "group": "Dimensions",
+        "min": 0.5,
+        "max": 60,
+        "step": 0.05,
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {
+      "motif": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_7c1c2fac2db9c6935176a5f2c9bf7cf91bb52dbc64cae61cc20d8a0e3e51f613",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "motif",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "motif"
+          },
+          "p.center": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "p.radiusMm": {
+            "param": "radiusMm"
+          },
+          "p.heightMm": {
+            "param": "heightMm"
+          },
+          "p.bevelMm": {
+            "param": "bevelMm"
+          },
+          "p.profileMode": {
+            "param": "profileMode"
+          }
+        }
+      },
+      {
+        "id": "row",
+        "op": "array.linear@1",
+        "inputs": {
+          "shape": {
+            "node": "motif",
+            "port": "shape"
+          },
+          "arrayCount": {
+            "param": "count"
+          },
+          "pitchOrExtentMm": {
+            "param": "pitchMm"
+          },
+          "spacingMode": {
+            "value": "pitch"
+          },
+          "alignment": {
+            "value": "center"
+          },
+          "rotationDeg": {
+            "param": "rotationDeg"
+          }
+        }
+      },
+      {
+        "id": "placed",
+        "op": "shape2.translate@1",
+        "inputs": {
+          "shape": {
+            "node": "row",
+            "port": "shape"
+          },
+          "translationMm": {
+            "param": "center"
+          }
+        }
+      },
+      {
+        "id": "rowDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "placed",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "section",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "rowDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "heightMm"
+          },
+          "bevelWidthMm": {
+            "param": "bevelMm"
+          },
+          "profileMode": {
+            "param": "profileMode"
+          },
+          "allowApproximate": {
+            "value": true
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "placed",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "section",
+          "port": "height"
+        }
+      },
+      {
+        "id": "feature",
+        "type": "F.mask",
+        "source": {
+          "node": "section",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "edge",
+        "type": "F.mask",
+        "source": {
+          "node": "section",
+          "port": "edge"
+        }
+      }
+    ]
+  }
+}

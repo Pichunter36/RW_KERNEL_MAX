@@ -1,0 +1,153 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Metric Microstructure Core",
+  "moduleId": "microstructure_core",
+  "version": "1.0.0",
+  "contextPolicy": "metricPeriodic",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_microstructure_core",
+    "tile": {
+      "defaultSizeMm": [
+        4,
+        4
+      ],
+      "boundary": "wrap"
+    },
+    "parameters": [
+      {
+        "id": "microMode",
+        "type": "U.enum",
+        "default": "brushed",
+        "label": "Process",
+        "group": "Microstructure",
+        "values": [
+          "flat",
+          "rolled",
+          "brushed",
+          "satin",
+          "ground",
+          "blast",
+          "cast",
+          "milled",
+          "circular",
+          "turned",
+          "engineTurned",
+          "galvanized",
+          "hotRolled",
+          "heatTint",
+          "powder",
+          "hammer",
+          "weavePlain",
+          "weaveTwill",
+          "weaveSatin",
+          "unidirectional",
+          "forged",
+          "molded",
+          "elastomer",
+          "grit"
+        ]
+      },
+      {
+        "id": "periodMm",
+        "type": "U.vec2",
+        "default": [
+          2,
+          0.125
+        ],
+        "label": "Repeat Cell XY",
+        "group": "Microstructure",
+        "unit": "mm",
+        "tooltip": "Physical period in local axes. Wrap requires integer repeats. For weaves this is the complete repeat cell, not one tow."
+      },
+      {
+        "id": "axis",
+        "type": "U.enum",
+        "default": "u",
+        "label": "Grain Axis",
+        "group": "Microstructure",
+        "values": [
+          "u",
+          "v"
+        ]
+      },
+      {
+        "id": "reliefMm",
+        "type": "U.float",
+        "default": 0.008,
+        "label": "Microrelief",
+        "group": "Microstructure",
+        "min": 0,
+        "max": 0.1,
+        "step": 0.0005,
+        "unit": "mm"
+      },
+      {
+        "id": "seedOffset",
+        "type": "U.int",
+        "default": 0,
+        "label": "Seed Offset",
+        "group": "Variation",
+        "min": 0,
+        "max": 65535
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "detail",
+        "op": "surface.microstructure@1",
+        "inputs": {
+          "microMode": {
+            "param": "microMode"
+          },
+          "periodMm": {
+            "param": "periodMm"
+          },
+          "axis": {
+            "param": "axis"
+          },
+          "seedOffset": {
+            "param": "seedOffset"
+          }
+        }
+      },
+      {
+        "id": "physical",
+        "op": "height.fromScalar@1",
+        "inputs": {
+          "source": {
+            "node": "detail",
+            "port": "out"
+          },
+          "amplitudeMm": {
+            "param": "reliefMm"
+          },
+          "baseMm": {
+            "value": 0
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "detail",
+        "type": "F.float",
+        "source": {
+          "node": "detail",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "physical",
+          "port": "height"
+        }
+      }
+    ]
+  }
+}

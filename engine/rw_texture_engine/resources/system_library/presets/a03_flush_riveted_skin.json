@@ -1,0 +1,48 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a03_flush_riveted_skin",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "aircraft_skin",
+    "revisionSha256": "05986eebeb9b21ab476cf66988406bde58c2229ff7e795cf43a41fcde5f242cd"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelHeightMm": 0.15,
+    "panelBevelMm": 0.6,
+    "headRadiusMm": 2.5,
+    "headHeightMm": 0.04,
+    "headCounts": [
+      9,
+      6
+    ],
+    "headSpanMm": [
+      250,
+      156
+    ],
+    "panelCornerRadiusMm": 1,
+    "backgroundColor": [
+      0.48,
+      0.5,
+      0.52
+    ],
+    "panelColor": [
+      0.52,
+      0.54,
+      0.56
+    ],
+    "headColor": [
+      0.54,
+      0.56,
+      0.58
+    ]
+  },
+  "presentation": {
+    "name": "Flush Riveted Skin",
+    "category": "Aviation Surfaces",
+    "description": "A03 · Shallow perimeter seam and near-flush rivet crowns. Visual appearance only; not engineering simulation."
+  }
+}

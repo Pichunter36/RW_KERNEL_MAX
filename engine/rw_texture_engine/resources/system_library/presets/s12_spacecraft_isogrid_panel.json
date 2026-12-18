@@ -1,0 +1,33 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s12_spacecraft_isogrid_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "aero_isogrid",
+    "revisionSha256": "fa04e03044e8e6d53f3982c5c71b6dc11ed8152c7cc8bd53bccfc599932778f9"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "ribPitchMm": 40,
+    "ribWidthMm": 5,
+    "heightMm": 4,
+    "featureColor": [
+      0.48,
+      0.5,
+      0.52
+    ],
+    "backgroundColor": [
+      0.32,
+      0.34,
+      0.36
+    ]
+  },
+  "presentation": {
+    "name": "Spacecraft Isogrid Panel",
+    "category": "Spacecraft Surfaces",
+    "description": "S12 · Machined triangular rib structure. Visual appearance only; not engineering simulation."
+  }
+}

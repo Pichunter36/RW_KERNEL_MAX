@@ -1,0 +1,333 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "brushed_metal",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "wrap"
+  },
+  "parameters": [
+    {
+      "id": "brushCells",
+      "type": "U.ivec2",
+      "default": [
+        3,
+        96
+      ],
+      "label": "brush cells U / V"
+    },
+    {
+      "id": "variationCells",
+      "type": "U.ivec2",
+      "default": [
+        5,
+        5
+      ],
+      "label": "variation cells U / V"
+    },
+    {
+      "id": "variationBlend",
+      "type": "U.float",
+      "default": 0.14,
+      "label": "Broad variation",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "colorLow",
+      "type": "U.color3",
+      "default": [
+        0.42,
+        0.43,
+        0.45
+      ],
+      "label": "Dark · linear RGB"
+    },
+    {
+      "id": "colorHigh",
+      "type": "U.color3",
+      "default": [
+        0.74,
+        0.76,
+        0.78
+      ],
+      "label": "Light · linear RGB"
+    },
+    {
+      "id": "roughLow",
+      "type": "U.float",
+      "default": 0.23,
+      "label": "Roughness low",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "roughHigh",
+      "type": "U.float",
+      "default": 0.42,
+      "label": "Roughness high",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "reliefMm",
+      "type": "U.float",
+      "default": 0.035,
+      "label": "Relief",
+      "min": 0,
+      "max": 5,
+      "unit": "mm"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "uv",
+      "op": "coord.uv@1",
+      "inputs": {}
+    },
+    {
+      "id": "brush",
+      "op": "noise.value@1",
+      "inputs": {
+        "uv": {
+          "node": "uv",
+          "port": "out"
+        },
+        "cells": {
+          "param": "brushCells"
+        },
+        "seedOffset": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "variation",
+      "op": "noise.value@1",
+      "inputs": {
+        "uv": {
+          "node": "uv",
+          "port": "out"
+        },
+        "cells": {
+          "param": "variationCells"
+        },
+        "seedOffset": {
+          "value": 23
+        }
+      }
+    },
+    {
+      "id": "surfaceWeight",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "param": "variationBlend"
+        }
+      }
+    },
+    {
+      "id": "surface",
+      "op": "math.mix@1",
+      "inputs": {
+        "a": {
+          "node": "brush",
+          "port": "out"
+        },
+        "b": {
+          "node": "variation",
+          "port": "out"
+        },
+        "t": {
+          "node": "surfaceWeight",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "heightSafe",
+      "op": "math.clamp@1",
+      "inputs": {
+        "x": {
+          "node": "surface",
+          "port": "out"
+        },
+        "low": {
+          "value": 0
+        },
+        "high": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "colorLow",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorLow"
+        }
+      }
+    },
+    {
+      "id": "colorHigh",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorHigh"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "color.mix@1",
+      "inputs": {
+        "a": {
+          "node": "colorLow",
+          "port": "out"
+        },
+        "b": {
+          "node": "colorHigh",
+          "port": "out"
+        },
+        "t": {
+          "node": "heightSafe",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "roughLow",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "param": "roughLow"
+        }
+      }
+    },
+    {
+      "id": "roughHigh",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "param": "roughHigh"
+        }
+      }
+    },
+    {
+      "id": "rough",
+      "op": "math.mix@1",
+      "inputs": {
+        "a": {
+          "node": "roughLow",
+          "port": "out"
+        },
+        "b": {
+          "node": "roughHigh",
+          "port": "out"
+        },
+        "t": {
+          "node": "heightSafe",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "roughSafe",
+      "op": "math.clamp@1",
+      "inputs": {
+        "x": {
+          "node": "rough",
+          "port": "out"
+        },
+        "low": {
+          "value": 0
+        },
+        "high": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "normal",
+      "op": "normal.fromHeight@1",
+      "inputs": {
+        "height": {
+          "node": "heightSafe",
+          "port": "out"
+        },
+        "amplitudeMm": {
+          "param": "reliefMm"
+        },
+        "boundary": {
+          "value": "wrap"
+        }
+      }
+    },
+    {
+      "id": "metal",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "value": 1
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "source": {
+        "node": "color",
+        "port": "out"
+      },
+      "encoding": "srgb8.rgb"
+    },
+    {
+      "id": "roughness",
+      "semantic": "roughness",
+      "source": {
+        "node": "roughSafe",
+        "port": "out"
+      },
+      "encoding": "data8.r"
+    },
+    {
+      "id": "height",
+      "semantic": "height",
+      "source": {
+        "node": "heightSafe",
+        "port": "out"
+      },
+      "encoding": "data16.r"
+    },
+    {
+      "id": "normal",
+      "semantic": "normalTS",
+      "source": {
+        "node": "normal",
+        "port": "out"
+      },
+      "encoding": "normal8.rgb"
+    },
+    {
+      "id": "metalness",
+      "semantic": "metalness",
+      "source": {
+        "node": "metal",
+        "port": "out"
+      },
+      "encoding": "data8.r"
+    }
+  ],
+  "presentation": {
+    "name": "Brushed Metal",
+    "category": "Metals",
+    "description": "Anisotropic periodic value field; directional appearance in maps, not an anisotropic BRDF."
+  }
+}

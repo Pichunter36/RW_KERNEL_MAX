@@ -1,0 +1,24 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s08_solar_cell_module",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "solar_cells",
+    "revisionSha256": "0b858afdcdfe3c261e9b2be4a0add007cd81de1bd180650739779cfb57848107"
+  },
+  "tileSizeMm": [
+    40,
+    28
+  ],
+  "defaults": {
+    "cellCounts": [
+      1,
+      1
+    ]
+  },
+  "presentation": {
+    "name": "Solar Cell Module",
+    "category": "Spacecraft Surfaces",
+    "description": "S08 · Single projected photovoltaic cell and busbar. Visual appearance only; not engineering simulation."
+  }
+}

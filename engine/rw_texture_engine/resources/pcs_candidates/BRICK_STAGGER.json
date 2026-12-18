@@ -1,0 +1,84 @@
+{
+  "schema": "rw.texture.recipe/0.4",
+  "domain": "texture2d",
+  "id": "pcs_brick_stagger",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "stagger",
+      "op": "control.boolean@1",
+      "inputs": {
+        "value": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "brick",
+      "op": "pattern.brick@2",
+      "inputs": {
+        "columns": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 6
+            }
+          }
+        },
+        "rows": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 8
+            }
+          }
+        },
+        "mortar": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.12
+            }
+          }
+        },
+        "stagger": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": false
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "stagger",
+              "portId": "out"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "brick",
+        "port": "mask"
+      }
+    }
+  ]
+}

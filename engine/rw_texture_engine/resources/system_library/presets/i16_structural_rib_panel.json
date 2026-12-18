@@ -1,0 +1,28 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i16_structural_rib_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_ribs",
+    "revisionSha256": "e7a84262608ef60b90429eef91c1579f032df18b1f4cf8fad986dd8d4aa12abe"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "detailHeightMm": 3,
+    "detailBevelMm": 3,
+    "detailColor": [
+      0.53,
+      0.55,
+      0.57
+    ],
+    "detailMetalness": 1
+  },
+  "presentation": {
+    "name": "Structural Rib Panel",
+    "category": "Industrial Panels",
+    "description": "I16 · Crossed and transverse raised stiffeners. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

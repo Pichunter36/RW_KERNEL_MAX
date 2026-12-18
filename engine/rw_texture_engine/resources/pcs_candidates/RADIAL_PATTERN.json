@@ -1,0 +1,234 @@
+{
+  "schema": "rw.texture.recipe/0.4",
+  "domain": "texture2d",
+  "id": "pcs_radial_pattern",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "count",
+      "type": "U.int",
+      "quantity": "count",
+      "default": 8,
+      "visibility": "public",
+      "min": 3,
+      "max": 16
+    },
+    {
+      "id": "pcd",
+      "type": "U.float",
+      "quantity": "length",
+      "default": 60,
+      "visibility": "public",
+      "unit": "mm",
+      "min": 30,
+      "max": 80
+    },
+    {
+      "id": "phase",
+      "type": "U.float",
+      "quantity": "angle",
+      "default": 15,
+      "visibility": "public",
+      "unit": "deg",
+      "min": -360,
+      "max": 360
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "tick",
+      "op": "shape2.slot@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "lengthMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 7
+            }
+          }
+        },
+        "widthMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 3
+            }
+          }
+        },
+        "rotationDeg": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "countNode",
+      "op": "control.integer@1",
+      "inputs": {
+        "value": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 8
+            },
+            "source": {
+              "kind": "param",
+              "paramId": "count"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "radial",
+      "op": "array.radial@1",
+      "inputs": {
+        "shape": {
+          "node": "tick",
+          "port": "shape"
+        },
+        "arrayCount": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 8
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "countNode",
+              "portId": "out"
+            }
+          }
+        },
+        "pcdMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 60
+            },
+            "source": {
+              "kind": "param",
+              "paramId": "pcd"
+            }
+          }
+        },
+        "sourcePivotMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "startAngleDeg": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0
+            },
+            "source": {
+              "kind": "expr",
+              "language": "rw.quantity.ast/1",
+              "ast": {
+                "op": "add",
+                "args": [
+                  {
+                    "input": "p"
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "const": 180,
+                        "type": "angle"
+                      },
+                      {
+                        "input": "n"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "refs": {
+                "p": {
+                  "kind": "param",
+                  "paramId": "phase"
+                },
+                "n": {
+                  "kind": "param",
+                  "paramId": "count"
+                }
+              }
+            }
+          }
+        },
+        "sweepDeg": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 360
+            }
+          }
+        },
+        "orientation": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": "radial"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "radial",
+        "port": "shape",
+        "conversion": {
+          "policy": "shapeMask@1"
+        }
+      }
+    }
+  ]
+}

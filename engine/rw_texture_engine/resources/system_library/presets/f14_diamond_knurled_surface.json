@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "f14_diamond_knurled_surface",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "formed_continuous",
+    "revisionSha256": "d9bf8a3abe12fe89986a2c252a1018ddc0846e1fb63434839b79b629f18c2fb4"
+  },
+  "tileSizeMm": [
+    16,
+    16
+  ],
+  "defaults": {
+    "periodMm": [
+      4,
+      4
+    ],
+    "featureSizeMm": [
+      2.5,
+      2.5
+    ],
+    "heightMm": 0.6,
+    "roughness": 0.42,
+    "periodicRelief": "diamondKnurl"
+  },
+  "presentation": {
+    "name": "Diamond Knurled Surface",
+    "category": "Formed & Embossed Sheets",
+    "description": "F14 · Crossed diagonal ridge intersections, stylized knurl. Visual surface approximation; dimensions in mm."
+  }
+}

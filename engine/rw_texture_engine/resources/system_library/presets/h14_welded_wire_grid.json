@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "h14_welded_wire_grid",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "projected_mesh",
+    "revisionSha256": "7c306dc98d777e837e2452f9f7e0a94ef174db8681a34988f049f59f145ead6a"
+  },
+  "tileSizeMm": [
+    40,
+    40
+  ],
+  "defaults": {
+    "periodMm": [
+      10,
+      10
+    ],
+    "featureSizeMm": [
+      1.6,
+      1.6
+    ],
+    "heightMm": 1.5,
+    "roughness": 0.42,
+    "periodicRelief": "weldedGrid"
+  },
+  "presentation": {
+    "name": "Welded Wire Grid",
+    "category": "Perforated Metal & Mesh",
+    "description": "H14 · Orthogonal wire lattice; not individual weld geometry. Visual surface approximation; dimensions in mm."
+  }
+}

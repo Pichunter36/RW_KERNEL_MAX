@@ -1,0 +1,143 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Circular Bolt Layout",
+  "moduleId": "panel_radial_head",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_panel_radial_head",
+    "tile": {
+      "defaultSizeMm": [
+        300,
+        200
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "headRadiusMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Head Radius",
+        "group": "Dimensions",
+        "min": 4,
+        "max": 15,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "headCount",
+        "type": "U.int",
+        "default": 8,
+        "label": "Bolt Count",
+        "group": "Layout",
+        "min": 1,
+        "max": 16,
+        "step": 1
+      },
+      {
+        "id": "headPcdMm",
+        "type": "U.float",
+        "default": 100,
+        "label": "Bolt PCD",
+        "group": "Layout",
+        "min": 10,
+        "max": 500,
+        "step": 0.1,
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {
+      "source": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_d2f1c29f4964d39704a74aa67b6be5b506bb099b50f873727570d0fde445ebfb",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "source"
+          },
+          "p.center": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "p.radiusMm": {
+            "param": "headRadiusMm"
+          },
+          "p.rotationDeg": {
+            "value": 0
+          },
+          "p.heightMm": {
+            "value": 2
+          },
+          "p.bevelMm": {
+            "value": 0.6
+          },
+          "p.profileMode": {
+            "value": "smooth"
+          }
+        }
+      },
+      {
+        "id": "heads",
+        "op": "array.radial@1",
+        "inputs": {
+          "shape": {
+            "node": "source",
+            "port": "shape"
+          },
+          "arrayCount": {
+            "param": "headCount"
+          },
+          "pcdMm": {
+            "param": "headPcdMm"
+          },
+          "sourcePivotMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "startAngleDeg": {
+            "value": 0
+          },
+          "sweepDeg": {
+            "value": 360
+          },
+          "orientation": {
+            "value": "fixed"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "heads",
+        "type": "S.shape2",
+        "source": {
+          "node": "heads",
+          "port": "shape"
+        }
+      }
+    ]
+  }
+}

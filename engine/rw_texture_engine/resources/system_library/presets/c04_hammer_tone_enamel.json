@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "c04_hammer_tone_enamel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "coating_finish",
+    "revisionSha256": "b623043259b3db9d1222341e271ec8794577a41bb5059430d6778522fbab7b10"
+  },
+  "tileSizeMm": [
+    16,
+    16
+  ],
+  "defaults": {
+    "microMode": "hammer",
+    "periodMm": [
+      2,
+      2
+    ],
+    "axis": "u",
+    "reliefMm": 0.045,
+    "colorLow": [
+      0.12,
+      0.17,
+      0.19
+    ],
+    "colorHigh": [
+      0.32,
+      0.4,
+      0.43
+    ],
+    "roughLow": 0.38,
+    "roughHigh": 0.58,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Hammer Tone Enamel",
+    "category": "Coatings & Treatments",
+    "description": "C04 · Cellular hammer-tone enamel appearance. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

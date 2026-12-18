@@ -1,0 +1,212 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "linear_vent_panel",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "count",
+      "type": "U.int",
+      "default": 6,
+      "label": "Slot Count",
+      "min": 1,
+      "max": 16,
+      "group": "Array"
+    },
+    {
+      "id": "pitch",
+      "type": "U.float",
+      "default": 14,
+      "label": "Pitch",
+      "min": 8,
+      "max": 25,
+      "group": "Array",
+      "unit": "mm"
+    },
+    {
+      "id": "width",
+      "type": "U.float",
+      "default": 5,
+      "label": "Slot Width",
+      "min": 2,
+      "max": 10,
+      "group": "Array",
+      "unit": "mm"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.roundedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            92,
+            48
+          ]
+        },
+        "cornerRadiusMm": {
+          "value": 5
+        }
+      }
+    },
+    {
+      "id": "slot",
+      "op": "shape2.slot@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "lengthMm": {
+          "value": 32
+        },
+        "widthMm": {
+          "param": "width"
+        },
+        "rotationDeg": {
+          "value": 90
+        }
+      }
+    },
+    {
+      "id": "array",
+      "op": "array.linear@1",
+      "inputs": {
+        "shape": {
+          "node": "slot",
+          "port": "shape"
+        },
+        "arrayCount": {
+          "param": "count"
+        },
+        "pitchOrExtentMm": {
+          "param": "pitch"
+        },
+        "spacingMode": {
+          "value": "pitch"
+        },
+        "alignment": {
+          "value": "center"
+        },
+        "rotationDeg": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "array",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "mask",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "cut",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "mask",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "mask",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Linear Array \u00b7 Vent Panel",
+    "description": "Finite array of upright capsule slots subtracted from a rounded panel. Pitch and count determine the span. Flat silhouette, not through-hole mesh geometry.",
+    "category": "Hard-Surface Components",
+    "nodePositions": {
+      "panel": [
+        0,
+        0
+      ],
+      "slot": [
+        220,
+        0
+      ],
+      "array": [
+        440,
+        0
+      ],
+      "cut": [
+        660,
+        0
+      ],
+      "mask": [
+        0,
+        180
+      ],
+      "color": [
+        220,
+        180
+      ]
+    }
+  }
+}

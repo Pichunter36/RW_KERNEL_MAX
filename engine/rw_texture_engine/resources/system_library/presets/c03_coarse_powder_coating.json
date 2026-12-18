@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "c03_coarse_powder_coating",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "coating_finish",
+    "revisionSha256": "b623043259b3db9d1222341e271ec8794577a41bb5059430d6778522fbab7b10"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "powder",
+    "periodMm": [
+      0.5,
+      0.5
+    ],
+    "axis": "u",
+    "reliefMm": 0.028,
+    "colorLow": [
+      0.09,
+      0.1,
+      0.11
+    ],
+    "colorHigh": [
+      0.16,
+      0.17,
+      0.18
+    ],
+    "roughLow": 0.58,
+    "roughHigh": 0.76,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Coarse Powder Coating",
+    "category": "Coatings & Treatments",
+    "description": "C03 · Coarse textured powder coat. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

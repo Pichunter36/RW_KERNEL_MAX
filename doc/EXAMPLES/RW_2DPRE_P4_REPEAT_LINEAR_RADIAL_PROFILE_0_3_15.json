@@ -1,0 +1,107 @@
+{
+  "contract": "RW_2DPRE_REPEAT_FIXTURES_1.0",
+  "notes": "Source-only Profile2D examples; expect 4 linear and 6 radial SUBTRACT holes after native resolve. Values are evaluated using the existing Panel Graph dynamic ports.",
+  "fixtures": [
+    {
+      "id": "linear_4_holes",
+      "profile": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "panel_profile_0001",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "panel_add_0001",
+            "operation": "ADD",
+            "loopUid": "panel_rectangle_0001",
+            "points": [],
+            "shape": {
+              "shapeUid": "panel_shape_rectangle_0001",
+              "kind": "rectangle",
+              "centerU": 0,
+              "centerV": 0,
+              "width": {
+                "input": "port_0002"
+              },
+              "height": {
+                "input": "port_0003"
+              }
+            }
+          },
+          {
+            "elementUid": "panel_subtract_0001",
+            "operation": "SUBTRACT",
+            "loopUid": "panel_hole_0001",
+            "points": [],
+            "shape": {
+              "shapeUid": "panel_shape_circle_0001",
+              "kind": "circle",
+              "centerU": -42,
+              "centerV": 0,
+              "radius": 5
+            },
+            "repeat": {
+              "ruleUid": "repeat_panel_subtract_0001",
+              "kind": "linear",
+              "enabled": true,
+              "count": 4,
+              "axis": "U",
+              "spacing": 28
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "radial_6_holes",
+      "profile": {
+        "contract": "RW_KERNEL_PROFILE2D_2.0",
+        "profileUid": "panel_profile_0001",
+        "units": "mm",
+        "coordinateFrame": "LOCAL_UV",
+        "elements": [
+          {
+            "elementUid": "panel_add_0001",
+            "operation": "ADD",
+            "loopUid": "panel_rectangle_0001",
+            "points": [],
+            "shape": {
+              "shapeUid": "panel_shape_rectangle_0001",
+              "kind": "rectangle",
+              "centerU": 0,
+              "centerV": 0,
+              "width": {
+                "input": "port_0002"
+              },
+              "height": {
+                "input": "port_0003"
+              }
+            }
+          },
+          {
+            "elementUid": "panel_subtract_0001",
+            "operation": "SUBTRACT",
+            "loopUid": "panel_hole_0001",
+            "points": [],
+            "shape": {
+              "shapeUid": "panel_shape_circle_0001",
+              "kind": "circle",
+              "centerU": 30,
+              "centerV": 0,
+              "radius": 5
+            },
+            "repeat": {
+              "ruleUid": "repeat_panel_subtract_0001",
+              "kind": "radial",
+              "enabled": true,
+              "count": 6,
+              "stepAngle": 60,
+              "centerU": 0,
+              "centerV": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

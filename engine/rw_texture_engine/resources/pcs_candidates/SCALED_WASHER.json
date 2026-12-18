@@ -1,0 +1,281 @@
+{
+  "schema": "rw.texture.recipe/0.4",
+  "domain": "texture2d",
+  "id": "pcs_scaled_washer",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "mainRadius",
+      "type": "U.float",
+      "quantity": "length",
+      "unit": "mm",
+      "visibility": "public",
+      "default": 20,
+      "min": 0
+    },
+    {
+      "id": "border",
+      "type": "U.float",
+      "quantity": "length",
+      "unit": "mm",
+      "visibility": "internal",
+      "default": 5,
+      "min": 0
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "radius",
+      "op": "control.length@1",
+      "inputs": {
+        "value": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 12
+            },
+            "source": {
+              "kind": "param",
+              "paramId": "mainRadius"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "outerRadius",
+      "op": "control.add.length@1",
+      "inputs": {
+        "a": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 10
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "radius",
+              "portId": "out"
+            }
+          }
+        },
+        "b": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 3
+            },
+            "source": {
+              "kind": "param",
+              "paramId": "border"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ratio",
+      "op": "control.div.lengthLength@1",
+      "inputs": {
+        "a": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 20
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "radius",
+              "portId": "out"
+            }
+          }
+        },
+        "b": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 20
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "scaledOuter",
+      "op": "control.mul.lengthScalar@1",
+      "inputs": {
+        "a": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 25
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "outerRadius",
+              "portId": "out"
+            }
+          }
+        },
+        "b": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 1
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "ratio",
+              "portId": "out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "finalOuter",
+      "op": "control.div.lengthScalar@1",
+      "inputs": {
+        "a": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 25
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "scaledOuter",
+              "portId": "out"
+            }
+          }
+        },
+        "b": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "innerClearance",
+      "op": "control.sub.length@1",
+      "inputs": {
+        "a": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 25
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "finalOuter",
+              "portId": "out"
+            }
+          }
+        },
+        "b": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 5
+            },
+            "source": {
+              "kind": "param",
+              "paramId": "border"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "inner",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "default"
+            }
+          }
+        },
+        "radiusMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 15
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "innerClearance",
+              "portId": "out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "outer",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "default"
+            }
+          }
+        },
+        "radiusMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 18
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "finalOuter",
+              "portId": "out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ring",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "outer",
+          "port": "shape"
+        },
+        "b": {
+          "node": "inner",
+          "port": "shape"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "ring",
+        "port": "shape",
+        "conversion": {
+          "policy": "shapeMask@1"
+        }
+      }
+    }
+  ]
+}

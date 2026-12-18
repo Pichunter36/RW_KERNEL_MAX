@@ -1,0 +1,348 @@
+{
+  "schema": "rw.texture.recipe/0.4",
+  "domain": "texture2d",
+  "id": "graph_aa5500aa5500aa5500aa5500aa5500aa",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "width",
+      "type": "U.float",
+      "quantity": "length",
+      "unit": "mm",
+      "default": 80,
+      "min": 50,
+      "max": 90,
+      "visibility": "public"
+    },
+    {
+      "id": "height",
+      "type": "U.float",
+      "quantity": "length",
+      "unit": "mm",
+      "default": 60,
+      "min": 40,
+      "max": 80,
+      "visibility": "public"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.rectangle@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "sizeMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                80,
+                60
+              ]
+            },
+            "source": {
+              "kind": "components",
+              "items": {
+                "x": {
+                  "kind": "param",
+                  "paramId": "width"
+                },
+                "y": {
+                  "kind": "param",
+                  "paramId": "height"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "boltRadius",
+      "op": "control.length@1",
+      "inputs": {
+        "value": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "opening",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "radiusMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 15
+            },
+            "source": {
+              "kind": "expr",
+              "language": "rw.quantity.ast/1",
+              "ast": {
+                "op": "mul",
+                "args": [
+                  {
+                    "input": "p"
+                  },
+                  {
+                    "const": 0.25
+                  }
+                ]
+              },
+              "refs": {
+                "p": {
+                  "kind": "param",
+                  "paramId": "height"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "leftMount",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                -32,
+                0
+              ]
+            },
+            "source": {
+              "kind": "components",
+              "items": {
+                "x": {
+                  "kind": "expr",
+                  "language": "rw.quantity.ast/1",
+                  "ast": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "input": "p"
+                      },
+                      {
+                        "const": -0.4
+                      }
+                    ]
+                  },
+                  "refs": {
+                    "p": {
+                      "kind": "param",
+                      "paramId": "width"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "radiusMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 3
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "boltRadius",
+              "portId": "out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rightMount",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                32,
+                0
+              ]
+            },
+            "source": {
+              "kind": "components",
+              "items": {
+                "x": {
+                  "kind": "expr",
+                  "language": "rw.quantity.ast/1",
+                  "ast": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "input": "p"
+                      },
+                      {
+                        "const": 0.4
+                      }
+                    ]
+                  },
+                  "refs": {
+                    "p": {
+                      "kind": "param",
+                      "paramId": "width"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "radiusMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 3
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "boltRadius",
+              "portId": "out"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mainCut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "opening",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "leftCut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "mainCut",
+          "port": "shape"
+        },
+        "b": {
+          "node": "leftMount",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "finalCut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "leftCut",
+          "port": "shape"
+        },
+        "b": {
+          "node": "rightMount",
+          "port": "shape"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "finalCut",
+        "port": "shape",
+        "conversion": {
+          "policy": "shapeMask@1"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Composite Industrial Panel",
+    "nodePositions": {
+      "panel": [
+        0,
+        0
+      ],
+      "boltRadius": [
+        0,
+        440
+      ],
+      "opening": [
+        0,
+        220
+      ],
+      "leftMount": [
+        240,
+        440
+      ],
+      "rightMount": [
+        240,
+        660
+      ],
+      "mainCut": [
+        480,
+        0
+      ],
+      "leftCut": [
+        720,
+        0
+      ],
+      "finalCut": [
+        960,
+        0
+      ]
+    },
+    "nodeLabels": {},
+    "parameterOrder": [
+      "width",
+      "height"
+    ]
+  }
+}

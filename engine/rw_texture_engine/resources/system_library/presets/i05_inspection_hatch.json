@@ -1,0 +1,35 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i05_inspection_hatch",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_inspection",
+    "revisionSha256": "e76eba4f1a2a38d1ab62aca46464f413dd2ec3e8732895b35df53a431a4b55e7"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "zoneSizeMm": [
+      180,
+      100
+    ],
+    "insertSizeMm": [
+      170,
+      90
+    ],
+    "detailHeightMm": 0.8,
+    "detailColor": [
+      0.38,
+      0.4,
+      0.42
+    ],
+    "detailMetalness": 1
+  },
+  "presentation": {
+    "name": "Inspection Hatch",
+    "category": "Industrial Panels",
+    "description": "I05 · Recessed inner inspection plate. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

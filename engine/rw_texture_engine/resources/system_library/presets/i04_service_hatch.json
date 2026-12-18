@@ -1,0 +1,21 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i04_service_hatch",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_service",
+    "revisionSha256": "669d5f81344c23f1f9a87366d4fbbaf1fdd6da82a7a526c1506bd016170628a6"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelHeightMm": 1.5
+  },
+  "presentation": {
+    "name": "Service Hatch",
+    "category": "Industrial Panels",
+    "description": "I04 · Four socket heads with editable drive and head profile. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

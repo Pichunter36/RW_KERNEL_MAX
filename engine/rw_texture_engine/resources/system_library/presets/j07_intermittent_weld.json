@@ -1,0 +1,26 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "j07_intermittent_weld",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "joint_intermit",
+    "revisionSha256": "d899f0bded7fba6d3ecce33916e594fc47beca4b23fc97c96052769619df616a"
+  },
+  "tileSizeMm": [
+    120,
+    24
+  ],
+  "defaults": {
+    "count": 6,
+    "pitchMm": 18,
+    "lengthMm": 10,
+    "widthMm": 4,
+    "heightMm": 1.3,
+    "bevelMm": 2
+  },
+  "presentation": {
+    "name": "Intermittent Weld",
+    "category": "Joints, Seams & Seals",
+    "description": "J07 · Finite row of separated capsule segments. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

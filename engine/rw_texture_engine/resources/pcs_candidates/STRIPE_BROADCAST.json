@@ -1,0 +1,108 @@
+{
+  "schema": "rw.texture.recipe/0.4",
+  "domain": "texture2d",
+  "id": "pcs_stripe",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "n",
+      "op": "control.integer@1",
+      "inputs": {
+        "value": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gain",
+      "op": "control.number@1",
+      "inputs": {
+        "value": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stripe",
+      "op": "pattern.stripe@2",
+      "inputs": {
+        "count": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 8
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "n",
+              "portId": "out"
+            }
+          }
+        },
+        "duty": {
+          "control": {
+            "local": {
+              "kind": "default"
+            }
+          }
+        },
+        "axis": {
+          "control": {
+            "local": {
+              "kind": "default"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "multiply",
+      "op": "math.multiply@1",
+      "inputs": {
+        "a": {
+          "node": "stripe",
+          "port": "mask",
+          "conversion": {
+            "policy": "maskValue@1"
+          }
+        },
+        "b": {
+          "node": "gain",
+          "port": "out",
+          "local": {
+            "value": 0.75
+          }
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "semantic": "data",
+      "encoding": "data16.r",
+      "source": {
+        "node": "multiply",
+        "port": "out"
+      }
+    }
+  ]
+}

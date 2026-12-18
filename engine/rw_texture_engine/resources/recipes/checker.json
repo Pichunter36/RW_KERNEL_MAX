@@ -1,0 +1,135 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "checker",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "wrap"
+  },
+  "parameters": [
+    {
+      "id": "cells",
+      "type": "U.ivec2",
+      "default": [
+        8,
+        8
+      ],
+      "label": "Cells U / V"
+    },
+    {
+      "id": "colorA",
+      "type": "U.color3",
+      "default": [
+        0.07,
+        0.07,
+        0.07
+      ],
+      "label": "Background · linear RGB"
+    },
+    {
+      "id": "colorB",
+      "type": "U.color3",
+      "default": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "label": "Foreground · linear RGB"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "uv",
+      "op": "coord.uv@1",
+      "inputs": {}
+    },
+    {
+      "id": "pattern",
+      "op": "pattern.checker@2",
+      "inputs": {
+        "uv": {
+          "node": "uv",
+          "port": "out"
+        },
+        "cells": {
+          "param": "cells"
+        }
+      }
+    },
+    {
+      "id": "colorA",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorA"
+        }
+      }
+    },
+    {
+      "id": "colorB",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorB"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "color.mix@1",
+      "inputs": {
+        "a": {
+          "node": "colorA",
+          "port": "out"
+        },
+        "b": {
+          "node": "colorB",
+          "port": "out"
+        },
+        "t": {
+          "node": "pattern_toScalar",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "pattern_toScalar",
+      "op": "mask.toScalar@1",
+      "inputs": {
+        "mask": {
+          "node": "pattern",
+          "port": "mask"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "source": {
+        "node": "color",
+        "port": "out"
+      },
+      "encoding": "srgb8.rgb"
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "source": {
+        "node": "pattern",
+        "port": "mask"
+      },
+      "encoding": "data8.r"
+    }
+  ],
+  "presentation": {
+    "name": "Checker",
+    "category": "Patterns",
+    "description": "Built-in CPU recipe; draft preview only."
+  }
+}

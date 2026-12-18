@@ -1,0 +1,364 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "service_hatch",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_service_hatch",
+    "tile": {
+      "defaultSizeMm": [
+        100,
+        60
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "panelSize",
+        "type": "U.vec2",
+        "default": [
+          80,
+          40
+        ],
+        "label": "Panel Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "panelHeight",
+        "type": "U.float",
+        "default": 1,
+        "label": "Panel Height",
+        "group": "Dimensions",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 2
+      },
+      {
+        "id": "headRadius",
+        "type": "U.float",
+        "default": 6,
+        "label": "Head Radius",
+        "group": "Dimensions",
+        "unit": "mm",
+        "min": 4,
+        "max": 10
+      },
+      {
+        "id": "headHeight",
+        "type": "U.float",
+        "default": 2,
+        "label": "Head Height",
+        "group": "Dimensions",
+        "unit": "mm",
+        "min": 1,
+        "max": 3
+      },
+      {
+        "id": "fastenerSpan",
+        "type": "U.vec2",
+        "default": [
+          60,
+          24
+        ],
+        "label": "Fastener Center Span",
+        "group": "Dimensions",
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {
+      "panel": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_c3a6fa7269e32831652f7ff1fe6d6016202465f3a89cd536b7d3db4973010bcf",
+          "acceptedRevision": 1
+        }
+      },
+      "socket": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_fad7dd5b6ebefa43f14715f6854e714706085f2da9de0a17eca27d357a41cfeb",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "panel",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "panel"
+          },
+          "p.size": {
+            "param": "panelSize"
+          },
+          "p.height": {
+            "param": "panelHeight"
+          }
+        }
+      },
+      {
+        "id": "head",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "socket"
+          },
+          "p.center": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "p.radius": {
+            "param": "headRadius"
+          },
+          "p.height": {
+            "param": "headHeight"
+          }
+        }
+      },
+      {
+        "id": "heads",
+        "op": "array.corner@1",
+        "inputs": {
+          "shape": {
+            "node": "head",
+            "port": "shape"
+          },
+          "spanMm": {
+            "param": "fastenerSpan"
+          },
+          "sourcePivotMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "headsDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "heads",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "headsProfile",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "headsDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "headHeight"
+          },
+          "bevelWidthMm": {
+            "value": 0.6
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "sockets",
+        "op": "array.corner@1",
+        "inputs": {
+          "shape": {
+            "node": "head",
+            "port": "socketShape"
+          },
+          "spanMm": {
+            "param": "fastenerSpan"
+          },
+          "sourcePivotMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "socketsDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "sockets",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "socketsProfile",
+        "op": "profile.recess@1",
+        "inputs": {
+          "sdf": {
+            "node": "socketsDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "value": 0.75
+          },
+          "bevelWidthMm": {
+            "value": 0.4
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "bolts",
+        "op": "height.add@1",
+        "inputs": {
+          "a": {
+            "node": "headsProfile",
+            "port": "height"
+          },
+          "b": {
+            "node": "socketsProfile",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "combined",
+        "op": "height.add@1",
+        "inputs": {
+          "a": {
+            "node": "panel",
+            "port": "height"
+          },
+          "b": {
+            "node": "bolts",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "combined",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encode",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "combined",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": -1
+          },
+          "maxHeightMm": {
+            "value": 5
+          }
+        }
+      },
+      {
+        "id": "color",
+        "op": "mask.colorize@1",
+        "inputs": {
+          "mask": {
+            "node": "panel",
+            "port": "mask"
+          },
+          "background": {
+            "value": [
+              0.08,
+              0.08,
+              0.08
+            ]
+          },
+          "foreground": {
+            "value": [
+              0.45,
+              0.45,
+              0.45
+            ]
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "color",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normalTS",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encode",
+          "port": "out"
+        }
+      },
+      {
+        "id": "mask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "panel",
+          "port": "mask"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

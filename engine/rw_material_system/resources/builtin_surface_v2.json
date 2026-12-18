@@ -1,0 +1,770 @@
+[
+  {
+    "id": "builtin:default-neutral",
+    "name": "Default Neutral",
+    "category": "Technical",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {},
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:steel-satin",
+    "name": "Satin Steel",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.4232676699860717,
+          0.47353149614800955,
+          0.5028864580325687
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.33
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:steel-polished",
+    "name": "Polished Steel",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.6307571363461468,
+          0.665387298282272,
+          0.7011018919329731
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.12
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:steel-blasted",
+    "name": "Bead-blasted Steel",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.3712376804741491,
+          0.4178850708481375,
+          0.45078578283822346
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.64
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:aluminum",
+    "name": "Aluminum",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.5775804404296506,
+          0.6239603916750761,
+          0.6375968739940326
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.32
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:aluminum-anodized",
+    "name": "Dark Anodized",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.06301001765316767,
+          0.07227185068231748,
+          0.08650046203654976
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.43
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:titanium",
+    "name": "Titanium",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.33245153634617935,
+          0.3277780980565422,
+          0.31398871337571754
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.36
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:brass",
+    "name": "Brass",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.5906188409193369,
+          0.38132601143253014,
+          0.10461648409110419
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.29
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:copper",
+    "name": "Copper",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.4793201831008268,
+          0.19120168274079138,
+          0.10702310297826761
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.27
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:black-oxide",
+    "name": "Black Oxide",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.0295568344378088,
+          0.033104766570885055,
+          0.0382043715953465
+        ],
+        "base_metalness": 0.83,
+        "specular_roughness": 0.56
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:paint-red",
+    "name": "Red Enamel",
+    "category": "Coatings",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.39675523072562685,
+          0.05612849004960009,
+          0.03954623527673284
+        ],
+        "base_metalness": 0.05,
+        "specular_roughness": 0.27,
+        "coat_weight": 0.38
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:paint-white",
+    "name": "White Enamel",
+    "category": "Coatings",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.8069522576692516,
+          0.799102738014409,
+          0.7379104087727308
+        ],
+        "base_metalness": 0.02,
+        "specular_roughness": 0.31,
+        "coat_weight": 0.36
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:paint-graphite",
+    "name": "Graphite Paint",
+    "category": "Coatings",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.0822827071298148,
+          0.08865558628577294,
+          0.10461648409110419
+        ],
+        "base_metalness": 0.08,
+        "specular_roughness": 0.38,
+        "coat_weight": 0.2
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:plastic-abs",
+    "name": "ABS",
+    "category": "Plastics",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.1714411007328226,
+          0.19120168274079138,
+          0.21586050011389926
+        ],
+        "specular_roughness": 0.56
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:plastic-pom",
+    "name": "POM / Delrin",
+    "category": "Plastics",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.7454042095403874,
+          0.7379104087727308,
+          0.665387298282272
+        ],
+        "specular_roughness": 0.39
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:rubber",
+    "name": "Rubber",
+    "category": "Rubber",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.02217388479338738,
+          0.02518685962736163,
+          0.0295568344378088
+        ],
+        "specular_roughness": 0.86
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:ceramic",
+    "name": "Ceramic",
+    "category": "Ceramics",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.7304607400903537,
+          0.7156935005064807,
+          0.6375968739940326
+        ],
+        "specular_roughness": 0.24,
+        "coat_weight": 0.14
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:clay",
+    "name": "Technical Clay",
+    "category": "Technical",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.3564001441459435,
+          0.3762621229909065,
+          0.39157247774972326
+        ],
+        "specular_roughness": 0.84
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:matcap-dark",
+    "name": "Dark Inspection",
+    "category": "Technical",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.0822827071298148,
+          0.09989872824711389,
+          0.12477181756095049
+        ],
+        "specular_roughness": 0.75
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:steel-matte",
+    "name": "Matte Steel",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.33716361504833037,
+          0.3762621229909065,
+          0.4019777798321958
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.79
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:aluminum-bright",
+    "name": "Bright Aluminum",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.6583748172794485,
+          0.6938717612919899,
+          0.7156935005064807
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.18
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:chrome",
+    "name": "Chrome",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.7529422167760779,
+          0.7758222183174236,
+          0.7912979403326302
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.08
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:cast-iron",
+    "name": "Cast Iron",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.12213877222960187,
+          0.13286832155381798,
+          0.14412847085805777
+        ],
+        "base_metalness": 0.85,
+        "specular_roughness": 0.82
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:bronze",
+    "name": "Bronze",
+    "category": "Metals",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.4620769996544071,
+          0.25415209433082675,
+          0.11443537382697373
+        ],
+        "base_metalness": 1,
+        "specular_roughness": 0.38
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:paint-blue",
+    "name": "Blue Enamel",
+    "category": "Coatings",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.030713443732993635,
+          0.10946171077829933,
+          0.2831487404299921
+        ],
+        "base_metalness": 0.03,
+        "specular_roughness": 0.28,
+        "coat_weight": 0.38
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:paint-yellow",
+    "name": "Yellow Enamel",
+    "category": "Coatings",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.6444796819705821,
+          0.39157247774972326,
+          0.03189603307301153
+        ],
+        "base_metalness": 0.02,
+        "specular_roughness": 0.32,
+        "coat_weight": 0.32
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:powder-black",
+    "name": "Black Powder Coat",
+    "category": "Coatings",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.021219010376003555,
+          0.024157632448504756,
+          0.026241221894849898
+        ],
+        "specular_roughness": 0.7,
+        "coat_weight": 0.05
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:powder-white",
+    "name": "White Powder Coat",
+    "category": "Coatings",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.7304607400903537,
+          0.7304607400903537,
+          0.6795424696330938
+        ],
+        "specular_roughness": 0.65,
+        "coat_weight": 0.05
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:primer-gray",
+    "name": "Gray Primer",
+    "category": "Coatings",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.184474994500441,
+          0.19806931955994886,
+          0.20863687014525575
+        ],
+        "specular_roughness": 0.86
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:plastic-hdpe",
+    "name": "HDPE",
+    "category": "Plastics",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.6583748172794485,
+          0.6724431569576875,
+          0.6172065624196511
+        ],
+        "specular_roughness": 0.64
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:plastic-hdpe-black",
+    "name": "Black HDPE",
+    "category": "Plastics",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.03433980680868217,
+          0.0382043715953465,
+          0.042311410620809675
+        ],
+        "specular_roughness": 0.62
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:plastic-nylon",
+    "name": "Nylon",
+    "category": "Plastics",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.5583403896342679,
+          0.5028864580325687,
+          0.3762621229909065
+        ],
+        "specular_roughness": 0.57
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:plastic-pp",
+    "name": "Polypropylene",
+    "category": "Plastics",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.6307571363461468,
+          0.6514056374198242,
+          0.6444796819705821
+        ],
+        "specular_roughness": 0.55
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:plastic-pvc",
+    "name": "PVC",
+    "category": "Plastics",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.20507873639031693,
+          0.23455058216100522,
+          0.24620132670783548
+        ],
+        "specular_roughness": 0.48
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:rubber-epdm",
+    "name": "EPDM",
+    "category": "Rubber",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.018500220128379697,
+          0.0202885630566524,
+          0.02217388479338738
+        ],
+        "specular_roughness": 0.9
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:rubber-silicone",
+    "name": "Silicone (opaque)",
+    "category": "Rubber",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.2581828529215958,
+          0.27467731206038465,
+          0.2831487404299921
+        ],
+        "specular_roughness": 0.72
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:rubber-tpu",
+    "name": "TPU (opaque)",
+    "category": "Rubber",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.0595112381629812,
+          0.06662593864377289,
+          0.07036009569659588
+        ],
+        "specular_roughness": 0.52
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:ceramic-matte",
+    "name": "Matte Ceramic",
+    "category": "Ceramics",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.5520114015120001,
+          0.5149176653765214,
+          0.43415363617474895
+        ],
+        "specular_roughness": 0.76
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:concrete",
+    "name": "Concrete (untextured)",
+    "category": "Ceramics",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.3277780980565422,
+          0.31398871337571754,
+          0.2788942634768104
+        ],
+        "specular_roughness": 0.94
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:wood-neutral",
+    "name": "Wood (untextured)",
+    "category": "Wood & Composite",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.39675523072562685,
+          0.2195261997292692,
+          0.09758734714186246
+        ],
+        "specular_roughness": 0.62
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:fiberglass",
+    "name": "Fiberglass (opaque)",
+    "category": "Wood & Composite",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          0.386429433787049,
+          0.38132601143253014,
+          0.2704977910130658
+        ],
+        "specular_roughness": 0.56
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:emissive-warm",
+    "name": "Warm Panel (non-emissive)",
+    "category": "Technical",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          1.0,
+          0.5149176653765214,
+          0.18782077230067787
+        ],
+        "specular_roughness": 0.5
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:emissive-white",
+    "name": "White Panel (non-emissive)",
+    "category": "Technical",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "specular_roughness": 0.5
+      },
+      "groupModes": {}
+    }
+  },
+  {
+    "id": "builtin:emissive-red",
+    "name": "Red Panel (non-emissive)",
+    "category": "Technical",
+    "surface": {
+      "contract": "rw.pbr.surface/2",
+      "properties": {
+        "base_color": [
+          1.0,
+          0.017641954488384078,
+          0.010960094006488246
+        ],
+        "specular_roughness": 0.4
+      },
+      "groupModes": {}
+    }
+  }
+]

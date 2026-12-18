@@ -1,0 +1,122 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Panel Core",
+  "moduleId": "panel_core",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_panel_core",
+    "tile": {
+      "defaultSizeMm": [
+        100,
+        60
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "size",
+        "type": "U.vec2",
+        "default": [
+          80,
+          40
+        ],
+        "label": "Panel Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "height",
+        "type": "U.float",
+        "default": 1,
+        "label": "Panel Height",
+        "group": "Dimensions",
+        "unit": "mm",
+        "min": 0.5,
+        "max": 2
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "shape",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "sizeMm": {
+            "param": "size"
+          },
+          "cornerRadiusMm": {
+            "value": 4
+          }
+        }
+      },
+      {
+        "id": "distance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "shape",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "raised",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "distance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "height"
+          },
+          "bevelWidthMm": {
+            "value": 2
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "shape",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "raised",
+          "port": "height"
+        }
+      },
+      {
+        "id": "mask",
+        "type": "F.mask",
+        "source": {
+          "node": "raised",
+          "port": "feature"
+        }
+      }
+    ]
+  }
+}

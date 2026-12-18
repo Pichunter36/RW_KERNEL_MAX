@@ -1,0 +1,410 @@
+{
+  "schema": "rw.artist.plan5.conversionPolicy/1",
+  "status": "target semantic policy; not native dispatch; qualified backend capability required | Plan 5.1 documentation revision; new gates not_run, no new runtime evidence. | Master Plan 5.3 target update; RC358 user baseline accepted, no new native evidence.",
+  "authority": "native",
+  "rules": [
+    {
+      "id": "identity@1",
+      "source": "same compatible semantic",
+      "target": "same",
+      "semantics": "identity",
+      "decision": "automatic"
+    },
+    {
+      "id": "maskValue@1",
+      "source": "Mask",
+      "target": "Value",
+      "semantics": "identity",
+      "decision": "automatic"
+    },
+    {
+      "id": "valueMask@1",
+      "source": "dimensionless Value",
+      "target": "Mask",
+      "semantics": "finite; clamp [0,1]",
+      "decision": "automatic"
+    },
+    {
+      "id": "colorValue@1",
+      "source": "linear Color RGB(A)",
+      "target": "Value",
+      "semantics": "Y or explicit actual R/G/B/A",
+      "decision": "automatic Y"
+    },
+    {
+      "id": "colorMask@1",
+      "source": "linear Color RGB(A)",
+      "target": "Mask",
+      "semantics": "Y or explicit actual R/G/B/A; clamp [0,1]",
+      "decision": "automatic Y"
+    },
+    {
+      "id": "valueColor@1",
+      "source": "Mask or dimensionless Value",
+      "target": "Color",
+      "semantics": "RGB replicate",
+      "decision": "automatic"
+    },
+    {
+      "id": "rgbaRgb@1",
+      "source": "Color RGBA",
+      "target": "Color RGB",
+      "semantics": "RGB projection; alpha separate",
+      "decision": "automatic"
+    },
+    {
+      "id": "grayData@1",
+      "source": "one-channel DATA",
+      "target": "Value/Mask",
+      "semantics": "actual channel; clamp Mask only",
+      "decision": "automatic"
+    },
+    {
+      "id": "packedData@1",
+      "source": "multi-channel DATA",
+      "target": "Value/Mask",
+      "semantics": "explicit actual channel; no gamma",
+      "decision": "needsInformation"
+    },
+    {
+      "id": "normalizedHeight@1",
+      "source": "declared normalized height",
+      "target": "Value/Mask",
+      "semantics": "dimensionless; clamp Mask only",
+      "decision": "automatic"
+    },
+    {
+      "id": "physicalHeight@1",
+      "source": "Height mm / Distance mm",
+      "target": "normalized Value/Mask",
+      "semantics": "explicit range / coverage policy",
+      "decision": "needsInformation"
+    },
+    {
+      "id": "shapeCoverage@1",
+      "source": "analytic Shape",
+      "target": "Mask",
+      "semantics": "coverage in known domain and qualified AA",
+      "decision": "conditional automatic"
+    },
+    {
+      "id": "distanceCoverage@1",
+      "source": "qualified signed Distance",
+      "target": "Mask",
+      "semantics": "zero contour coverage policy when target declares coverage",
+      "decision": "conditional automatic"
+    },
+    {
+      "id": "regionMask@1",
+      "source": "Instances/Region ID",
+      "target": "Mask",
+      "semantics": "region selection or qualified shape coverage",
+      "decision": "explicit"
+    },
+    {
+      "id": "normalProjection@1",
+      "source": "Normal",
+      "target": "Color/Mask",
+      "semantics": "explicit visualization/component/angle; known frame",
+      "decision": "explicit"
+    },
+    {
+      "id": "bundleChannel@1",
+      "source": "Bundle",
+      "target": "individual input",
+      "semantics": "exact named slot if unambiguous; otherwise explicit",
+      "decision": "conditional"
+    },
+    {
+      "id": "uniformBroadcast@1",
+      "source": "Uniform",
+      "target": "spatial",
+      "semantics": "broadcast for allowed input",
+      "decision": "automatic"
+    },
+    {
+      "id": "spatialReduction@1",
+      "source": "spatial",
+      "target": "uniform structural",
+      "semantics": "no automatic reduction",
+      "decision": "explicit only"
+    },
+    {
+      "id": "rasterShape@1",
+      "source": "sampled Value",
+      "target": "analytic Shape",
+      "semantics": "no reinterpretation",
+      "decision": "notSupported"
+    },
+    {
+      "id": "defaultUV@1",
+      "source": "unconnected opt-in coordinate input",
+      "target": "coordinates",
+      "semantics": "current domain texel centers",
+      "decision": "automatic"
+    },
+    {
+      "id": "fieldSample@1",
+      "source": "field / image / generator",
+      "target": "evaluated point",
+      "semantics": "exact source default mapping + sample",
+      "decision": "automatic if qualified"
+    },
+    {
+      "id": "independent2d@1",
+      "source": "different lattice",
+      "target": "2D target",
+      "semantics": "sample in known physical coordinates; preserve extent",
+      "decision": "conditional automatic"
+    },
+    {
+      "id": "surfaceBake@1",
+      "source": "geometry-dependent surface",
+      "target": "reusable 2D",
+      "semantics": "explicit surface/domain/resolution bake",
+      "decision": "explicit"
+    }
+  ],
+  "vectors": [
+    {
+      "case": "mask_to_scalar",
+      "in": 0.25,
+      "expected": 0.25
+    },
+    {
+      "case": "scalar_to_mask_low",
+      "in": -0.2,
+      "expected": 0
+    },
+    {
+      "case": "scalar_to_mask_high",
+      "in": 1.2,
+      "expected": 1
+    },
+    {
+      "case": "srgb_gray_to_luminance",
+      "in": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "expected": 0.21404114048223255,
+      "tolerance": 1e-06
+    },
+    {
+      "case": "linear_red_luminance",
+      "in": [
+        1,
+        0,
+        0
+      ],
+      "expected": 0.2126
+    },
+    {
+      "case": "linear_green_luminance",
+      "in": [
+        0,
+        1,
+        0
+      ],
+      "expected": 0.7152
+    },
+    {
+      "case": "packed_data_red",
+      "in": [
+        0.5,
+        0.1,
+        0.8
+      ],
+      "channel": "r",
+      "expected": 0.5
+    },
+    {
+      "case": "absent_alpha",
+      "actualChannels": [
+        "r",
+        "g",
+        "b"
+      ],
+      "requested": "a",
+      "expected": "rejectProjection"
+    },
+    {
+      "case": "physical_height_no_range",
+      "in": 2,
+      "unit": "mm",
+      "expected": "needsInformation"
+    },
+    {
+      "case": "partial_bundle",
+      "baseSlots": [
+        "baseColor",
+        "roughness"
+      ],
+      "topSlots": [
+        "baseColor",
+        "normal"
+      ],
+      "expectedMixed": [
+        "baseColor"
+      ],
+      "expectedPassThrough": [
+        "roughness",
+        "normal"
+      ]
+    },
+    {
+      "case": "default_uv",
+      "size": [
+        4,
+        2
+      ],
+      "pixel": [
+        0,
+        0
+      ],
+      "expected": [
+        0.125,
+        0.25
+      ]
+    },
+    {
+      "case": "linear_blue_luminance",
+      "in": [
+        0,
+        0,
+        1
+      ],
+      "expected": 0.0722
+    },
+    {
+      "case": "value_to_color",
+      "in": 0.4,
+      "expected": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "case": "local_restore",
+      "local": 0.5,
+      "connected": 0.8,
+      "expectedAfterDisconnect": 0.5
+    },
+    {
+      "case": "angle_degree_to_rad",
+      "in": 90,
+      "expected": 1.5707963267948966,
+      "tolerance": 1e-09
+    },
+    {
+      "case": "partial_endpoint_policy",
+      "status": "requires artist and numerical qualification before activation",
+      "expected": "common channels endpoint identity; one-sided pass-through is independent of mask; no full partial-bundle identity claim"
+    }
+  ],
+  "scope": "existing Generator and Material models; no common persisted edge schema; I core, II advanced sources",
+  "wireProposal": {
+    "status": "D5 approved in existing /0.3; preserve non-Uniform wire; target PCS /0.4 and Material /4 normative design, executable gate pending",
+    "edgeKey": "conversion",
+    "policyKey": "policy",
+    "channelKey": "channel",
+    "sampleKey": "sample",
+    "directIdentityOmit": true,
+    "activeLocalFallbackKey": "local",
+    "noArbitraryCastChain": true,
+    "generatorNativeBindings": {
+      "defaultUV@1": [
+        "coord.uv@1"
+      ],
+      "maskValue@1": [
+        "mask.toScalar@1"
+      ],
+      "valueMask@1": [
+        "mask.fromScalar@1"
+      ],
+      "colorValue@1": [
+        "color.luminance@1"
+      ],
+      "colorMask@1": [
+        "color.luminance@1",
+        "mask.fromScalar@1"
+      ],
+      "valueColor@1": [
+        "channel.combineRGB@1"
+      ],
+      "shapeCoverage@1": [
+        "shape2.coverage@1"
+      ]
+    },
+    "nativeBindingsStatus": "static signature evidence only; actual numeric qualification not_run",
+    "materialSampledCapability": "not assumed from Generator; resolve actual backend or notSupported"
+  },
+  "pcsPolicy": {
+    "block": "I-B",
+    "status": "not_run",
+    "authority": "native PCS resolution before existing planner; contract 09",
+    "rules": [
+      {
+        "source": "Uniform",
+        "target": "Uniform",
+        "condition": "qualified same type and quantity; explicit canonical unit conversion only; component exact"
+      },
+      {
+        "source": "Uniform",
+        "target": "Field",
+        "condition": "qualified broadcast by existing semantic policy only"
+      },
+      {
+        "source": "Field/Shape",
+        "target": "Uniform",
+        "condition": "notSupported (no implicit reduction)"
+      },
+      {
+        "source": "unknown/internal instance override",
+        "target": "public interface",
+        "condition": "reject; no silent fallback"
+      }
+    ],
+    "tests": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P07"
+    ],
+    "internalCandidateBroadcast": {
+      "status": "source_only_not_qualified",
+      "targets": [
+        "math.add@1:a,b",
+        "math.subtract@1:a,b",
+        "math.multiply@1:a,b",
+        "math.divide@1:a,b",
+        "color.multiply@1:a,b"
+      ],
+      "requiresExactUniformQuantity": true,
+      "usesExistingLocalFieldLowering": true,
+      "crossKind": "pending",
+      "fieldToUniform": "forbidden",
+      "productionActive": false
+    }
+  },
+  "planRevision": "5.3",
+  "currentBaseline": {
+    "build": "0.7.0-dev.17/R8-RC358",
+    "sha256": "c8bb1bd512c71dcb4442ab99dd7115425d0532b9067b9ab95d6fb156845a6633"
+  },
+  "materialGeometryPolicy": {
+    "contract": "doc/contracts/material_geometry/05_RW_FULL_MATERIAL_AND_GRAPH_CONTRACT_1_0_RU.md",
+    "rules": [
+      "Mask to coverage only qualified semantic rule; not transmission equivalence",
+      "No implicit F to U, discrete ID to color/mask, packed RGBA to opacity, length to IOR or categorical interpolation",
+      "Attribute reads explicit semantic/domain/encoding, qualified target capability",
+      "Partial presence and optical property/closure operations distinct"
+    ],
+    "executionBlock": "II",
+    "status": "not_run"
+  }
+}

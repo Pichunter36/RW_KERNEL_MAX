@@ -1,0 +1,26 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k14_quarter_turn",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_slot",
+    "revisionSha256": "896560fc6b5faf5b2395f97e6d5b29633f82935d1760240b105f4ce740d6603b"
+  },
+  "tileSizeMm": [
+    24,
+    24
+  ],
+  "defaults": {
+    "radiusMm": 6,
+    "heightMm": 0.4,
+    "bevelMm": 0.45,
+    "driveRadiusMm": 3,
+    "driveDepthMm": 0.35,
+    "rotationDeg": 90
+  },
+  "presentation": {
+    "name": "Quarter Turn",
+    "category": "Fasteners",
+    "description": "K14 · Low-profile slotted quick-release head appearance. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

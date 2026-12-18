@@ -1,0 +1,29 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "v10_filter_grille",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "vent_filter",
+    "revisionSha256": "e3a3f5064e5837d0c344c559a925308c315dc1e8db965ffc0d0762815515794a"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "periodMm": [
+      8,
+      8
+    ],
+    "featureSizeMm": [
+      1.4,
+      1.4
+    ],
+    "detailHeightMm": 0.9
+  },
+  "presentation": {
+    "name": "Filter Grille",
+    "category": "Ventilation & Cooling",
+    "description": "V10 · Bounded woven mesh projection. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

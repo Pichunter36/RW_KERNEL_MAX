@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m14_turned_metal",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_directional",
+    "revisionSha256": "918f1d140488ee056d54f48cb318d8eff78a0e9bcd4ecfcad7ac7ff866908254"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "turned",
+    "periodMm": [
+      2,
+      0.25
+    ],
+    "axis": "u",
+    "reliefMm": 0.009,
+    "colorLow": [
+      0.46,
+      0.48,
+      0.5
+    ],
+    "colorHigh": [
+      0.66,
+      0.68,
+      0.7
+    ],
+    "roughLow": 0.24,
+    "roughHigh": 0.4,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Turned Metal",
+    "category": "Metals & Machining",
+    "description": "M14 · Parallel turning grooves on a 2D development. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

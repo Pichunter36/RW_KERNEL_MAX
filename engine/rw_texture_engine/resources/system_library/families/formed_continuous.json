@@ -1,0 +1,291 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "formed_continuous",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_formed_continuous",
+    "tile": {
+      "defaultSizeMm": [
+        40,
+        40
+      ],
+      "boundary": "wrap"
+    },
+    "parameters": [
+      {
+        "id": "periodicRelief",
+        "type": "U.enum",
+        "default": "sinusoidal",
+        "label": "Motif",
+        "group": "Construction",
+        "values": [
+          "sinusoidal",
+          "trapezoidal",
+          "rib",
+          "bead",
+          "straightKnurl",
+          "diamondKnurl"
+        ]
+      },
+      {
+        "id": "periodMm",
+        "type": "U.vec2",
+        "default": [
+          20,
+          20
+        ],
+        "label": "Full Repeat Cell XY",
+        "group": "Construction",
+        "unit": "mm",
+        "tooltip": "Full rectangular repeat cell; staggered and alternating motifs have subcells. Wrap requires integer cells."
+      },
+      {
+        "id": "featureSizeMm",
+        "type": "U.vec2",
+        "default": [
+          8,
+          8
+        ],
+        "label": "Feature Size / Width XY",
+        "group": "Construction",
+        "unit": "mm",
+        "tooltip": "Full physical spans (circle diameter XY, slot length/width, bar length/width, or profile band widths)."
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 1,
+        "label": "Relief / Depth",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 20,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "surfaceColor",
+        "type": "U.color3",
+        "default": [
+          0.55,
+          0.58,
+          0.61
+        ],
+        "label": "Sheet Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "featureColor",
+        "type": "U.color3",
+        "default": [
+          0.58,
+          0.61,
+          0.64
+        ],
+        "label": "Feature Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "roughness",
+        "type": "U.float",
+        "default": 0.42,
+        "label": "Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "metalness",
+        "type": "U.float",
+        "default": 1,
+        "label": "Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    ],
+    "dependencies": {
+      "core": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_199c8f5fd6acac6f72290bfc968b0a32772949545253e766dee6230fe4f0a09f",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "module",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "core"
+          },
+          "p.periodicRelief": {
+            "param": "periodicRelief"
+          },
+          "p.periodMm": {
+            "param": "periodMm"
+          },
+          "p.featureSizeMm": {
+            "param": "featureSizeMm"
+          },
+          "p.heightMm": {
+            "param": "heightMm"
+          }
+        }
+      },
+      {
+        "id": "base",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "surfaceColor"
+          }
+        }
+      },
+      {
+        "id": "detail",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "featureColor"
+          }
+        }
+      },
+      {
+        "id": "coverage",
+        "op": "mask.toScalar@1",
+        "inputs": {
+          "mask": {
+            "node": "module",
+            "port": "feature"
+          }
+        }
+      },
+      {
+        "id": "surface",
+        "op": "color.mix@1",
+        "inputs": {
+          "a": {
+            "node": "base",
+            "port": "out"
+          },
+          "b": {
+            "node": "detail",
+            "port": "out"
+          },
+          "t": {
+            "node": "coverage",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "module",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "module",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": 0
+          },
+          "maxHeightMm": {
+            "param": "heightMm"
+          }
+        }
+      },
+      {
+        "id": "rough",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "roughness"
+          }
+        }
+      },
+      {
+        "id": "metal",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "metalness"
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "surface",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "rough",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      },
+      {
+        "id": "featureMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "module",
+          "port": "feature"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

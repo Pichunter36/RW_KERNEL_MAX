@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a05_overlapping_skin_panels",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "joint_lap",
+    "revisionSha256": "aed52e0df77873d7057f3d689d34867099d954cc39da2a37160bcba568754d2d"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "center": [
+      0,
+      50
+    ],
+    "sizeMm": [
+      320,
+      100
+    ],
+    "heightMm": 0.6,
+    "bevelMm": 0.3,
+    "backgroundColor": [
+      0.49,
+      0.51,
+      0.53
+    ],
+    "featureColor": [
+      0.52,
+      0.54,
+      0.56
+    ]
+  },
+  "presentation": {
+    "name": "Overlapping Skin Panels",
+    "category": "Aviation Surfaces",
+    "description": "A05 · Overlapping sheet edge, physical step. Visual appearance only; not engineering simulation."
+  }
+}

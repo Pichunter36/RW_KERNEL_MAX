@@ -1,0 +1,13 @@
+{
+  "schema": "rw.currentGatePolicy/1",
+  "sourceBuild": "0.7.0-dev.17/R8-RC358-S236_103",
+  "parentBuild": "0.7.0-dev.17/R8-RC358-S235_44",
+  "parentLogSHA256": "9c578bb99d8ac94fc17c82e75b8acb744a3aa33cc6036b0cb632ae993fc7e437",
+  "parentSourceZipSHA256": "2e1efc11cfb4a48805091dcd699325742a050e95a848e221ec18276633c097c7",
+  "parentIntegration": "8/8 PASS; ordinary launch and actual GAS GPU/UI not reported",
+  "frameReference": "S226_UNIFIED_READER_SOURCE_PIN.json",
+  "referenceSHA256": "d5e479818757a188bfd0996214b8a6a548dc0031393aad2810cf79a9876d73ec",
+  "frameExpectation": "SOURCE_MATCHED_CHANGED_RAY_EXACT_IMAGES",
+  "reason": "DEV_103 F1 exact authoring preparation scope; production shaders unchanged from GPU-confirmed DEV_89. Preserve historical 21 BMP and frame reference. Current source-matched runtime proof pending.",
+  "currentLinked": "NOT_RUN"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "j04_u_groove_seam",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "joint_recess",
+    "revisionSha256": "dacd2494777f926ae23fa3c8f4d7692c9d817afc3ba8219de8194aef4f6659c0"
+  },
+  "tileSizeMm": [
+    60,
+    20
+  ],
+  "defaults": {
+    "lengthMm": 64,
+    "widthMm": 5,
+    "heightMm": 1.5,
+    "bevelMm": 1.5,
+    "profileMode": "smooth"
+  },
+  "presentation": {
+    "name": "U-Groove Seam",
+    "category": "Joints, Seams & Seals",
+    "description": "J04 · Smooth recessed shoulders and flat interior. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

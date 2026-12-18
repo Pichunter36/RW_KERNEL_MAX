@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "material-editor",
+  "description": "MAT-1B modeless editor: typed material intents to main; bounded native preview. No filesystem or window creation permissions.",
+  "windows": ["material-editor"],
+  "permissions": ["core:default", "core:event:allow-listen", "core:event:allow-unlisten", "core:event:allow-emit-to"]
+}

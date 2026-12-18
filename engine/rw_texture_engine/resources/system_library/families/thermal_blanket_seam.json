@@ -1,0 +1,406 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "thermal_blanket_seam",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_thermal_blanket_seam",
+    "tile": {
+      "defaultSizeMm": [
+        300,
+        200
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "foldCells",
+        "type": "U.ivec2",
+        "default": [
+          5,
+          12
+        ],
+        "label": "Fold Cells XY",
+        "group": "Layout"
+      },
+      {
+        "id": "foldAmplitudeMm",
+        "type": "U.float",
+        "default": 1.2,
+        "label": "Fold Relief",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 4,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "foldSeed",
+        "type": "U.int",
+        "default": 23,
+        "label": "Fold Seed Offset",
+        "group": "Layout",
+        "min": 0,
+        "max": 65535
+      },
+      {
+        "id": "foilDark",
+        "type": "U.color3",
+        "default": [
+          0.48,
+          0.28,
+          0.065
+        ],
+        "label": "Foil Low (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "foilLight",
+        "type": "U.color3",
+        "default": [
+          0.84,
+          0.58,
+          0.18
+        ],
+        "label": "Foil High (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "roughness",
+        "type": "U.float",
+        "default": 0.36,
+        "label": "Foil Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "metalness",
+        "type": "U.float",
+        "default": 1,
+        "label": "Effective Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "stripWidthMm",
+        "type": "U.float",
+        "default": 12,
+        "label": "Attachment Strip Width",
+        "group": "Dimensions",
+        "min": 2,
+        "max": 50,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "stripLengthMm",
+        "type": "U.float",
+        "default": 320,
+        "label": "Attachment Strip Length",
+        "group": "Dimensions",
+        "min": 30,
+        "max": 1000,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "stripHeightMm",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Strip Relief",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 2,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "stripColor",
+        "type": "U.color3",
+        "default": [
+          0.3,
+          0.24,
+          0.14
+        ],
+        "label": "Attachment Strip Color",
+        "group": "Finish"
+      }
+    ],
+    "dependencies": {
+      "fold": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_95dbb48facaf669bc92c6d8f55d516814cf9c5f4428d895edf6031dde38a6cd0",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "fold",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "fold"
+          },
+          "p.foldCells": {
+            "param": "foldCells"
+          },
+          "p.foldAmplitudeMm": {
+            "param": "foldAmplitudeMm"
+          },
+          "p.foldSeed": {
+            "param": "foldSeed"
+          }
+        }
+      },
+      {
+        "id": "dark",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "foilDark"
+          }
+        }
+      },
+      {
+        "id": "light",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "foilLight"
+          }
+        }
+      },
+      {
+        "id": "foil",
+        "op": "color.mix@1",
+        "inputs": {
+          "a": {
+            "node": "dark",
+            "port": "out"
+          },
+          "b": {
+            "node": "light",
+            "port": "out"
+          },
+          "t": {
+            "node": "fold",
+            "port": "folds"
+          }
+        }
+      },
+      {
+        "id": "rough",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "roughness"
+          }
+        }
+      },
+      {
+        "id": "metal",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "metalness"
+          }
+        }
+      },
+      {
+        "id": "strip",
+        "op": "shape2.slot@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "lengthMm": {
+            "param": "stripLengthMm"
+          },
+          "widthMm": {
+            "param": "stripWidthMm"
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "stripD",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "strip",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "stripP",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "stripD",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "stripHeightMm"
+          },
+          "bevelWidthMm": {
+            "value": 1
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "stripCoverage",
+        "op": "mask.toScalar@1",
+        "inputs": {
+          "mask": {
+            "node": "stripP",
+            "port": "feature"
+          }
+        }
+      },
+      {
+        "id": "stripTint",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "stripColor"
+          }
+        }
+      },
+      {
+        "id": "stripMix",
+        "op": "color.mix@1",
+        "inputs": {
+          "a": {
+            "node": "foil",
+            "port": "out"
+          },
+          "b": {
+            "node": "stripTint",
+            "port": "out"
+          },
+          "t": {
+            "node": "stripCoverage",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "seamHeight",
+        "op": "height.add@1",
+        "inputs": {
+          "a": {
+            "node": "fold",
+            "port": "height"
+          },
+          "b": {
+            "node": "stripP",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "seamHeight",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "seamHeight",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": 0
+          },
+          "maxHeightMm": {
+            "value": 8
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "stripMix",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "rough",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      },
+      {
+        "id": "seamMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "stripP",
+          "port": "feature"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

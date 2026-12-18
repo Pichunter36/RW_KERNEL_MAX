@@ -1,0 +1,386 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "annular_profile",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_annular_profile",
+    "tile": {
+      "defaultSizeMm": [
+        24,
+        24
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          0
+        ],
+        "label": "Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "radiusMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Outer Radius",
+        "group": "Dimensions",
+        "min": 0.5,
+        "max": 60,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 2,
+        "label": "Relief Height",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "bevelMm",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Shoulder Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 10,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "profileMode",
+        "type": "U.enum",
+        "default": "smooth",
+        "label": "Cross-section",
+        "group": "Physical Profile",
+        "values": [
+          "linear",
+          "smooth",
+          "round"
+        ]
+      },
+      {
+        "id": "innerRadiusMm",
+        "type": "U.float",
+        "default": 2.5,
+        "label": "Central Opening Radius",
+        "group": "Dimensions",
+        "min": 0.25,
+        "max": 59,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "backgroundColor",
+        "type": "U.color3",
+        "default": [
+          0.38,
+          0.4,
+          0.42
+        ],
+        "label": "Substrate Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "featureColor",
+        "type": "U.color3",
+        "default": [
+          0.62,
+          0.65,
+          0.68
+        ],
+        "label": "Feature Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "backgroundRoughness",
+        "type": "U.float",
+        "default": 0.42,
+        "label": "Substrate Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "featureRoughness",
+        "type": "U.float",
+        "default": 0.35,
+        "label": "Feature Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "backgroundMetalness",
+        "type": "U.float",
+        "default": 1,
+        "label": "Substrate Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "featureMetalness",
+        "type": "U.float",
+        "default": 1,
+        "label": "Feature Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    ],
+    "dependencies": {
+      "core": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_60f6ec8d76e453c6f67ed6beeb926b7a4318ecbfdcf6e9f1e92fefce3528a614",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "core",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "core"
+          },
+          "p.center": {
+            "param": "center"
+          },
+          "p.radiusMm": {
+            "param": "radiusMm"
+          },
+          "p.heightMm": {
+            "param": "heightMm"
+          },
+          "p.bevelMm": {
+            "param": "bevelMm"
+          },
+          "p.profileMode": {
+            "param": "profileMode"
+          },
+          "p.innerRadiusMm": {
+            "param": "innerRadiusMm"
+          }
+        }
+      },
+      {
+        "id": "coverage",
+        "op": "mask.toScalar@1",
+        "inputs": {
+          "mask": {
+            "node": "core",
+            "port": "feature"
+          }
+        }
+      },
+      {
+        "id": "color",
+        "op": "mask.colorize@1",
+        "inputs": {
+          "mask": {
+            "node": "core",
+            "port": "feature"
+          },
+          "background": {
+            "param": "backgroundColor"
+          },
+          "foreground": {
+            "param": "featureColor"
+          }
+        }
+      },
+      {
+        "id": "bgRoughness",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "backgroundRoughness"
+          }
+        }
+      },
+      {
+        "id": "fgRoughness",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "featureRoughness"
+          }
+        }
+      },
+      {
+        "id": "roughness",
+        "op": "math.mix@1",
+        "inputs": {
+          "a": {
+            "node": "bgRoughness",
+            "port": "out"
+          },
+          "b": {
+            "node": "fgRoughness",
+            "port": "out"
+          },
+          "t": {
+            "node": "coverage",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "bgMetalness",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "backgroundMetalness"
+          }
+        }
+      },
+      {
+        "id": "fgMetalness",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "featureMetalness"
+          }
+        }
+      },
+      {
+        "id": "metalness",
+        "op": "math.mix@1",
+        "inputs": {
+          "a": {
+            "node": "bgMetalness",
+            "port": "out"
+          },
+          "b": {
+            "node": "fgMetalness",
+            "port": "out"
+          },
+          "t": {
+            "node": "coverage",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "core",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "core",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": -5
+          },
+          "maxHeightMm": {
+            "value": 5
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "color",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "roughness",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metalness",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      },
+      {
+        "id": "featureMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "core",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "edgeMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "core",
+          "port": "edge"
+        }
+      },
+      {
+        "id": "openingMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "core",
+          "port": "innerMask"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

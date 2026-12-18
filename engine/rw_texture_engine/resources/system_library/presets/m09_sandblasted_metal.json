@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m09_sandblasted_metal",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_granular",
+    "revisionSha256": "04c30136c68148035d59748210f13e9e81d229f3b55f0e96716c3b26785abc0c"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "blast",
+    "periodMm": [
+      0.5,
+      0.5
+    ],
+    "axis": "u",
+    "reliefMm": 0.018,
+    "colorLow": [
+      0.37,
+      0.39,
+      0.42
+    ],
+    "colorHigh": [
+      0.55,
+      0.58,
+      0.61
+    ],
+    "roughLow": 0.55,
+    "roughHigh": 0.72,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Sandblasted Metal",
+    "category": "Metals & Machining",
+    "description": "M09 · Coarser pitted abrasion. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

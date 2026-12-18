@@ -1,0 +1,73 @@
+{
+  "contract": "RW_KERNEL_PROFILE2D_2.0",
+  "profileUid": "profile_p52_wave",
+  "units": "mm",
+  "coordinateFrame": "LOCAL_UV",
+  "elements": [
+    {
+      "elementUid": "element_wave",
+      "operation": "ADD",
+      "loopUid": "loop_wave",
+      "points": [
+        {
+          "pointUid": "wave_1",
+          "u": -60,
+          "v": -30,
+          "treatment": {
+            "kind": "fillet",
+            "radiusMm": 4
+          }
+        },
+        {
+          "pointUid": "wave_2",
+          "u": 60,
+          "v": -30,
+          "treatment": {
+            "kind": "chamfer",
+            "setbackMm": 3
+          }
+        },
+        {
+          "pointUid": "wave_3",
+          "u": 60,
+          "v": 20,
+          "treatment": {
+            "kind": "sharp"
+          }
+        },
+        {
+          "pointUid": "wave_4",
+          "u": 30,
+          "v": 35,
+          "treatment": {
+            "kind": "smooth"
+          }
+        },
+        {
+          "pointUid": "wave_5",
+          "u": 0,
+          "v": 18,
+          "treatment": {
+            "kind": "smooth"
+          }
+        },
+        {
+          "pointUid": "wave_6",
+          "u": -30,
+          "v": 35,
+          "treatment": {
+            "kind": "smooth"
+          }
+        },
+        {
+          "pointUid": "wave_7",
+          "u": -60,
+          "v": 20,
+          "treatment": {
+            "kind": "sharp"
+          }
+        }
+      ]
+    }
+  ]
+}

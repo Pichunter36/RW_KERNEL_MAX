@@ -1,0 +1,652 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "panel_hinged",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_panel_hinged",
+    "tile": {
+      "defaultSizeMm": [
+        300,
+        200
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "panelHeightMm",
+        "type": "U.float",
+        "default": 1.5,
+        "label": "Panel Relief",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 5,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "panelBevelMm",
+        "type": "U.float",
+        "default": 2,
+        "label": "Panel Edge Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 15,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "panelSizeMm",
+        "type": "U.vec2",
+        "default": [
+          280,
+          180
+        ],
+        "label": "Panel Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "zoneSizeMm",
+        "type": "U.vec2",
+        "default": [
+          260,
+          160
+        ],
+        "label": "Working Zone Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "hingeCenter",
+        "type": "U.vec2",
+        "default": [
+          -100,
+          45
+        ],
+        "label": "Upper Hinge Center",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "hingeCenter2",
+        "type": "U.vec2",
+        "default": [
+          -100,
+          -45
+        ],
+        "label": "Lower Hinge Center",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "hingeSizeMm",
+        "type": "U.vec2",
+        "default": [
+          22,
+          30
+        ],
+        "label": "Hinge Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "latchCenter",
+        "type": "U.vec2",
+        "default": [
+          100,
+          0
+        ],
+        "label": "Latch Center",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "latchSizeMm",
+        "type": "U.vec2",
+        "default": [
+          18,
+          45
+        ],
+        "label": "Latch Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "detailHeightMm",
+        "type": "U.float",
+        "default": 1.5,
+        "label": "Feature Height / Depth",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 5,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "detailBevelMm",
+        "type": "U.float",
+        "default": 1,
+        "label": "Feature Transition",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 20,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "backgroundColor",
+        "type": "U.color3",
+        "default": [
+          0.1,
+          0.11,
+          0.12
+        ],
+        "label": "Background Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "panelColor",
+        "type": "U.color3",
+        "default": [
+          0.48,
+          0.51,
+          0.54
+        ],
+        "label": "Panel Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "roughness",
+        "type": "U.float",
+        "default": 0.42,
+        "label": "Panel Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "metalness",
+        "type": "U.float",
+        "default": 1,
+        "label": "Panel Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "detailColor",
+        "type": "U.color3",
+        "default": [
+          0.06,
+          0.07,
+          0.08
+        ],
+        "label": "Feature Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "detailRoughness",
+        "type": "U.float",
+        "default": 0.55,
+        "label": "Feature Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "detailMetalness",
+        "type": "U.float",
+        "default": 0,
+        "label": "Feature Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "panelCornerRadiusMm",
+        "type": "U.float",
+        "default": 4,
+        "label": "Corner Radius",
+        "group": "Dimensions",
+        "unit": "mm",
+        "min": 0,
+        "max": 100,
+        "step": 0.1
+      }
+    ],
+    "dependencies": {
+      "panel": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_46b71c896f40a1a5b2d5a82168384e134b62e51b02f17ab1901c0abee1e93172",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "panel",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "panel"
+          },
+          "p.sizeMm": {
+            "param": "panelSizeMm"
+          },
+          "p.cornerRadiusMm": {
+            "param": "panelCornerRadiusMm"
+          }
+        }
+      },
+      {
+        "id": "panelDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "panel",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "panelProfile",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "panelDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "panelHeightMm"
+          },
+          "bevelWidthMm": {
+            "param": "panelBevelMm"
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "zone",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "sizeMm": {
+            "param": "zoneSizeMm"
+          },
+          "cornerRadiusMm": {
+            "value": 3
+          }
+        }
+      },
+      {
+        "id": "boundedZone",
+        "op": "shape2.intersection@1",
+        "inputs": {
+          "a": {
+            "node": "zone",
+            "port": "shape"
+          },
+          "b": {
+            "node": "panel",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "hinge1",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "param": "hingeCenter"
+          },
+          "sizeMm": {
+            "param": "hingeSizeMm"
+          },
+          "cornerRadiusMm": {
+            "value": 3
+          }
+        }
+      },
+      {
+        "id": "hinge2",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "param": "hingeCenter2"
+          },
+          "sizeMm": {
+            "param": "hingeSizeMm"
+          },
+          "cornerRadiusMm": {
+            "value": 3
+          }
+        }
+      },
+      {
+        "id": "latch",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "param": "latchCenter"
+          },
+          "sizeMm": {
+            "param": "latchSizeMm"
+          },
+          "cornerRadiusMm": {
+            "value": 3
+          }
+        }
+      },
+      {
+        "id": "hinges",
+        "op": "shape2.union@1",
+        "inputs": {
+          "a": {
+            "node": "hinge1",
+            "port": "shape"
+          },
+          "b": {
+            "node": "hinge2",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "hardware",
+        "op": "shape2.union@1",
+        "inputs": {
+          "a": {
+            "node": "hinges",
+            "port": "shape"
+          },
+          "b": {
+            "node": "latch",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "boundedDetail",
+        "op": "shape2.intersection@1",
+        "inputs": {
+          "a": {
+            "node": "hardware",
+            "port": "shape"
+          },
+          "b": {
+            "node": "boundedZone",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "detailDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "boundedDetail",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "detailProfile",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "detailDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "detailHeightMm"
+          },
+          "bevelWidthMm": {
+            "param": "detailBevelMm"
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "withDetail",
+        "op": "height.add@1",
+        "inputs": {
+          "a": {
+            "node": "panelProfile",
+            "port": "height"
+          },
+          "b": {
+            "node": "detailProfile",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "panelColor",
+        "op": "mask.colorize@1",
+        "inputs": {
+          "mask": {
+            "node": "panelProfile",
+            "port": "feature"
+          },
+          "background": {
+            "param": "backgroundColor"
+          },
+          "foreground": {
+            "param": "panelColor"
+          }
+        }
+      },
+      {
+        "id": "detailCoverage",
+        "op": "mask.toScalar@1",
+        "inputs": {
+          "mask": {
+            "node": "detailProfile",
+            "port": "feature"
+          }
+        }
+      },
+      {
+        "id": "detailColor",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "detailColor"
+          }
+        }
+      },
+      {
+        "id": "colorDetail",
+        "op": "color.mix@1",
+        "inputs": {
+          "a": {
+            "node": "panelColor",
+            "port": "out"
+          },
+          "b": {
+            "node": "detailColor",
+            "port": "out"
+          },
+          "t": {
+            "node": "detailCoverage",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "roughness",
+        "op": "math.remap@1",
+        "inputs": {
+          "x": {
+            "node": "detailCoverage",
+            "port": "out"
+          },
+          "inMin": {
+            "value": 0
+          },
+          "inMax": {
+            "value": 1
+          },
+          "outMin": {
+            "param": "roughness"
+          },
+          "outMax": {
+            "param": "detailRoughness"
+          },
+          "clamp": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "metalness",
+        "op": "math.remap@1",
+        "inputs": {
+          "x": {
+            "node": "detailCoverage",
+            "port": "out"
+          },
+          "inMin": {
+            "value": 0
+          },
+          "inMax": {
+            "value": 1
+          },
+          "outMin": {
+            "param": "metalness"
+          },
+          "outMax": {
+            "param": "detailMetalness"
+          },
+          "clamp": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "withDetail",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "withDetail",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": -12
+          },
+          "maxHeightMm": {
+            "value": 15
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "colorDetail",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "roughness",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metalness",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      },
+      {
+        "id": "panelMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "panelProfile",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "edgeMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "panelProfile",
+          "port": "edge"
+        }
+      },
+      {
+        "id": "featureMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "detailProfile",
+          "port": "feature"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

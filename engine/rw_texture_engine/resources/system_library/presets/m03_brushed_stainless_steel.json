@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m03_brushed_stainless_steel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_directional",
+    "revisionSha256": "918f1d140488ee056d54f48cb318d8eff78a0e9bcd4ecfcad7ac7ff866908254"
+  },
+  "tileSizeMm": [
+    2,
+    2
+  ],
+  "defaults": {
+    "microMode": "brushed",
+    "periodMm": [
+      2,
+      0.0625
+    ],
+    "axis": "u",
+    "reliefMm": 0.004,
+    "colorLow": [
+      0.43,
+      0.45,
+      0.47
+    ],
+    "colorHigh": [
+      0.63,
+      0.65,
+      0.67
+    ],
+    "roughLow": 0.29,
+    "roughHigh": 0.43,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Brushed Stainless Steel",
+    "category": "Metals & Machining",
+    "description": "M03 · Finer, darker directional stainless appearance. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

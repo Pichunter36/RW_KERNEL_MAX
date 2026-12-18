@@ -1,0 +1,280 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Lockbolt Collar Core",
+  "moduleId": "fastener_collar",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_fastener_collar",
+    "tile": {
+      "defaultSizeMm": [
+        24,
+        24
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          0
+        ],
+        "label": "Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "radiusMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Head Radius",
+        "group": "Dimensions",
+        "min": 4,
+        "max": 60,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 2,
+        "label": "Relief Height",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "bevelMm",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Shoulder Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 10,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "profileMode",
+        "type": "U.enum",
+        "default": "smooth",
+        "label": "Cross-section",
+        "group": "Physical Profile",
+        "values": [
+          "linear",
+          "smooth",
+          "round"
+        ]
+      },
+      {
+        "id": "pinRadiusMm",
+        "type": "U.float",
+        "default": 2.5,
+        "label": "Pin Radius",
+        "group": "Dimensions",
+        "min": 0.25,
+        "max": 3,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "collarDepthMm",
+        "type": "U.float",
+        "default": 0.25,
+        "label": "Collar Groove Depth",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 2,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "collarWidthMm",
+        "type": "U.float",
+        "default": 0.4,
+        "label": "Collar Groove Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 1,
+        "step": 0.05,
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "outer",
+        "op": "shape2.circle@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "radiusMm": {
+            "param": "radiusMm"
+          }
+        }
+      },
+      {
+        "id": "headDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "outer",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "body",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "headDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "heightMm"
+          },
+          "bevelWidthMm": {
+            "param": "bevelMm"
+          },
+          "profileMode": {
+            "param": "profileMode"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "pin",
+        "op": "shape2.circle@1",
+        "inputs": {
+          "centerMm": {
+            "param": "center"
+          },
+          "radiusMm": {
+            "param": "pinRadiusMm"
+          }
+        }
+      },
+      {
+        "id": "pinDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "pin",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "detail",
+        "op": "profile.uGroove@1",
+        "inputs": {
+          "sdf": {
+            "node": "pinDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "collarDepthMm"
+          },
+          "widthMm": {
+            "param": "collarWidthMm"
+          },
+          "coreFraction": {
+            "value": 0.15
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "combined",
+        "op": "height.add@1",
+        "inputs": {
+          "a": {
+            "node": "body",
+            "port": "height"
+          },
+          "b": {
+            "node": "detail",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "edges",
+        "op": "mask.union@1",
+        "inputs": {
+          "a": {
+            "node": "body",
+            "port": "edge"
+          },
+          "b": {
+            "node": "detail",
+            "port": "edge"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "outer",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "combined",
+          "port": "height"
+        }
+      },
+      {
+        "id": "feature",
+        "type": "F.mask",
+        "source": {
+          "node": "body",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "edge",
+        "type": "F.mask",
+        "source": {
+          "node": "edges",
+          "port": "out"
+        }
+      },
+      {
+        "id": "pinShape",
+        "type": "S.shape2",
+        "source": {
+          "node": "pin",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "detailMask",
+        "type": "F.mask",
+        "source": {
+          "node": "detail",
+          "port": "feature"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "rubber",
+  "tile": {
+    "defaultSizeMm": [
+      40,
+      40
+    ],
+    "boundary": "wrap"
+  },
+  "parameters": [
+    {
+      "id": "studCells",
+      "type": "U.ivec2",
+      "default": [
+        8,
+        8
+      ],
+      "label": "Stud cells U / V"
+    },
+    {
+      "id": "radius",
+      "type": "U.float",
+      "default": 0.32,
+      "label": "Stud radius fraction",
+      "min": 0.05,
+      "max": 0.48
+    },
+    {
+      "id": "grainCells",
+      "type": "U.ivec2",
+      "default": [
+        48,
+        48
+      ],
+      "label": "grain cells U / V"
+    },
+    {
+      "id": "grainBlend",
+      "type": "U.float",
+      "default": 0.22,
+      "label": "Grain blend",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "colorLow",
+      "type": "U.color3",
+      "default": [
+        0.018,
+        0.019,
+        0.019
+      ],
+      "label": "Dark · linear RGB"
+    },
+    {
+      "id": "colorHigh",
+      "type": "U.color3",
+      "default": [
+        0.055,
+        0.058,
+        0.058
+      ],
+      "label": "Light · linear RGB"
+    },
+    {
+      "id": "roughLow",
+      "type": "U.float",
+      "default": 0.9,
+      "label": "Roughness low",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "roughHigh",
+      "type": "U.float",
+      "default": 0.7,
+      "label": "Roughness high",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "reliefMm",
+      "type": "U.float",
+      "default": 0.16,
+      "label": "Relief",
+      "min": 0,
+      "max": 5,
+      "unit": "mm"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "uv",
+      "op": "coord.uv@1",
+      "inputs": {}
+    },
+    {
+      "id": "studs",
+      "op": "pattern.dot@2",
+      "inputs": {
+        "uv": {
+          "node": "uv",
+          "port": "out"
+        },
+        "cells": {
+          "param": "studCells"
+        },
+        "radius": {
+          "param": "radius"
+        }
+      }
+    },
+    {
+      "id": "grain",
+      "op": "noise.value@1",
+      "inputs": {
+        "uv": {
+          "node": "uv",
+          "port": "out"
+        },
+        "cells": {
+          "param": "grainCells"
+        },
+        "seedOffset": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "surfaceWeight",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "param": "grainBlend"
+        }
+      }
+    },
+    {
+      "id": "surface",
+      "op": "math.mix@1",
+      "inputs": {
+        "a": {
+          "node": "studs_toScalar",
+          "port": "out"
+        },
+        "b": {
+          "node": "grain",
+          "port": "out"
+        },
+        "t": {
+          "node": "surfaceWeight",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "heightSafe",
+      "op": "math.clamp@1",
+      "inputs": {
+        "x": {
+          "node": "surface",
+          "port": "out"
+        },
+        "low": {
+          "value": 0
+        },
+        "high": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "colorLow",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorLow"
+        }
+      }
+    },
+    {
+      "id": "colorHigh",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorHigh"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "color.mix@1",
+      "inputs": {
+        "a": {
+          "node": "colorLow",
+          "port": "out"
+        },
+        "b": {
+          "node": "colorHigh",
+          "port": "out"
+        },
+        "t": {
+          "node": "heightSafe",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "roughLow",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "param": "roughLow"
+        }
+      }
+    },
+    {
+      "id": "roughHigh",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "param": "roughHigh"
+        }
+      }
+    },
+    {
+      "id": "rough",
+      "op": "math.mix@1",
+      "inputs": {
+        "a": {
+          "node": "roughLow",
+          "port": "out"
+        },
+        "b": {
+          "node": "roughHigh",
+          "port": "out"
+        },
+        "t": {
+          "node": "heightSafe",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "roughSafe",
+      "op": "math.clamp@1",
+      "inputs": {
+        "x": {
+          "node": "rough",
+          "port": "out"
+        },
+        "low": {
+          "value": 0
+        },
+        "high": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "normal",
+      "op": "normal.fromHeight@1",
+      "inputs": {
+        "height": {
+          "node": "heightSafe",
+          "port": "out"
+        },
+        "amplitudeMm": {
+          "param": "reliefMm"
+        },
+        "boundary": {
+          "value": "wrap"
+        }
+      }
+    },
+    {
+      "id": "metal",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "studs_toScalar",
+      "op": "mask.toScalar@1",
+      "inputs": {
+        "mask": {
+          "node": "studs",
+          "port": "mask"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "source": {
+        "node": "color",
+        "port": "out"
+      },
+      "encoding": "srgb8.rgb"
+    },
+    {
+      "id": "roughness",
+      "semantic": "roughness",
+      "source": {
+        "node": "roughSafe",
+        "port": "out"
+      },
+      "encoding": "data8.r"
+    },
+    {
+      "id": "height",
+      "semantic": "height",
+      "source": {
+        "node": "heightSafe",
+        "port": "out"
+      },
+      "encoding": "data16.r"
+    },
+    {
+      "id": "normal",
+      "semantic": "normalTS",
+      "source": {
+        "node": "normal",
+        "port": "out"
+      },
+      "encoding": "normal8.rgb"
+    },
+    {
+      "id": "metalness",
+      "semantic": "metalness",
+      "source": {
+        "node": "metal",
+        "port": "out"
+      },
+      "encoding": "data8.r"
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "source": {
+        "node": "studs",
+        "port": "mask"
+      },
+      "encoding": "data8.r"
+    }
+  ],
+  "presentation": {
+    "name": "Rubber",
+    "category": "Polymers",
+    "description": "Fine periodic grain and raised round pattern; relief only, no geometry or displacement."
+  }
+}

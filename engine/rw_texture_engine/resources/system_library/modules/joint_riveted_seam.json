@@ -1,0 +1,362 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Riveted Seam Core",
+  "moduleId": "joint_riveted_seam",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_joint_riveted_seam",
+    "tile": {
+      "defaultSizeMm": [
+        100,
+        24
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "center",
+        "type": "U.vec2",
+        "default": [
+          0,
+          -5
+        ],
+        "label": "Rivet Row Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "rotationDeg",
+        "type": "U.float",
+        "default": 0,
+        "label": "Rotation",
+        "group": "Placement",
+        "min": -360,
+        "max": 360,
+        "step": 1,
+        "unit": "deg"
+      },
+      {
+        "id": "count",
+        "type": "U.int",
+        "default": 8,
+        "label": "Count",
+        "group": "Layout",
+        "min": 1,
+        "max": 16,
+        "step": 1
+      },
+      {
+        "id": "pitchMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Center Pitch",
+        "group": "Layout",
+        "min": 0.5,
+        "max": 500,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "heightMm",
+        "type": "U.float",
+        "default": 1.2,
+        "label": "Relief Height",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "bevelMm",
+        "type": "U.float",
+        "default": 1,
+        "label": "Shoulder Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 20,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "profileMode",
+        "type": "U.enum",
+        "default": "round",
+        "label": "Cross-section",
+        "group": "Physical Profile",
+        "values": [
+          "linear",
+          "smooth",
+          "round"
+        ]
+      },
+      {
+        "id": "radiusMm",
+        "type": "U.float",
+        "default": 4,
+        "label": "Spot / Head Radius",
+        "group": "Dimensions",
+        "min": 0.5,
+        "max": 60,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "seamCenter",
+        "type": "U.vec2",
+        "default": [
+          0,
+          0
+        ],
+        "label": "Seam Center XY",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "seamLengthMm",
+        "type": "U.float",
+        "default": 104,
+        "label": "Seam Length",
+        "group": "Dimensions",
+        "min": 1,
+        "max": 500,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "seamWidthMm",
+        "type": "U.float",
+        "default": 0.8,
+        "label": "Seam Gap Width",
+        "group": "Dimensions",
+        "min": 0.1,
+        "max": 100,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "seamDepthMm",
+        "type": "U.float",
+        "default": 0.35,
+        "label": "Seam Depth",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 5,
+        "step": 0.05,
+        "unit": "mm"
+      },
+      {
+        "id": "seamBevelMm",
+        "type": "U.float",
+        "default": 0.25,
+        "label": "Seam Shoulder",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 50,
+        "step": 0.05,
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {
+      "rivets": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_f7fbc87e71775aec98df9e6faa8a9a0099cd252cd2e0072a907cfaab91fe3ba8",
+          "acceptedRevision": 1
+        }
+      },
+      "seam": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_19752c20d2edf5c2abb442b59e3bf1913036c504f766e207e1b78e9fd1582e35",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "rivets",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "rivets"
+          },
+          "p.center": {
+            "param": "center"
+          },
+          "p.rotationDeg": {
+            "param": "rotationDeg"
+          },
+          "p.count": {
+            "param": "count"
+          },
+          "p.pitchMm": {
+            "param": "pitchMm"
+          },
+          "p.heightMm": {
+            "param": "heightMm"
+          },
+          "p.bevelMm": {
+            "param": "bevelMm"
+          },
+          "p.profileMode": {
+            "param": "profileMode"
+          },
+          "p.radiusMm": {
+            "param": "radiusMm"
+          }
+        }
+      },
+      {
+        "id": "seam",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "seam"
+          },
+          "p.center": {
+            "param": "seamCenter"
+          },
+          "p.rotationDeg": {
+            "param": "rotationDeg"
+          },
+          "p.lengthMm": {
+            "param": "seamLengthMm"
+          },
+          "p.widthMm": {
+            "param": "seamWidthMm"
+          },
+          "p.heightMm": {
+            "param": "seamDepthMm"
+          },
+          "p.bevelMm": {
+            "param": "seamBevelMm"
+          },
+          "p.profileMode": {
+            "value": "smooth"
+          }
+        }
+      },
+      {
+        "id": "joinedShape",
+        "op": "shape2.union@1",
+        "inputs": {
+          "a": {
+            "node": "rivets",
+            "port": "shape"
+          },
+          "b": {
+            "node": "seam",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "joinedHeight",
+        "op": "height.add@1",
+        "inputs": {
+          "a": {
+            "node": "rivets",
+            "port": "height"
+          },
+          "b": {
+            "node": "seam",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "joinedFeature",
+        "op": "mask.union@1",
+        "inputs": {
+          "a": {
+            "node": "rivets",
+            "port": "feature"
+          },
+          "b": {
+            "node": "seam",
+            "port": "feature"
+          }
+        }
+      },
+      {
+        "id": "joinedEdge",
+        "op": "mask.union@1",
+        "inputs": {
+          "a": {
+            "node": "rivets",
+            "port": "edge"
+          },
+          "b": {
+            "node": "seam",
+            "port": "edge"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "shape",
+        "type": "S.shape2",
+        "source": {
+          "node": "joinedShape",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "joinedHeight",
+          "port": "height"
+        }
+      },
+      {
+        "id": "feature",
+        "type": "F.mask",
+        "source": {
+          "node": "joinedFeature",
+          "port": "out"
+        }
+      },
+      {
+        "id": "edge",
+        "type": "F.mask",
+        "source": {
+          "node": "joinedEdge",
+          "port": "out"
+        }
+      },
+      {
+        "id": "rivetShape",
+        "type": "S.shape2",
+        "source": {
+          "node": "rivets",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "rivetMask",
+        "type": "F.mask",
+        "source": {
+          "node": "rivets",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "seamMask",
+        "type": "F.mask",
+        "source": {
+          "node": "seam",
+          "port": "feature"
+        }
+      }
+    ]
+  }
+}

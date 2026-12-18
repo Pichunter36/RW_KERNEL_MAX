@@ -1,0 +1,96 @@
+{
+  "contract": "RW_P6_RECT_NOTCH_JUNCTION_FIXTURE_0.1",
+  "profile2d": {
+    "contract": "RW_KERNEL_PROFILE2D_2.1",
+    "profileUid": "p6_notch",
+    "units": "mm",
+    "coordinateFrame": "LOCAL_UV",
+    "elements": [
+      {
+        "elementUid": "outer_element",
+        "operation": "ADD",
+        "loopUid": "outer_loop",
+        "points": [],
+        "shape": {
+          "shapeUid": "p6_rectangle_shape",
+          "kind": "rectangle",
+          "centerU": 40,
+          "centerV": 30,
+          "width": 80,
+          "height": 60
+        }
+      },
+      {
+        "elementUid": "cut_element",
+        "operation": "SUBTRACT",
+        "loopUid": "cut_loop",
+        "points": [
+          {
+            "pointUid": "cut_a",
+            "u": 50,
+            "v": 20,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "cut_b",
+            "u": 100,
+            "v": 20,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "cut_c",
+            "u": 100,
+            "v": 40,
+            "treatment": {
+              "kind": "corner"
+            }
+          },
+          {
+            "pointUid": "cut_d",
+            "u": 50,
+            "v": 40,
+            "treatment": {
+              "kind": "corner"
+            }
+          }
+        ]
+      }
+    ],
+    "junctionTreatments": [
+      {
+        "junctionUid": "p6_junction_0001",
+        "edgeA": {
+          "loopUid": "outer_loop",
+          "fromPointUid": "p6_rectangle_shape_sample_1",
+          "toPointUid": "p6_rectangle_shape_sample_2"
+        },
+        "edgeB": {
+          "loopUid": "cut_loop",
+          "fromPointUid": "cut_a",
+          "toPointUid": "cut_b"
+        },
+        "kind": "fillet",
+        "radiusMm": {
+          "input": "port_r"
+        }
+      }
+    ]
+  },
+  "inputs": {
+    "port_r": {
+      "type": "length",
+      "value": 3
+    }
+  },
+  "expected": {
+    "activeCrossings": 2,
+    "treatedCrossings": 1,
+    "treatedU": 80,
+    "treatedV": 20,
+    "sourceRuleCount": 1
+  }
+}

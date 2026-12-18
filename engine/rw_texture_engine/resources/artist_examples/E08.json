@@ -1,0 +1,148 @@
+{
+  "schema": "rw.texture.recipe/0.3",
+  "domain": "texture2d",
+  "id": "lesson_e08",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "noise",
+      "op": "noise.value@1",
+      "inputs": {
+        "cells": {
+          "value": [
+            8,
+            8
+          ]
+        },
+        "seedOffset": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "fbm",
+      "op": "noise.fbm@1",
+      "inputs": {
+        "cells": {
+          "value": [
+            8,
+            8
+          ]
+        },
+        "octaves": {
+          "value": 4
+        },
+        "lacunarity": {
+          "value": 2
+        },
+        "gain": {
+          "value": 0.5
+        },
+        "seedOffset": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "gradientNoise",
+      "op": "noise.gradient@1",
+      "inputs": {
+        "cells": {
+          "value": [
+            8,
+            8
+          ]
+        },
+        "seedOffset": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "worley",
+      "op": "noise.worley@1",
+      "inputs": {
+        "cells": {
+          "value": [
+            8,
+            8
+          ]
+        },
+        "seedOffset": {
+          "value": 0
+        },
+        "jitter": {
+          "value": 1
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "valueNoise",
+      "semantic": "data",
+      "encoding": "data16.r",
+      "source": {
+        "node": "noise",
+        "port": "out"
+      }
+    },
+    {
+      "id": "fractalNoise",
+      "semantic": "data",
+      "encoding": "data16.r",
+      "source": {
+        "node": "fbm",
+        "port": "out"
+      }
+    },
+    {
+      "id": "gradientNoiseValue",
+      "semantic": "data",
+      "encoding": "data16.r",
+      "source": {
+        "node": "gradientNoise",
+        "port": "out"
+      }
+    },
+    {
+      "id": "worleyValue",
+      "semantic": "data",
+      "encoding": "data16.r",
+      "source": {
+        "node": "worley",
+        "port": "f1"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Value Noise and fBm",
+    "category": "Examples / Foundation",
+    "nodePositions": {
+      "noise": [
+        0,
+        0
+      ],
+      "fbm": [
+        280,
+        0
+      ],
+      "gradientNoise": [
+        560,
+        0
+      ],
+      "worley": [
+        0,
+        220
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+/* RC15 Rust authoritative document composition host: genuine app.js interactions, native DXR pixels. */
+html, body, #app, #workspace, .center { background: transparent !important; }
+#viewport { background: transparent !important; }
+#viewport > #view-canvas { opacity: 1 !important; pointer-events: auto !important; }
+#viewport .viewport-help { color: #e1e5e9; text-shadow: 0 1px 5px #000; }
+#viewport::before { content: "RC15 · RUST DOCUMENT → NATIVE DXR · ZERO CPU PIXELS";
+  position: absolute;top: 12px;left: 13px;z-index: 12;pointer-events:none;
+  font: 10px/1.4 monospace;letter-spacing:.06em;color:#d6e4ea;
+  padding:6px 9px;background:#0d1821cb;border:1px solid #7893a65a; }

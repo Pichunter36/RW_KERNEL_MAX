@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p04_unidirectional_carbon_composite",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fiber_finish",
+    "revisionSha256": "425000af2861e9c774367c3d7e18193155c2e85e97379816ff748c1b3854b7e6"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "unidirectional",
+    "periodMm": [
+      4,
+      0.25
+    ],
+    "axis": "u",
+    "reliefMm": 0.009,
+    "colorLow": [
+      0.017,
+      0.02,
+      0.023
+    ],
+    "colorHigh": [
+      0.045,
+      0.05,
+      0.058
+    ],
+    "roughLow": 0.25,
+    "roughHigh": 0.38,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Unidirectional Carbon Composite",
+    "category": "Composites & Polymers",
+    "description": "P04 · Longitudinal tow bands in 2D; anisotropic BRDF deferred. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

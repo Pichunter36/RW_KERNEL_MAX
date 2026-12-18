@@ -1,0 +1,216 @@
+{
+  "schema": "rw.texture.recipe/0.4",
+  "domain": "texture2d",
+  "id": "pcs_scalar_math",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "n",
+      "op": "control.integer@1",
+      "inputs": {
+        "value": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 12
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gain",
+      "op": "control.number@1",
+      "inputs": {
+        "value": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "addGain",
+      "op": "control.add.scalar@1",
+      "inputs": {
+        "a": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.5
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "gain",
+              "portId": "out"
+            }
+          }
+        },
+        "b": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "subtractGain",
+      "op": "control.sub.scalar@1",
+      "inputs": {
+        "a": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.75
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "addGain",
+              "portId": "out"
+            }
+          }
+        },
+        "b": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.15
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "multiplyGain",
+      "op": "control.mul.scalar@1",
+      "inputs": {
+        "a": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.6
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "subtractGain",
+              "portId": "out"
+            }
+          }
+        },
+        "b": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.8
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "finalGain",
+      "op": "control.div.scalar@1",
+      "inputs": {
+        "a": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.48
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "multiplyGain",
+              "portId": "out"
+            }
+          }
+        },
+        "b": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 1.2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stripe",
+      "op": "pattern.stripe@2",
+      "inputs": {
+        "count": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 8
+            },
+            "source": {
+              "kind": "edge",
+              "nodeId": "n",
+              "portId": "out"
+            }
+          }
+        },
+        "duty": {
+          "control": {
+            "local": {
+              "kind": "default"
+            }
+          }
+        },
+        "axis": {
+          "control": {
+            "local": {
+              "kind": "default"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "multiply",
+      "op": "math.multiply@1",
+      "inputs": {
+        "a": {
+          "node": "stripe",
+          "port": "mask",
+          "conversion": {
+            "policy": "maskValue@1"
+          }
+        },
+        "b": {
+          "node": "finalGain",
+          "port": "out",
+          "local": {
+            "value": 0.75
+          }
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "semantic": "data",
+      "encoding": "data16.r",
+      "source": {
+        "node": "multiply",
+        "port": "out"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s07_optical_solar_reflector_tiles",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "formed_raised",
+    "revisionSha256": "ad1916fa7ade2dce3fbe26334ec112e1450148846f3caaebbb3b02422669bf03"
+  },
+  "tileSizeMm": [
+    120,
+    120
+  ],
+  "defaults": {
+    "periodicShape": "rectangle",
+    "periodMm": [
+      20,
+      20
+    ],
+    "featureSizeMm": [
+      19,
+      19
+    ],
+    "heightMm": 0.25,
+    "bevelMm": 0.15,
+    "surfaceColor": [
+      0.1,
+      0.12,
+      0.14
+    ],
+    "featureColor": [
+      0.65,
+      0.71,
+      0.75
+    ],
+    "roughness": 0.12,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Optical Solar Reflector Tiles",
+    "category": "Spacecraft Surfaces",
+    "description": "S07 · Square raised reflector faces and joints, effective single-layer optical appearance. Visual appearance only; not engineering simulation."
+  }
+}

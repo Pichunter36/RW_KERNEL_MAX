@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p05_forged_carbon_appearance",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fiber_finish",
+    "revisionSha256": "425000af2861e9c774367c3d7e18193155c2e85e97379816ff748c1b3854b7e6"
+  },
+  "tileSizeMm": [
+    16,
+    16
+  ],
+  "defaults": {
+    "microMode": "forged",
+    "periodMm": [
+      2,
+      2
+    ],
+    "axis": "u",
+    "reliefMm": 0.014,
+    "colorLow": [
+      0.016,
+      0.019,
+      0.022
+    ],
+    "colorHigh": [
+      0.075,
+      0.083,
+      0.09
+    ],
+    "roughLow": 0.3,
+    "roughHigh": 0.48,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Forged Carbon Appearance",
+    "category": "Composites & Polymers",
+    "description": "P05 · Oriented chip-like cellular field; not explicit laminate geometry. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

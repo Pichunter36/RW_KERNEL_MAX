@@ -1,0 +1,150 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "gradient",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "mode",
+      "type": "U.enum",
+      "default": "triangle",
+      "values": [
+        "linear",
+        "saw",
+        "triangle"
+      ],
+      "label": "Profile"
+    },
+    {
+      "id": "axis",
+      "type": "U.enum",
+      "default": "u",
+      "values": [
+        "u",
+        "v"
+      ],
+      "label": "Axis"
+    },
+    {
+      "id": "colorA",
+      "type": "U.color3",
+      "default": [
+        0.07,
+        0.07,
+        0.07
+      ],
+      "label": "Background · linear RGB"
+    },
+    {
+      "id": "colorB",
+      "type": "U.color3",
+      "default": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "label": "Foreground · linear RGB"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "uv",
+      "op": "coord.uv@1",
+      "inputs": {}
+    },
+    {
+      "id": "pattern",
+      "op": "pattern.gradient@1",
+      "inputs": {
+        "uv": {
+          "node": "uv",
+          "port": "out"
+        },
+        "mode": {
+          "param": "mode"
+        },
+        "axis": {
+          "param": "axis"
+        }
+      }
+    },
+    {
+      "id": "colorA",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorA"
+        }
+      }
+    },
+    {
+      "id": "colorB",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorB"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "color.mix@1",
+      "inputs": {
+        "a": {
+          "node": "colorA",
+          "port": "out"
+        },
+        "b": {
+          "node": "colorB",
+          "port": "out"
+        },
+        "t": {
+          "node": "pattern",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "pattern_fromScalar",
+      "op": "mask.fromScalar@1",
+      "inputs": {
+        "source": {
+          "node": "pattern",
+          "port": "out"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "source": {
+        "node": "color",
+        "port": "out"
+      },
+      "encoding": "srgb8.rgb"
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "source": {
+        "node": "pattern_fromScalar",
+        "port": "out"
+      },
+      "encoding": "data8.r"
+    }
+  ],
+  "presentation": {
+    "name": "Gradient",
+    "category": "Patterns",
+    "description": "Built-in CPU recipe; draft preview only."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "u03_technical_marking_grid",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "utility_grid",
+    "revisionSha256": "77944deaf0ca2f628097d8e56b64d0496961f0c51294102ec5f082e05aa36cad"
+  },
+  "tileSizeMm": [
+    200,
+    120
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Technical Marking Grid",
+    "category": "Utility & Markings",
+    "description": "U03 · Normalized engineering grid, editable count and width. Visual appearance only; not engineering simulation."
+  }
+}

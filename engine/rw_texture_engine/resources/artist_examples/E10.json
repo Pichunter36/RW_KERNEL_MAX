@@ -1,0 +1,195 @@
+{
+  "schema": "rw.texture.recipe/0.3",
+  "domain": "texture2d",
+  "id": "lesson_e10",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "circle",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "radiusMm": {
+          "value": 20
+        }
+      }
+    },
+    {
+      "id": "rectangle",
+      "op": "shape2.rectangle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            10,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            25,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "id": "analytic",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "circle",
+          "port": "shape"
+        },
+        "b": {
+          "node": "rectangle",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "raster",
+      "op": "mask.difference@1",
+      "inputs": {
+        "a": {
+          "node": "circle",
+          "port": "mask"
+        },
+        "b": {
+          "node": "rectangle",
+          "port": "mask"
+        }
+      }
+    },
+    {
+      "id": "grid",
+      "op": "pattern.grid@2",
+      "inputs": {
+        "cells": {
+          "value": [
+            8,
+            8
+          ]
+        },
+        "lineFraction": {
+          "value": 0.25
+        }
+      }
+    },
+    {
+      "id": "union",
+      "op": "mask.union@1",
+      "inputs": {
+        "a": {
+          "node": "circle",
+          "port": "mask"
+        },
+        "b": {
+          "node": "grid",
+          "port": "mask"
+        }
+      }
+    },
+    {
+      "id": "intersect",
+      "op": "mask.intersection@1",
+      "inputs": {
+        "a": {
+          "node": "circle",
+          "port": "mask"
+        },
+        "b": {
+          "node": "grid",
+          "port": "mask"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "analyticMask",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "analytic",
+        "port": "shape",
+        "conversion": {
+          "policy": "shapeMask@1"
+        }
+      }
+    },
+    {
+      "id": "rasterMask",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "raster",
+        "port": "out"
+      }
+    },
+    {
+      "id": "unionMask",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "union",
+        "port": "out"
+      }
+    },
+    {
+      "id": "intersection",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "intersect",
+        "port": "out"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Analytic and Raster Difference",
+    "category": "Examples / Foundation",
+    "nodePositions": {
+      "circle": [
+        0,
+        0
+      ],
+      "rectangle": [
+        280,
+        0
+      ],
+      "analytic": [
+        560,
+        0
+      ],
+      "raster": [
+        0,
+        220
+      ],
+      "grid": [
+        280,
+        220
+      ],
+      "union": [
+        560,
+        220
+      ],
+      "intersect": [
+        0,
+        440
+      ]
+    }
+  }
+}

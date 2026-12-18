@@ -1,0 +1,354 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "aero_honeycomb",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_aero_honeycomb",
+    "tile": {
+      "defaultSizeMm": [
+        72,
+        65
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "cellRadiusMm",
+        "type": "U.float",
+        "default": 7.4,
+        "label": "Hex Circumradius",
+        "group": "Dimensions",
+        "min": 1,
+        "max": 30,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "cellPitchMm",
+        "type": "U.vec2",
+        "default": [
+          13.5,
+          11.7
+        ],
+        "label": "Hex Cell Pitch XY",
+        "group": "Layout",
+        "unit": "mm"
+      },
+      {
+        "id": "cellCounts",
+        "type": "U.ivec2",
+        "default": [
+          5,
+          5
+        ],
+        "label": "Cell Counts XY",
+        "group": "Layout"
+      },
+      {
+        "id": "depthMm",
+        "type": "U.float",
+        "default": 2,
+        "label": "Cell Recess",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 5,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "bevelMm",
+        "type": "U.float",
+        "default": 0.4,
+        "label": "Wall Edge Transition",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 2,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "backgroundColor",
+        "type": "U.color3",
+        "default": [
+          0.13,
+          0.14,
+          0.15
+        ],
+        "label": "Background Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "featureColor",
+        "type": "U.color3",
+        "default": [
+          0.55,
+          0.58,
+          0.61
+        ],
+        "label": "Feature Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "roughness",
+        "type": "U.float",
+        "default": 0.42,
+        "label": "Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "metalness",
+        "type": "U.float",
+        "default": 1,
+        "label": "Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "hex",
+        "op": "shape2.polygon@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "radiusMm": {
+            "param": "cellRadiusMm"
+          },
+          "sides": {
+            "value": 6
+          },
+          "rotationDeg": {
+            "value": 30
+          }
+        }
+      },
+      {
+        "id": "cells",
+        "op": "array.staggered@1",
+        "inputs": {
+          "shape": {
+            "node": "hex",
+            "port": "shape"
+          },
+          "arrayCounts": {
+            "param": "cellCounts"
+          },
+          "pitchXYMm": {
+            "param": "cellPitchMm"
+          },
+          "rowShift": {
+            "value": 0.5
+          },
+          "alignment": {
+            "value": "center"
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "cellDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "cells",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "cellProfile",
+        "op": "profile.recess@1",
+        "inputs": {
+          "sdf": {
+            "node": "cellDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "depthMm"
+          },
+          "bevelWidthMm": {
+            "param": "bevelMm"
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "opening",
+        "op": "sdf.mask@1",
+        "inputs": {
+          "sdf": {
+            "node": "cellDistance",
+            "port": "sdf"
+          },
+          "featherMm": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "walls",
+        "op": "mask.invert@1",
+        "inputs": {
+          "mask": {
+            "node": "opening",
+            "port": "mask"
+          }
+        }
+      },
+      {
+        "id": "surfaceColor",
+        "op": "mask.colorize@1",
+        "inputs": {
+          "mask": {
+            "node": "walls",
+            "port": "out"
+          },
+          "background": {
+            "param": "backgroundColor"
+          },
+          "foreground": {
+            "param": "featureColor"
+          }
+        }
+      },
+      {
+        "id": "roughness",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "roughness"
+          }
+        }
+      },
+      {
+        "id": "metalness",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "metalness"
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "cellProfile",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "cellProfile",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": -10
+          },
+          "maxHeightMm": {
+            "value": 10
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "surfaceColor",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "roughness",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metalness",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      },
+      {
+        "id": "featureMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "walls",
+          "port": "out"
+        }
+      },
+      {
+        "id": "openingMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "opening",
+          "port": "mask"
+        }
+      },
+      {
+        "id": "edgeMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "cellProfile",
+          "port": "edge"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

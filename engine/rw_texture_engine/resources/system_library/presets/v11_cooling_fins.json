@@ -1,0 +1,35 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "v11_cooling_fins",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "vent_fins",
+    "revisionSha256": "5dc873816d1a913c9587d5d7cd89aa5c50977809ad4f0964bcb6da4edf3795f9"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "periodMm": [
+      12,
+      12
+    ],
+    "featureSizeMm": [
+      4,
+      4
+    ],
+    "detailHeightMm": 4,
+    "detailColor": [
+      0.48,
+      0.51,
+      0.54
+    ],
+    "detailMetalness": 1
+  },
+  "presentation": {
+    "name": "Cooling Fins",
+    "category": "Ventilation & Cooling",
+    "description": "V11 · Bounded raised parallel cooling ribs, no open holes. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

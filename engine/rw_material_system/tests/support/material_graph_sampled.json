@@ -1,0 +1,722 @@
+{
+  "schema": "rw.material.compilerGraph/1",
+  "definitions": [
+    {
+      "id": "steel",
+      "nodes": [
+        {
+          "id": "colorField",
+          "operation": {
+            "operator": "source.generator@1",
+            "instanceId": "gi_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "outputId": "baseColor",
+            "fieldType": "F.color3"
+          }
+        },
+        {
+          "id": "colorMap",
+          "operation": {
+            "operator": "mapping.metric@1",
+            "repeatMm": [
+              50,
+              100
+            ],
+            "rotationDeg": 0,
+            "offsetU": 0.1,
+            "offsetV": 0,
+            "address": "wrap"
+          }
+        },
+        {
+          "id": "color",
+          "operation": {
+            "operator": "mapping.sample@1",
+            "fieldType": "F.color3"
+          }
+        },
+        {
+          "id": "metal",
+          "operation": {
+            "operator": "value.float@1",
+            "value": 0
+          }
+        },
+        {
+          "id": "rough",
+          "operation": {
+            "operator": "value.parameter@1",
+            "default": {
+              "type": "V.scalar",
+              "value": 0.2
+            }
+          }
+        },
+        {
+          "id": "coat",
+          "operation": {
+            "operator": "value.float@1",
+            "value": 0
+          }
+        },
+        {
+          "id": "normal",
+          "operation": {
+            "operator": "value.normal@1",
+            "value": [
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "id": "emit",
+          "operation": {
+            "operator": "value.color@1",
+            "value": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "bundle",
+          "operation": {
+            "operator": "material.combine@1",
+            "channels": [
+              "baseColor",
+              "metalness",
+              "roughness",
+              "coatWeight",
+              "normal",
+              "emission"
+            ]
+          }
+        },
+        {
+          "id": "out",
+          "operation": {
+            "operator": "material.output@1"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "to": {
+            "node": "color",
+            "port": "field"
+          },
+          "from": {
+            "node": "colorField",
+            "port": "output"
+          }
+        },
+        {
+          "to": {
+            "node": "color",
+            "port": "mapping"
+          },
+          "from": {
+            "node": "colorMap",
+            "port": "mapping"
+          }
+        },
+        {
+          "to": {
+            "node": "out",
+            "port": "material"
+          },
+          "from": {
+            "node": "bundle",
+            "port": "material"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "baseColor"
+          },
+          "from": {
+            "node": "color",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "metalness"
+          },
+          "from": {
+            "node": "metal",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "roughness"
+          },
+          "from": {
+            "node": "rough",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "coatWeight"
+          },
+          "from": {
+            "node": "coat",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "normal"
+          },
+          "from": {
+            "node": "normal",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "emission"
+          },
+          "from": {
+            "node": "emit",
+            "port": "value"
+          }
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "nodes": [
+        {
+          "id": "colorField",
+          "operation": {
+            "operator": "source.generator@1",
+            "instanceId": "gi_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "outputId": "baseColor",
+            "fieldType": "F.color3"
+          }
+        },
+        {
+          "id": "colorMap",
+          "operation": {
+            "operator": "mapping.metric@1",
+            "repeatMm": [
+              200,
+              300
+            ],
+            "rotationDeg": 25,
+            "offsetU": 0.1,
+            "offsetV": 0,
+            "address": "mirror"
+          }
+        },
+        {
+          "id": "color",
+          "operation": {
+            "operator": "mapping.sample@1",
+            "fieldType": "F.color3"
+          }
+        },
+        {
+          "id": "metal",
+          "operation": {
+            "operator": "value.float@1",
+            "value": 0
+          }
+        },
+        {
+          "id": "rough",
+          "operation": {
+            "operator": "value.parameter@1",
+            "default": {
+              "type": "V.scalar",
+              "value": 0.8
+            }
+          }
+        },
+        {
+          "id": "coat",
+          "operation": {
+            "operator": "value.float@1",
+            "value": 0
+          }
+        },
+        {
+          "id": "normal",
+          "operation": {
+            "operator": "value.normal@1",
+            "value": [
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "id": "emit",
+          "operation": {
+            "operator": "value.color@1",
+            "value": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "bundle",
+          "operation": {
+            "operator": "material.combine@1",
+            "channels": [
+              "baseColor",
+              "metalness",
+              "roughness",
+              "coatWeight",
+              "normal",
+              "emission"
+            ]
+          }
+        },
+        {
+          "id": "out",
+          "operation": {
+            "operator": "material.output@1"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "to": {
+            "node": "color",
+            "port": "field"
+          },
+          "from": {
+            "node": "colorField",
+            "port": "output"
+          }
+        },
+        {
+          "to": {
+            "node": "color",
+            "port": "mapping"
+          },
+          "from": {
+            "node": "colorMap",
+            "port": "mapping"
+          }
+        },
+        {
+          "to": {
+            "node": "out",
+            "port": "material"
+          },
+          "from": {
+            "node": "bundle",
+            "port": "material"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "baseColor"
+          },
+          "from": {
+            "node": "color",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "metalness"
+          },
+          "from": {
+            "node": "metal",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "roughness"
+          },
+          "from": {
+            "node": "rough",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "coatWeight"
+          },
+          "from": {
+            "node": "coat",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "normal"
+          },
+          "from": {
+            "node": "normal",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "bundle",
+            "port": "emission"
+          },
+          "from": {
+            "node": "emit",
+            "port": "value"
+          }
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "nodes": [
+        {
+          "id": "a",
+          "operation": {
+            "operator": "source.material@1",
+            "materialId": "user:steel"
+          }
+        },
+        {
+          "id": "b",
+          "operation": {
+            "operator": "source.material@1",
+            "materialId": "user:paint"
+          }
+        },
+        {
+          "id": "maskField",
+          "operation": {
+            "operator": "source.generator@1",
+            "instanceId": "gi_cccccccccccccccccccccccccccccccc",
+            "outputId": "mask",
+            "fieldType": "F.mask"
+          }
+        },
+        {
+          "id": "maskMap",
+          "operation": {
+            "operator": "mapping.metric@1",
+            "repeatMm": [
+              350,
+              500
+            ],
+            "rotationDeg": 0,
+            "offsetU": 0.1,
+            "offsetV": 0,
+            "address": "wrap"
+          }
+        },
+        {
+          "id": "mask",
+          "operation": {
+            "operator": "mapping.sample@1",
+            "fieldType": "F.mask"
+          }
+        },
+        {
+          "id": "blend",
+          "operation": {
+            "operator": "material.blend@1"
+          }
+        },
+        {
+          "id": "second",
+          "operation": {
+            "operator": "material.blend@1"
+          }
+        },
+        {
+          "id": "mix",
+          "operation": {
+            "operator": "value.mask@1",
+            "value": 0.25
+          }
+        },
+        {
+          "id": "split",
+          "operation": {
+            "operator": "material.split@1"
+          }
+        },
+        {
+          "id": "combine",
+          "operation": {
+            "operator": "material.combine@1",
+            "channels": [
+              "baseColor",
+              "metalness",
+              "roughness",
+              "coatWeight",
+              "normal",
+              "emission"
+            ]
+          }
+        },
+        {
+          "id": "factor",
+          "operation": {
+            "operator": "value.float@1",
+            "value": 0.5
+          }
+        },
+        {
+          "id": "detail",
+          "operation": {
+            "operator": "material.combine@1",
+            "channels": [
+              "roughness"
+            ]
+          }
+        },
+        {
+          "id": "overlay",
+          "operation": {
+            "operator": "material.overlay@1",
+            "slotModes": [
+              {
+                "channel": "roughness",
+                "mode": "multiply"
+              }
+            ]
+          }
+        },
+        {
+          "id": "out",
+          "operation": {
+            "operator": "material.output@1"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "to": {
+            "node": "mask",
+            "port": "field"
+          },
+          "from": {
+            "node": "maskField",
+            "port": "output"
+          }
+        },
+        {
+          "to": {
+            "node": "mask",
+            "port": "mapping"
+          },
+          "from": {
+            "node": "maskMap",
+            "port": "mapping"
+          }
+        },
+        {
+          "to": {
+            "node": "blend",
+            "port": "base"
+          },
+          "from": {
+            "node": "a",
+            "port": "material"
+          }
+        },
+        {
+          "to": {
+            "node": "blend",
+            "port": "top"
+          },
+          "from": {
+            "node": "b",
+            "port": "material"
+          }
+        },
+        {
+          "to": {
+            "node": "blend",
+            "port": "mask"
+          },
+          "from": {
+            "node": "mask",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "second",
+            "port": "base"
+          },
+          "from": {
+            "node": "blend",
+            "port": "material"
+          }
+        },
+        {
+          "to": {
+            "node": "second",
+            "port": "top"
+          },
+          "from": {
+            "node": "a",
+            "port": "material"
+          }
+        },
+        {
+          "to": {
+            "node": "second",
+            "port": "mask"
+          },
+          "from": {
+            "node": "mix",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "split",
+            "port": "material"
+          },
+          "from": {
+            "node": "second",
+            "port": "material"
+          }
+        },
+        {
+          "to": {
+            "node": "combine",
+            "port": "baseColor"
+          },
+          "from": {
+            "node": "split",
+            "port": "baseColor"
+          }
+        },
+        {
+          "to": {
+            "node": "combine",
+            "port": "metalness"
+          },
+          "from": {
+            "node": "split",
+            "port": "metalness"
+          }
+        },
+        {
+          "to": {
+            "node": "combine",
+            "port": "roughness"
+          },
+          "from": {
+            "node": "split",
+            "port": "roughness"
+          }
+        },
+        {
+          "to": {
+            "node": "combine",
+            "port": "coatWeight"
+          },
+          "from": {
+            "node": "split",
+            "port": "coatWeight"
+          }
+        },
+        {
+          "to": {
+            "node": "combine",
+            "port": "normal"
+          },
+          "from": {
+            "node": "split",
+            "port": "normal"
+          }
+        },
+        {
+          "to": {
+            "node": "combine",
+            "port": "emission"
+          },
+          "from": {
+            "node": "split",
+            "port": "emission"
+          }
+        },
+        {
+          "to": {
+            "node": "detail",
+            "port": "roughness"
+          },
+          "from": {
+            "node": "factor",
+            "port": "value"
+          }
+        },
+        {
+          "to": {
+            "node": "overlay",
+            "port": "base"
+          },
+          "from": {
+            "node": "combine",
+            "port": "material"
+          }
+        },
+        {
+          "to": {
+            "node": "overlay",
+            "port": "detail"
+          },
+          "from": {
+            "node": "detail",
+            "port": "material"
+          }
+        },
+        {
+          "to": {
+            "node": "out",
+            "port": "material"
+          },
+          "from": {
+            "node": "overlay",
+            "port": "material"
+          }
+        }
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "materialId": "user:steel",
+      "definitionId": "steel",
+      "overrides": []
+    },
+    {
+      "materialId": "user:paint",
+      "definitionId": "paint",
+      "overrides": []
+    },
+    {
+      "materialId": "user:result",
+      "definitionId": "result",
+      "overrides": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "j01_butt_joint",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "joint_recess",
+    "revisionSha256": "dacd2494777f926ae23fa3c8f4d7692c9d817afc3ba8219de8194aef4f6659c0"
+  },
+  "tileSizeMm": [
+    60,
+    20
+  ],
+  "defaults": {
+    "lengthMm": 64,
+    "widthMm": 0.6,
+    "heightMm": 0.25,
+    "bevelMm": 0.2,
+    "featureColor": [
+      0.13,
+      0.14,
+      0.15
+    ]
+  },
+  "presentation": {
+    "name": "Butt Joint",
+    "category": "Joints, Seams & Seals",
+    "description": "J01 · Narrow seam with small recessed gap. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

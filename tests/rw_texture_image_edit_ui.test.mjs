@@ -1,0 +1,51 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {imageEditParameters} from '../ui/image_tools/parameters.js';
+import {resourceToolbar} from '../ui/material_editor/components/resource_toolbar.js';
+import {editorAction} from '../ui/material_editor/command_registry.js';
+test('image edit parameters are typed, bounded and reject invalid inputs',()=>{
+ assert.deepEqual(imageEditParameters('crop',{x:'2',y:'3',width:'64',height:'128'}),{kind:'crop',x:2,y:3,width:64,height:128});
+ assert.deepEqual(imageEditParameters('levels',{black:'0.1',white:'0.9'}),{kind:'levels',black:.1,white:.9});
+ assert.deepEqual(imageEditParameters('normalStrength',{strength:'2'}),{kind:'normalStrength',strength:2});
+ for(const [k,v] of [['resize',{width:0,height:1}],['resize',{width:4097,height:1}],['crop',{x:-1,y:0,width:1,height:1}],['gamma',{gamma:''}],['levels',{black:.8,white:.2}],['normalStrength',{strength:5}]])assert.throws(()=>imageEditParameters(k,v));
+});
+test('resource toolbar keeps core visible, hides inapplicable actions, Delete last',()=>{
+ const oldDoc=globalThis.document,oldObserver=globalThis.MutationObserver;
+ class N{constructor(tag){this.tagName=tag.toUpperCase();this.dataset={};this.children=[];this.hidden=false;this.disabled=false;const c=new Set();this.classList={add:k=>c.add(k),remove:k=>c.delete(k),contains:k=>c.has(k)};Object.defineProperty(this,'className',{set:v=>{for(const k of v.split(' '))c.add(k);}});}append(...nodes){for(const n of nodes){n.remove();n.parent=this;this.children.push(n);}}remove(){if(this.parent){this.parent.children=this.parent.children.filter(x=>x!==this);this.parent=null;}}replaceChildren(...nodes){for(const n of [...this.children])n.remove();this.append(...nodes);}querySelectorAll(tag){return this.children.flatMap(n=>[...(n.tagName===tag.toUpperCase()?[n]:[]),...n.querySelectorAll(tag)]);}querySelector(tag){return this.querySelectorAll(tag)[0];}setAttribute(){}addEventListener(){}removeEventListener(){}insertBefore(n,b){n.remove();n.parent=this;this.children.splice(this.children.indexOf(b),0,n);}}
+ globalThis.document={createElement:t=>new N(t)};globalThis.MutationObserver=class{observe(){}disconnect(){}};
+ try{const host=new N('div'),raw=new N('div');host.append(raw);raw.append(editorAction('texture.replaceSource',()=>{}),editorAction('texture.relink',()=>{},{disabled:true}),editorAction('texture.makeExternal',()=>{}),editorAction('texture.delete',()=>{}));const dispose=resourceToolbar(host,raw,{selected:true});const bar=host.children[1],visible=bar.children.filter(s=>!s.hidden).map(s=>s.children[0].dataset.commandId??s.children[0].title);assert.deepEqual(visible,['Rename · not available for this resource','Move to Folder · not available for this resource','texture.replaceSource','texture.makeExternal','texture.delete']);dispose();}
+ finally{if(oldDoc===undefined)delete globalThis.document;else globalThis.document=oldDoc;if(oldObserver===undefined)delete globalThis.MutationObserver;else globalThis.MutationObserver=oldObserver;}
+});
+
+import {createImageSession,operationDimensions} from '../ui/image_tools/session.js';
+import {dragCrop} from '../ui/image_tools/crop.js';
+import {toolsFor} from '../ui/image_tools/tool_registry.js';
+const imageSource={id:'image',descriptor:{width:1024,height:512,bitDepth:16,channels:3,colorEncoding:'srgb'},workspaceSource:{bundleKey:'a'.repeat(64),output:'image',semantic:'importColor',encoding:'png16.c3'}};
+test('TOOLS local session applies, cancels and undoes without changing pinned input; invalid stack order is rejected',()=>{
+ const s=createImageSession(imageSource,'base_color','rgb');s.begin('crop');s.set({kind:'crop',x:512,y:0,width:512,height:512});assert.deepEqual(s.dimensions(),{width:1024,height:512});s.apply();s.begin('resize');s.set({kind:'resize',width:256,height:256});s.cancel();assert.equal(s.rows.length,1);s.begin('resize');s.set({kind:'resize',width:256,height:256});s.apply();assert.deepEqual(s.dimensions(),{width:256,height:256});assert.throws(()=>s.move(1,-1));assert.equal(s.rows.length,2);assert.equal(s.step('undo'),true);assert.deepEqual(s.dimensions(),{width:512,height:512});assert.equal(s.step('redo'),true);s.edit(1);s.set({kind:'resize',width:128,height:128});s.apply();assert.deepEqual(s.dimensions(),{width:128,height:128});assert.equal(imageSource.descriptor.width,1024);s.toggle(1);assert.deepEqual(s.dimensions(),{width:512,height:512});assert.equal(s.operations().length,1);
+});
+test('crop manipulation clamps to source pixels and respects aspect / symmetric modifiers',()=>{
+ const base={kind:'crop',x:100,y:100,width:200,height:100};assert.deepEqual(dragCrop(base,'move',1000,-1000,512,512),{...base,x:312,y:0});assert.deepEqual(dragCrop(base,'se',20,10,512,512,{square:true}),{...base,width:220,height:110});assert.deepEqual(dragCrop(base,'e',20,0,512,512,{symmetric:true}),{...base,x:80,width:240});assert.equal(dragCrop(base,'nw',1000,1000,512,512).width,1);assert.deepEqual(toolsFor('normal').map(t=>t.id),['crop','resize','rotate','offset','flipX','flipY','normalizeNormal','flipGreen','normalStrength']);
+});
+
+test('Rotate presets and filtered resize use a single typed tool and preserve stack dimensions',()=>{const s=createImageSession(imageSource,'base_color','rgb');s.begin('rotate');s.set({kind:'rotate',degrees:-90});s.apply();assert.deepEqual(s.dimensions(),{width:512,height:1024});s.begin('rotate');s.set({kind:'rotate',degrees:180});s.apply();assert.deepEqual(s.dimensions(),{width:512,height:1024});assert.throws(()=>imageEditParameters('rotate',{degrees:45}));assert.deepEqual(imageEditParameters('resize',{width:64,height:32,method:'filtered'}),{kind:'resize',width:64,height:32,method:'filtered'});s.begin('canvasSize');s.set({kind:'canvasSize',width:256,height:256,anchor:4});s.apply();assert.deepEqual(s.dimensions(),{width:256,height:256});});
+
+import {technicalRecipe,sourceLanes,technicalPng} from '../ui/image_tools/technical_tools.js';
+test('technical tools use exact source receipts and explicit output lanes, seam range',()=>{const a={...imageSource,descriptor:{...imageSource.descriptor,channels:2,colorEncoding:'data'},workspaceSource:{...imageSource.workspaceSource,semantic:'importData'}};assert.deepEqual(sourceLanes(a),[[0,'Gray'],[1,'Alpha']]);const r=technicalRecipe('pack',a,{lanes:[{asset:a,channel:1},{asset:null,constant:.5},{asset:null,constant:0}]});assert.equal(r.lanes[0].key,a.workspaceSource.bundleKey);assert.equal(r.lanes[1].constant,.5);assert.equal(r.lanes[1].key,null);assert.throws(()=>technicalRecipe('heightNormal',a,{channel:0,strength:100}));assert.throws(()=>technicalPng(new Uint8Array(33)));const s=createImageSession(a,'specular_roughness','r');s.begin('seamBlend');s.set({kind:'seamBlend',radius:256});s.apply();assert.equal(s.rows.length,1);s.begin('crop');s.set({kind:'crop',x:0,y:0,width:16,height:16});s.apply();assert.throws(()=>s.move(1,-1));});
+
+import {reopenImageSession} from '../ui/image_tools/session.js';
+import {angleDelta} from '../ui/image_tools/authoring_gizmos.js';
+test('advanced authoring keeps exact base and target separate; free rotation, curve and normal combination are typed',()=>{
+ const target={...imageSource,descriptor:{...imageSource.descriptor,width:512},workspaceSource:{...imageSource.workspaceSource,bundleKey:'b'.repeat(64)}};
+ const info={editParent:imageSource,editRecipe:{schema:'rw.texture.imageEdit/2',parentKey:imageSource.workspaceSource.bundleKey,parentOutput:'image',input:'base_color',channels:'rgb',operations:[{kind:'crop',x:0,y:0,width:512,height:512}]}};
+ const s=reopenImageSession(target,info);assert.equal(s.target.workspaceSource.bundleKey,target.workspaceSource.bundleKey);assert.equal(s.source.workspaceSource.bundleKey,imageSource.workspaceSource.bundleKey);assert.deepEqual(s.dimensions(),{width:512,height:512});s.begin('rotate');s.switchRotation('rotateAngle');s.set({kind:'rotateAngle',angle:23.5,method:'filtered'});s.apply();assert.deepEqual(s.dimensions(),{width:512,height:512});assert.equal(angleDelta(0,0,Math.PI/3,true),60);assert.equal(angleDelta(170,0,Math.PI/6),-160);assert.throws(()=>imageEditParameters('rotateAngle',{angle:181,method:'nearest'}));s.begin('curves');s.set({kind:'curves',y0:0,y1:.1,y2:.4,y3:.8,y4:1});s.apply();assert.equal(s.operations().length,3);assert.throws(()=>reopenImageSession(target,{...info,editParent:target}));const n={...imageSource,descriptor:{...imageSource.descriptor,colorEncoding:'data'},workspaceSource:{...imageSource.workspaceSource,semantic:'importData'}};const other={...n,id:'normal2',workspaceSource:{...n.workspaceSource,bundleKey:'c'.repeat(64)}};const recipe=technicalRecipe('combineNormals',n,{detail:other});assert.equal(recipe.lanes.length,2);assert.equal(recipe.lanes[1].key,other.workspaceSource.bundleKey);assert.throws(()=>technicalRecipe('combineNormals',n,{detail:n}));
+});
+
+import {canEditImage,canReplaceImage,sourceInterpretation} from '../ui/image_tools/session.js';
+import {previewExtent} from '../ui/image_tools/preview.js';
+test('saved output authoring is exact and derived-only; preview size is independent of operation coordinates',()=>{
+ const p={...imageSource,descriptor:{...imageSource.descriptor,bitDepth:8,colorEncoding:'data'},workspaceSource:{...imageSource.workspaceSource,output:'normal',semantic:'normalTS',encoding:'normal8.rgb'}};
+ assert.equal(canEditImage(p),true);assert.deepEqual(sourceInterpretation(p),{input:'geometry_normal',channels:'rgb'});const s=createImageSession(p,'geometry_normal','rgb');assert.equal(canReplaceImage(s),false);assert.equal(canReplaceImage(createImageSession(imageSource,'base_color','rgb'),true),false);assert.equal(canReplaceImage(createImageSession(imageSource,'base_color','rgb'),false),true);
+ const d={...imageSource.descriptor,width:4096,height:2048},ops=[{kind:'crop',x:1024,y:0,width:3072,height:2048},{kind:'rotate',degrees:90}];assert.deepEqual(operationDimensions(d,ops),{width:2048,height:3072});assert.deepEqual(previewExtent(d,ops,1024),{width:682,height:1024});assert.deepEqual(previewExtent(d,ops),{width:2048,height:3072});
+ const scalar={...imageSource,descriptor:{...imageSource.descriptor,colorEncoding:'data'},workspaceSource:{...imageSource.workspaceSource,semantic:'importData'}};assert.deepEqual(sourceInterpretation(scalar),{input:'specular_roughness',channels:'r'});
+});

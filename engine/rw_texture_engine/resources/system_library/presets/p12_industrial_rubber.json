@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p12_industrial_rubber",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "polymer_finish",
+    "revisionSha256": "2ba0af9eb5b66215bcb12fa663f60a010fb7dfc7fef4f07a12e722a648ab42e3"
+  },
+  "tileSizeMm": [
+    16,
+    16
+  ],
+  "defaults": {
+    "microMode": "elastomer",
+    "periodMm": [
+      1,
+      1
+    ],
+    "axis": "u",
+    "reliefMm": 0.035,
+    "colorLow": [
+      0.018,
+      0.02,
+      0.022
+    ],
+    "colorHigh": [
+      0.04,
+      0.044,
+      0.048
+    ],
+    "roughLow": 0.73,
+    "roughHigh": 0.9,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Industrial Rubber",
+    "category": "Composites & Polymers",
+    "description": "P12 · Coarse matte rubber surface, no mechanical material model. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

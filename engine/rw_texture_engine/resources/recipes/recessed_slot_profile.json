@@ -1,0 +1,218 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "recessed_slot_profile",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "depth",
+      "type": "U.float",
+      "default": 2,
+      "label": "Height / Depth",
+      "min": 0.1,
+      "max": 4,
+      "unit": "mm",
+      "group": "Profile"
+    },
+    {
+      "id": "bevel",
+      "type": "U.float",
+      "default": 3,
+      "label": "Bevel Width",
+      "min": 0.5,
+      "max": 8,
+      "unit": "mm",
+      "group": "Profile"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "shape",
+      "op": "shape2.slot@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "lengthMm": {
+          "value": 60
+        },
+        "widthMm": {
+          "value": 18
+        },
+        "rotationDeg": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "distance",
+      "op": "shape2.distance@1",
+      "inputs": {
+        "shape": {
+          "node": "shape",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "op": "profile.recess@1",
+      "inputs": {
+        "sdf": {
+          "node": "distance",
+          "port": "sdf"
+        },
+        "heightMm": {
+          "param": "depth"
+        },
+        "bevelWidthMm": {
+          "param": "bevel"
+        },
+        "profileMode": {
+          "value": "smooth"
+        },
+        "allowApproximate": {
+          "value": false
+        }
+      }
+    },
+    {
+      "id": "normal",
+      "op": "height.normal@1",
+      "inputs": {
+        "height": {
+          "node": "profile",
+          "port": "height"
+        }
+      }
+    },
+    {
+      "id": "encode",
+      "op": "height.encode@1",
+      "inputs": {
+        "height": {
+          "node": "profile",
+          "port": "height"
+        },
+        "minHeightMm": {
+          "value": -4
+        },
+        "maxHeightMm": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "profile",
+          "port": "feature"
+        },
+        "background": {
+          "value": [
+            0.08,
+            0.08,
+            0.08
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.025,
+            0.025,
+            0.025
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "normalTS",
+      "semantic": "normalTS",
+      "encoding": "normal8.rgb",
+      "source": {
+        "node": "normal",
+        "port": "out"
+      }
+    },
+    {
+      "id": "height",
+      "semantic": "height",
+      "encoding": "data16.r",
+      "source": {
+        "node": "encode",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "profile",
+        "port": "feature"
+      }
+    },
+    {
+      "id": "edge",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "profile",
+        "port": "edge"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Recessed Slot Profile",
+    "description": "Metric signed height, matched physical normal, feature and edge masks; fixed encoded range [-4,0] mm. Center-sampled masks.",
+    "category": "Hard-Surface Components",
+    "nodePositions": {
+      "shape": [
+        0,
+        0
+      ],
+      "distance": [
+        220,
+        0
+      ],
+      "profile": [
+        440,
+        0
+      ],
+      "normal": [
+        0,
+        180
+      ],
+      "encode": [
+        220,
+        180
+      ],
+      "color": [
+        440,
+        180
+      ]
+    }
+  }
+}

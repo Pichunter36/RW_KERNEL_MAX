@@ -1,0 +1,26 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k03_button_head",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_socket",
+    "revisionSha256": "e9399946b1bb0e739bdbe57f5ab775dc6be2bb536ec770007c0e48e911926c6b"
+  },
+  "tileSizeMm": [
+    24,
+    24
+  ],
+  "defaults": {
+    "radiusMm": 6.5,
+    "heightMm": 1.4,
+    "bevelMm": 5,
+    "profileMode": "round",
+    "driveRadiusMm": 2.1,
+    "driveDepthMm": 0.65
+  },
+  "presentation": {
+    "name": "Button Head",
+    "category": "Fasteners",
+    "description": "K03 · Low rounded crown with hex drive. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

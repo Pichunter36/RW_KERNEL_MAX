@@ -1,0 +1,33 @@
+import {readFileSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {runPortableCppQa} from './portable_cpp_qa.mjs';
+import assert from 'node:assert/strict';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),read=p=>readFileSync(resolve(root,p),'utf8');
+runPortableCppQa({root,source:resolve(root,'tests/native/rw_artifact_ffi_portable.cpp'),label:'TX.5B.1 private x64 FFI admission'});
+const base='engine/rw_kernel_gpu/',r=read(base+'src/compiled_texture_ffi.rs'),n=read(base+'contracts/texture/rw_artifact_ffi_v1.h');
+assert(r.includes('size_of::<ArtifactFfiRequest>()==96')&&n.includes('sizeof(Request)==96'));
+assert(r.includes('size_of::<ArtifactFfiReceipt>()==248')&&n.includes('sizeof(Receipt)==248'));
+assert(r.includes('self.call)(self.session,&req,&mut out)')&&r.includes('payload:stage.payload().as_ptr()'));
+const raster=base+'backends/d3d12_raster/',cpp=read(raster+'raster_d3d12.cpp'),abi=read(raster+'rw_raster_backend_abi.h');
+assert(abi.includes('RW_RASTER_ABI_V1 0x00080001u')&&abi.includes('rw_gpu_raster_artifact_upload_v1'));
+const method=cpp.slice(cpp.indexOf('void artifact_upload_proof('),cpp.indexOf('// Same-frame readback only'));
+assert(method.includes('frame_sequence!=0||staged_temporal||staged_dlaa_camera||rr_recording_started'));
+assert(method.includes('begin();')&&method.includes('record_artifact_upload(device.Get(),list.Get()')&&method.includes('submit();'));
+assert(method.indexOf('submit();')<method.indexOf('out.completed_fence=completed_fence;'));
+assert(method.includes('!recording_transaction.in_flight()&&SUCCEEDED(discard_abandoned_recording())'));
+assert(!method.includes('CreateDevice')&&!method.includes('CreateCommandQueue')&&!method.includes('ExecuteCommandLists'));
+const entry=cpp.slice(cpp.indexOf('RW_RASTER_API int32_t rw_gpu_raster_artifact_upload_v1'),cpp.indexOf('RW_RASTER_API int32_t rw_gpu_raster_unified_rt_probe_v1'));
+assert(entry.includes('get_session(id)')&&entry.includes('lock(session->mutex)')&&entry.includes('session->artifact_upload_proof'));
+assert.equal((read(raster+'build_raster.bat').match(/d3dcompiler\.lib bcrypt\.lib/g)||[]).length,2);
+assert(read(raster+'typed_texture/run_artifact_ffi_qa.ps1').includes('tx5b_compiler_cas_hit_native_ffi'));
+console.log('[PASS] TX.5B.1 borrowed FFI / existing session / fenced receipt / no renderer reroute');
+
+// HF1: bootstrap must precede both native build and Cargo, with fail-closed x64 admission.
+const qa=read(raster+'typed_texture/run_artifact_ffi_qa.ps1'),boot=read(raster+'typed_texture/run_artifact_ffi_qa_x64.bat');
+for(const needle of ['vswhere.exe','Microsoft.VisualStudio.Component.VC.Tools.x86.x64','vcvars64.bat','run_artifact_ffi_qa_x64.bat','RW_TX5B_QA_RASTER_DLL = $oldDll']) assert(qa.includes(needle));
+assert(qa.indexOf('run_artifact_ffi_qa_x64.bat')<qa.indexOf('build_raster.bat'));
+assert(qa.indexOf('run_artifact_ffi_qa_x64.bat')<qa.indexOf('& cargo test'));
+assert(boot.indexOf('call "%RW_TX5B_QA_VCVARS64%"')<boot.indexOf('powershell.exe'));
+for(const needle of ['VSCMD_ARG_TGT_ARCH','where cl.exe','where link.exe','-RasterDll "%RW_TX5B_QA_RASTER_DLL%"','exit /b %errorlevel%']) assert(boot.includes(needle));
+console.log('[PASS] HF1 x64 MSVC bootstrap source guard (Windows execution not covered)');

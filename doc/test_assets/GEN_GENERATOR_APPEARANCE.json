@@ -1,0 +1,166 @@
+{
+  "contract": "rw.kernel.max.appearance/1.0",
+  "userMaterials": [
+    {
+      "id": "user:mx8o9m8m-lxvu10",
+      "name": "Polished Steel",
+      "category": "Custom",
+      "color": "#d0d5da",
+      "metallic": 1,
+      "roughness": 0.12,
+      "clearcoat": 0
+    }
+  ],
+  "assignments": [
+    {
+      "objectId": "body",
+      "materialId": "user:mx8o9m8m-lxvu10"
+    }
+  ],
+  "lighting": {
+    "mode": "STUDIO_HDRI",
+    "preset": "Studio",
+    "exposure": 1,
+    "ambient": 0.38,
+    "key": 2.2,
+    "fill": 0.95,
+    "rim": 1.35,
+    "keySize": 1,
+    "fillSize": 1,
+    "rimSize": 1,
+    "studioLightDetails": [
+      {
+        "colorLinear": [
+          1,
+          0.96,
+          0.91
+        ],
+        "widthScale": 1,
+        "heightScale": 1
+      },
+      {
+        "colorLinear": [
+          0.76,
+          0.84,
+          1
+        ],
+        "widthScale": 1,
+        "heightScale": 1
+      },
+      {
+        "colorLinear": [
+          1,
+          1,
+          1
+        ],
+        "widthScale": 1,
+        "heightScale": 1
+      }
+    ],
+    "studioLightPoses": [
+      {
+        "offsetR": [
+          0,
+          0,
+          0
+        ],
+        "rotationDegXYZ": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "offsetR": [
+          0,
+          0,
+          0
+        ],
+        "rotationDegXYZ": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "offsetR": [
+          0,
+          0,
+          0
+        ],
+        "rotationDegXYZ": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "userStudioLights": [],
+    "userStudioNextOrdinal": 1,
+    "studioRigMode": "CAMERA_FOLLOW",
+    "studioRigAzimuthDeg": 0,
+    "environment": 0.9,
+    "environmentRotationDeg": 0,
+    "environmentAssetId": "",
+    "ao": 0.38,
+    "aoRadius": 18,
+    "shadows": true,
+    "softShadows": true,
+    "pathTracing": false,
+    "background": "#17191c",
+    "clay": false
+  },
+  "generatorSources": {
+    "schema": "rw.scene.generatorSources/1",
+    "instances": [
+      {
+        "id": "gi_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Panel",
+        "definition": {
+          "kind": "system",
+          "id": "checker",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "overrides": {},
+        "seed": 3,
+        "tileSizeMm": [
+          100,
+          200
+        ],
+        "width": 128,
+        "height": 256
+      }
+    ],
+    "connections": [
+      {
+        "instanceId": "gi_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "outputId": "color",
+        "materialId": "user:mx8o9m8m-lxvu10",
+        "input": "base_color",
+        "channels": "rgb"
+      }
+    ]
+  },
+  "graphPresentation": {
+    "schema": "rw.scene.materialGraphPresentation/3",
+    "positions": [
+      {
+        "key": "generator/gi_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "position": [
+          20,
+          40
+        ]
+      },
+      {
+        "key": "material/user:mx8o9m8m-lxvu10",
+        "position": [
+          340,
+          40
+        ]
+      }
+    ],
+    "annotations": [],
+    "routes": [],
+    "portModes": []
+  }
+}

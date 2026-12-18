@@ -1,0 +1,18 @@
+body.rw-detached-material{display:grid;grid-template-rows:minmax(0,1fr) 24px;background:var(--rw-bg);height:100dvh;overflow:hidden}
+#material-root{display:flex;min-height:0;min-width:0;overflow:hidden}
+#material-root .rw-material-workspace{flex:1;min-height:0;border:0}
+#material-root .rw-dock-resize{display:none}
+#material-root .rw-material-categories{flex-wrap:wrap;overflow:visible;white-space:normal;padding:4px;gap:1px}
+#material-root .rw-material-categories button{font-size:10px;padding:4px 6px}
+#material-root .rw-material-property-fields{padding:8px 10px}
+#material-root .rw-app-slider{min-height:27px}
+.mat-window-status{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:0 10px;font-size:10px;color:var(--rw-dim);border-top:1px solid var(--rw-line);background:var(--rw-panel);overflow:hidden}
+#mat-status{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+#mat-status[data-error="true"]{color:var(--rw-error)}
+.rw-texture-draft-row{display:flex;align-items:center;gap:6px;min-height:38px;border-bottom:1px solid var(--rw-line)}
+.rw-texture-draft-row img{width:36px;height:36px;object-fit:contain;background:var(--rw-raised);border:1px solid var(--rw-line)}
+.rw-texture-draft-row small{flex:1;min-width:0;overflow-wrap:anywhere;font-size:10px}
+.rw-texture-input-buttons{display:flex;flex-wrap:wrap;gap:3px}
+.rw-texture-evaluated{display:flex;gap:6px;align-items:center;padding:4px;border:1px solid var(--rw-line)}
+.rw-texture-evaluated canvas{width:72px;height:72px;flex:0 0 auto;object-fit:contain}
+.rw-texture-evaluated small{font-size:10px;min-width:0;overflow-wrap:anywhere}

@@ -1,0 +1,161 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "sdf_chamfer_connector",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "blend",
+      "type": "U.float",
+      "default": 5,
+      "label": "Blend Width",
+      "min": 0,
+      "max": 12,
+      "unit": "mm",
+      "group": "Geometry"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "body",
+      "op": "shape2.rectangle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            -12,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            36,
+            38
+          ]
+        }
+      }
+    },
+    {
+      "id": "tab",
+      "op": "shape2.rectangle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            18,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            32,
+            18
+          ]
+        }
+      }
+    },
+    {
+      "id": "join",
+      "op": "shape2.chamferUnion@1",
+      "inputs": {
+        "a": {
+          "node": "body",
+          "port": "shape"
+        },
+        "b": {
+          "node": "tab",
+          "port": "shape"
+        },
+        "blendMm": {
+          "param": "blend"
+        }
+      }
+    },
+    {
+      "id": "mask",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "join",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "mask",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "mask",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "SDF Chamfer Connector",
+    "description": "Chamfered junction of two rectangles. Blend width is not a CAD chamfer guarantee.",
+    "category": "Fundamentals",
+    "nodePositions": {
+      "body": [
+        0,
+        0
+      ],
+      "tab": [
+        220,
+        0
+      ],
+      "join": [
+        440,
+        0
+      ],
+      "mask": [
+        660,
+        0
+      ],
+      "color": [
+        0,
+        180
+      ]
+    }
+  }
+}

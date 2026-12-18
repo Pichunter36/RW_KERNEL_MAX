@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a12_honeycomb_core_surface",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "aero_honeycomb",
+    "revisionSha256": "6942ef32ed3633367c5e9d67fb3a80ac193d4a7b1eae73157d01fef6cc09dc95"
+  },
+  "tileSizeMm": [
+    72,
+    65
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Honeycomb Core Surface",
+    "category": "Aviation Surfaces",
+    "description": "A12 · Finite staggered hexagonal cell recesses; projected open-cell structure. Visual appearance only; not engineering simulation."
+  }
+}

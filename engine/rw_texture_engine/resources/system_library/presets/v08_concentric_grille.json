@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "v08_concentric_grille",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "vent_concentric",
+    "revisionSha256": "7225dc1dc590270493a9a1fd09e16f6a6bbb308b40dd45d15ac1c3643a7eb791"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Concentric Grille",
+    "category": "Ventilation & Cooling",
+    "description": "V08 · Three concentric annular openings. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

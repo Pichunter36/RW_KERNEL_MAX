@@ -1,0 +1,233 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "brick.wall",
+  "tile": {
+    "defaultSizeMm": [
+      600,
+      600
+    ],
+    "boundary": "wrap"
+  },
+  "parameters": [
+    {
+      "id": "columns",
+      "type": "U.int",
+      "default": 3,
+      "min": 1,
+      "max": 24
+    },
+    {
+      "id": "rows",
+      "type": "U.int",
+      "default": 8,
+      "min": 2,
+      "max": 48,
+      "step": 2
+    },
+    {
+      "id": "mortar",
+      "type": "U.float",
+      "default": 0.045,
+      "min": 0.01,
+      "max": 0.2,
+      "unit": "ratio"
+    },
+    {
+      "id": "brickColor",
+      "type": "U.color3",
+      "default": [
+        0.38,
+        0.15,
+        0.07
+      ]
+    },
+    {
+      "id": "reliefMm",
+      "type": "U.float",
+      "default": 2.0,
+      "min": 0,
+      "max": 20,
+      "unit": "mm"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "uv",
+      "op": "coord.uv@1",
+      "inputs": {}
+    },
+    {
+      "id": "brick",
+      "op": "pattern.brick@2",
+      "inputs": {
+        "uv": {
+          "node": "uv",
+          "port": "out"
+        },
+        "columns": {
+          "param": "columns"
+        },
+        "rows": {
+          "param": "rows"
+        },
+        "mortar": {
+          "param": "mortar"
+        },
+        "stagger": {
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "brickRgb",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "brickColor"
+        }
+      }
+    },
+    {
+      "id": "mortarRgb",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "value": [
+            0.18,
+            0.17,
+            0.15
+          ]
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "color.mix@1",
+      "inputs": {
+        "a": {
+          "node": "mortarRgb",
+          "port": "out"
+        },
+        "b": {
+          "node": "brickRgb",
+          "port": "out"
+        },
+        "t": {
+          "node": "brick_toScalar",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "roughMortar",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "value": 0.85
+        }
+      }
+    },
+    {
+      "id": "roughBrick",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "value": 0.65
+        }
+      }
+    },
+    {
+      "id": "rough",
+      "op": "math.mix@1",
+      "inputs": {
+        "a": {
+          "node": "roughMortar",
+          "port": "out"
+        },
+        "b": {
+          "node": "roughBrick",
+          "port": "out"
+        },
+        "t": {
+          "node": "brick_toScalar",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "normal",
+      "op": "normal.fromHeight@1",
+      "inputs": {
+        "height": {
+          "node": "brick_toScalar",
+          "port": "out"
+        },
+        "amplitudeMm": {
+          "param": "reliefMm"
+        },
+        "boundary": {
+          "value": "wrap"
+        }
+      }
+    },
+    {
+      "id": "brick_toScalar",
+      "op": "mask.toScalar@1",
+      "inputs": {
+        "mask": {
+          "node": "brick",
+          "port": "mask"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "source": {
+        "node": "color",
+        "port": "out"
+      },
+      "encoding": "srgb8.rgb"
+    },
+    {
+      "id": "roughness",
+      "semantic": "roughness",
+      "source": {
+        "node": "rough",
+        "port": "out"
+      },
+      "encoding": "data8.r"
+    },
+    {
+      "id": "height",
+      "semantic": "height",
+      "source": {
+        "node": "brick_toScalar",
+        "port": "out"
+      },
+      "encoding": "data16.r"
+    },
+    {
+      "id": "normal",
+      "semantic": "normalTS",
+      "source": {
+        "node": "normal",
+        "port": "out"
+      },
+      "encoding": "normal8.rgb"
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "source": {
+        "node": "brick",
+        "port": "mask"
+      },
+      "encoding": "data8.r"
+    }
+  ]
+}

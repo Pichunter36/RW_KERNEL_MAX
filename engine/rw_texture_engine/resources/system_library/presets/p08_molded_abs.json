@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p08_molded_abs",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "polymer_finish",
+    "revisionSha256": "2ba0af9eb5b66215bcb12fa663f60a010fb7dfc7fef4f07a12e722a648ab42e3"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "molded",
+    "periodMm": [
+      0.25,
+      0.25
+    ],
+    "axis": "u",
+    "reliefMm": 0.009,
+    "colorLow": [
+      0.055,
+      0.06,
+      0.065
+    ],
+    "colorHigh": [
+      0.075,
+      0.08,
+      0.085
+    ],
+    "roughLow": 0.42,
+    "roughHigh": 0.56,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Molded ABS",
+    "category": "Composites & Polymers",
+    "description": "P08 · Subtle molded enclosure grain. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

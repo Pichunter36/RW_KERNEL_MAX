@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m11_cast_iron",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_granular",
+    "revisionSha256": "04c30136c68148035d59748210f13e9e81d229f3b55f0e96716c3b26785abc0c"
+  },
+  "tileSizeMm": [
+    16,
+    16
+  ],
+  "defaults": {
+    "microMode": "cast",
+    "periodMm": [
+      1,
+      1
+    ],
+    "axis": "u",
+    "reliefMm": 0.06,
+    "colorLow": [
+      0.13,
+      0.14,
+      0.15
+    ],
+    "colorHigh": [
+      0.28,
+      0.29,
+      0.3
+    ],
+    "roughLow": 0.64,
+    "roughHigh": 0.82,
+    "metalness": 1
+  },
+  "presentation": {
+    "name": "Cast Iron",
+    "category": "Metals & Machining",
+    "description": "M11 · Coarse dark cast texture. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

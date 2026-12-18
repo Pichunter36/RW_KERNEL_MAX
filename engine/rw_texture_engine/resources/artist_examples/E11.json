@@ -1,0 +1,156 @@
+{
+  "schema": "rw.texture.recipe/0.3",
+  "domain": "texture2d",
+  "id": "lesson_e11",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "gradient",
+      "op": "pattern.gradient@1",
+      "inputs": {
+        "mode": {
+          "value": "linear"
+        },
+        "axis": {
+          "value": "u"
+        }
+      }
+    },
+    {
+      "id": "ramp",
+      "op": "color.ramp@1",
+      "inputs": {
+        "x": {
+          "node": "gradient",
+          "port": "out"
+        },
+        "stops": {
+          "value": [
+            {
+              "position": 0,
+              "color": [
+                0.03,
+                0.03,
+                0.03
+              ]
+            },
+            {
+              "position": 0.5,
+              "color": [
+                0.7,
+                0.45,
+                0.04
+              ]
+            },
+            {
+              "position": 1,
+              "color": [
+                0.85,
+                0.85,
+                0.85
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stripe",
+      "op": "pattern.stripe@2",
+      "inputs": {
+        "count": {
+          "value": 8
+        },
+        "duty": {
+          "value": 0.5
+        },
+        "axis": {
+          "value": "u"
+        }
+      }
+    },
+    {
+      "id": "stripeRamp",
+      "op": "color.ramp@1",
+      "inputs": {
+        "x": {
+          "node": "stripe",
+          "port": "mask",
+          "conversion": {
+            "policy": "maskValue@1"
+          }
+        },
+        "stops": {
+          "value": [
+            {
+              "position": 0,
+              "color": [
+                0.03,
+                0.03,
+                0.03
+              ]
+            },
+            {
+              "position": 1,
+              "color": [
+                0.7,
+                0.45,
+                0.04
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "color",
+      "semantic": "color",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "ramp",
+        "port": "out"
+      }
+    },
+    {
+      "id": "stripeColor",
+      "semantic": "color",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "stripeRamp",
+        "port": "out"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Color Ramp",
+    "category": "Examples / Foundation",
+    "nodePositions": {
+      "gradient": [
+        0,
+        0
+      ],
+      "ramp": [
+        280,
+        0
+      ],
+      "stripe": [
+        560,
+        0
+      ],
+      "stripeRamp": [
+        0,
+        220
+      ]
+    }
+  }
+}

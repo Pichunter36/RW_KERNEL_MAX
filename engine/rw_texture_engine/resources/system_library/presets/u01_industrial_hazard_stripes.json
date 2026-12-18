@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "u01_industrial_hazard_stripes",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "utility_stripe",
+    "revisionSha256": "9a9343ec85cf8ae53c45f3aa5b6e7ef5068421877adc0ad50fb50a174571d156"
+  },
+  "tileSizeMm": [
+    200,
+    120
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Industrial Hazard Stripes",
+    "category": "Utility & Markings",
+    "description": "U01 · Diagonal visual warning stripe pattern, not a compliance sign. Visual appearance only; not engineering simulation."
+  }
+}

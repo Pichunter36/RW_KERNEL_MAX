@@ -1,0 +1,24 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a08_quick_release_access_hatch",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_release",
+    "revisionSha256": "910f0e03ca384bb606a4ad5fb9c3e85eda484b9ce5b868230fe23434d5849436"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelHeightMm": 0.2,
+    "headHeightMm": 0.15,
+    "driveDepthMm": 0.2,
+    "panelCornerRadiusMm": 14
+  },
+  "presentation": {
+    "name": "Quick Release Access Hatch",
+    "category": "Aviation Surfaces",
+    "description": "A08 · Shallow slotted quarter-turn fasteners. Visual appearance only; not engineering simulation."
+  }
+}

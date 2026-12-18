@@ -1,0 +1,162 @@
+{
+  "contract": "RW_HANDLE_H1_PRE_SWEEP_0.1",
+  "status": "AUTHORING_FIXTURE_ONLY__S1_SWEEP_NOT_IMPLEMENTED",
+  "description": "Door handle path and circle profile (pre-sweep), standalone typed U/V and Bend Radius/Diameter bindings. Not a complete Construction Graph.",
+  "graphParameters": [
+    {
+      "uid": "gp_handle_w",
+      "label": "Width",
+      "valueType": "length",
+      "defaultValue": 120,
+      "portUid": "port_w"
+    },
+    {
+      "uid": "gp_handle_h",
+      "label": "Height",
+      "valueType": "length",
+      "defaultValue": 45,
+      "portUid": "port_h"
+    },
+    {
+      "uid": "gp_handle_r",
+      "label": "Bend Radius",
+      "valueType": "length",
+      "defaultValue": 12,
+      "portUid": "port_r"
+    },
+    {
+      "uid": "gp_handle_d",
+      "label": "Diameter",
+      "valueType": "length",
+      "defaultValue": 14,
+      "portUid": "port_d"
+    }
+  ],
+  "path2d": {
+    "contract": "RW_KERNEL_PATH2D_1.0",
+    "pathUid": "door_handle_0001",
+    "units": "mm",
+    "coordinateFrame": "LOCAL_UV",
+    "closed": false,
+    "points": [
+      {
+        "pointUid": "p1",
+        "u": {
+          "op": "mul",
+          "args": [
+            {
+              "input": "port_w"
+            },
+            {
+              "const": -0.5,
+              "type": "scalar"
+            }
+          ]
+        },
+        "v": 0,
+        "treatment": {
+          "kind": "sharp"
+        }
+      },
+      {
+        "pointUid": "p2",
+        "u": {
+          "op": "mul",
+          "args": [
+            {
+              "input": "port_w"
+            },
+            {
+              "const": -0.5,
+              "type": "scalar"
+            }
+          ]
+        },
+        "v": {
+          "input": "port_h"
+        },
+        "treatment": {
+          "kind": "fillet",
+          "radiusMm": {
+            "input": "port_r"
+          }
+        }
+      },
+      {
+        "pointUid": "p3",
+        "u": {
+          "op": "mul",
+          "args": [
+            {
+              "input": "port_w"
+            },
+            {
+              "const": 0.5,
+              "type": "scalar"
+            }
+          ]
+        },
+        "v": {
+          "input": "port_h"
+        },
+        "treatment": {
+          "kind": "fillet",
+          "radiusMm": {
+            "input": "port_r"
+          }
+        }
+      },
+      {
+        "pointUid": "p4",
+        "u": {
+          "op": "mul",
+          "args": [
+            {
+              "input": "port_w"
+            },
+            {
+              "const": 0.5,
+              "type": "scalar"
+            }
+          ]
+        },
+        "v": 0,
+        "treatment": {
+          "kind": "sharp"
+        }
+      }
+    ]
+  },
+  "profile2d": {
+    "contract": "RW_KERNEL_PROFILE2D_2.0",
+    "profileUid": "handle_circle_0001",
+    "units": "mm",
+    "coordinateFrame": "LOCAL_UV",
+    "elements": [
+      {
+        "elementUid": "circle_add",
+        "loopUid": "circle_loop",
+        "operation": "ADD",
+        "points": [],
+        "shape": {
+          "shapeUid": "circle_shape",
+          "kind": "circle",
+          "centerU": 0,
+          "centerV": 0,
+          "radius": {
+            "op": "div",
+            "args": [
+              {
+                "input": "port_d"
+              },
+              {
+                "const": 2,
+                "type": "scalar"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "sdf_panel_frame",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      80
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "offset",
+      "type": "U.float",
+      "default": 2,
+      "label": "Offset",
+      "min": -8,
+      "max": 8,
+      "unit": "mm",
+      "group": "Geometry"
+    },
+    {
+      "id": "width",
+      "type": "U.float",
+      "default": 4,
+      "label": "Frame Width",
+      "min": 0.5,
+      "max": 12,
+      "unit": "mm",
+      "group": "Geometry"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.roundedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            72,
+            48
+          ]
+        },
+        "cornerRadiusMm": {
+          "value": 8
+        }
+      }
+    },
+    {
+      "id": "offset",
+      "op": "shape2.offset@1",
+      "inputs": {
+        "shape": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "offsetMm": {
+          "param": "offset"
+        }
+      }
+    },
+    {
+      "id": "frame",
+      "op": "shape2.outline@1",
+      "inputs": {
+        "shape": {
+          "node": "offset",
+          "port": "shape"
+        },
+        "widthMm": {
+          "param": "width"
+        }
+      }
+    },
+    {
+      "id": "coverage",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "frame",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "coverage",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "coverage",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "SDF Panel Frame",
+    "description": "Rounded panel, signed contour offset and centered outline. Width is measured across the full band.",
+    "category": "Fundamentals",
+    "nodePositions": {
+      "panel": [
+        0,
+        80
+      ],
+      "offset": [
+        220,
+        80
+      ],
+      "frame": [
+        440,
+        80
+      ],
+      "coverage": [
+        660,
+        80
+      ],
+      "color": [
+        880,
+        80
+      ]
+    }
+  }
+}

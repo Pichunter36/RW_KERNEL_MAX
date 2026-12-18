@@ -1,0 +1,16 @@
+[package]
+name = "rw_texture_compiler"
+version = "0.1.0-alpha.1"
+edition = "2021"
+license = "LicenseRef-Renderworks-Internal"
+
+[dependencies]
+rw_kernel_gpu = { path = "../rw_kernel_gpu", version = "=0.7.0-dev.17" }
+rw_material_system = { path = "../rw_material_system", version = "=1.0.0-alpha.1" }
+rw_texture_engine = { path = "../rw_texture_engine", version = "=0.1.0-alpha.1" }
+sha2 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+png = "=0.18.1"

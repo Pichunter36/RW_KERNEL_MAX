@@ -1,0 +1,299 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "utility_floor",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_utility_floor",
+    "tile": {
+      "defaultSizeMm": [
+        200,
+        120
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "baseColor",
+        "type": "U.color3",
+        "default": [
+          0.06,
+          0.065,
+          0.07
+        ],
+        "label": "Base Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "markColor",
+        "type": "U.color3",
+        "default": [
+          0.85,
+          0.58,
+          0.035
+        ],
+        "label": "Mark Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "roughness",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "markHeightMm",
+        "type": "U.float",
+        "default": 0.02,
+        "label": "Mark Relief",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 0.1,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "zoneSizeMm",
+        "type": "U.vec2",
+        "default": [
+          180,
+          100
+        ],
+        "label": "Floor Zone Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "borderWidthMm",
+        "type": "U.float",
+        "default": 5,
+        "label": "Border Width",
+        "group": "Dimensions",
+        "min": 0.1,
+        "max": 20,
+        "step": 0.1,
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "uv",
+        "op": "coord.uv@1",
+        "inputs": {}
+      },
+      {
+        "id": "zone",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "sizeMm": {
+            "param": "zoneSizeMm"
+          },
+          "cornerRadiusMm": {
+            "value": 1
+          }
+        }
+      },
+      {
+        "id": "zoneD",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "zone",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "border",
+        "op": "profile.rim@1",
+        "inputs": {
+          "sdf": {
+            "node": "zoneD",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "value": 0.02
+          },
+          "widthMm": {
+            "param": "borderWidthMm"
+          },
+          "coreFraction": {
+            "value": 0.2
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "mark",
+        "op": "mask.union@1",
+        "inputs": {
+          "a": {
+            "node": "border",
+            "port": "feature"
+          },
+          "b": {
+            "node": "border",
+            "port": "feature"
+          }
+        }
+      },
+      {
+        "id": "coverage",
+        "op": "mask.toScalar@1",
+        "inputs": {
+          "mask": {
+            "node": "mark",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "markColor",
+        "op": "mask.colorize@1",
+        "inputs": {
+          "mask": {
+            "node": "mark",
+            "port": "out"
+          },
+          "background": {
+            "param": "baseColor"
+          },
+          "foreground": {
+            "param": "markColor"
+          }
+        }
+      },
+      {
+        "id": "height",
+        "op": "height.fromScalar@1",
+        "inputs": {
+          "source": {
+            "node": "coverage",
+            "port": "out"
+          },
+          "amplitudeMm": {
+            "param": "markHeightMm"
+          },
+          "baseMm": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "height",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "height",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": 0
+          },
+          "maxHeightMm": {
+            "value": 0.1
+          }
+        }
+      },
+      {
+        "id": "rough",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "roughness"
+          }
+        }
+      },
+      {
+        "id": "metal",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "value": 0
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "markColor",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "rough",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      },
+      {
+        "id": "markingMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "mark",
+          "port": "out"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

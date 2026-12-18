@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "h05_hexagonal_perforation",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "sheet_perforation",
+    "revisionSha256": "4fa8cf3578dadf0432172d2494679de041445690270f4e7ec9c13bb35bf36e33"
+  },
+  "tileSizeMm": [
+    48,
+    48
+  ],
+  "defaults": {
+    "periodMm": [
+      12,
+      12
+    ],
+    "featureSizeMm": [
+      9,
+      8
+    ],
+    "heightMm": 1,
+    "roughness": 0.42,
+    "periodicShape": "hexagon",
+    "bevelMm": 0.6
+  },
+  "presentation": {
+    "name": "Hexagonal Perforation",
+    "category": "Perforated Metal & Mesh",
+    "description": "H05 · Convex hexagonal openings. Visual surface approximation; dimensions in mm."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i12_electronics_cover",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "vent_slots",
+    "revisionSha256": "f8706a9471ba26fe27a96cfb35ef363d065a55af7f70997e64064f212a9e2eef"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "slotLengthMm": 140,
+    "slotWidthMm": 3,
+    "slotCount": 7,
+    "slotPitchMm": 9,
+    "panelColor": [
+      0.12,
+      0.14,
+      0.16
+    ],
+    "roughness": 0.55,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Electronics Cover",
+    "category": "Industrial Panels",
+    "description": "I12 · Narrow ventilation slots in electronics cover. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

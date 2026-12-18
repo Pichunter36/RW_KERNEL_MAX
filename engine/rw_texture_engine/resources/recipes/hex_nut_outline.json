@@ -1,0 +1,172 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "hex_nut_outline",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "outerRadius",
+      "type": "U.float",
+      "default": 35,
+      "label": "Circumradius",
+      "group": "Geometry",
+      "unit": "mm"
+    },
+    {
+      "id": "holeRadius",
+      "type": "U.float",
+      "default": 16,
+      "label": "Hole Radius",
+      "group": "Geometry",
+      "unit": "mm"
+    },
+    {
+      "id": "rotation",
+      "type": "U.float",
+      "default": 0,
+      "label": "Rotation",
+      "group": "Geometry",
+      "unit": "deg"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.polygon@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "radiusMm": {
+          "param": "outerRadius"
+        },
+        "sides": {
+          "value": 6
+        },
+        "rotationDeg": {
+          "param": "rotation"
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "radiusMm": {
+          "param": "holeRadius"
+        }
+      }
+    },
+    {
+      "id": "cutout",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "cut",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "coverage",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "cutout",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "coverage",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.03,
+            0.03,
+            0.03
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "coverage",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Hex Nut Outline",
+    "description": "Metric regular polygon minus circular hole; a simple fastener silhouette, not a 3D nut.",
+    "category": "Fundamentals",
+    "nodePositions": {
+      "panel": [
+        0,
+        0
+      ],
+      "cut": [
+        0,
+        200
+      ],
+      "cutout": [
+        220,
+        100
+      ],
+      "coverage": [
+        440,
+        100
+      ],
+      "color": [
+        660,
+        100
+      ]
+    }
+  }
+}

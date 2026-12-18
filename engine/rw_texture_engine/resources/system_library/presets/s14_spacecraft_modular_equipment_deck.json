@@ -1,0 +1,42 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s14_spacecraft_modular_equipment_deck",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_ports",
+    "revisionSha256": "02a59046366c372ecdc72472f55f7c0b0261564cbbdb63e121121f02965085a9"
+  },
+  "tileSizeMm": [
+    400,
+    300
+  ],
+  "defaults": {
+    "panelSizeMm": [
+      380,
+      280
+    ],
+    "headSpanMm": [
+      346,
+      246
+    ],
+    "zoneSizeMm": [
+      310,
+      210
+    ],
+    "portCounts": [
+      4,
+      3
+    ],
+    "portPitchMm": [
+      70,
+      60
+    ],
+    "portRadiusMm": 6,
+    "detailHeightMm": 1.2
+  },
+  "presentation": {
+    "name": "Spacecraft Modular Equipment Deck",
+    "category": "Spacecraft Surfaces",
+    "description": "S14 · Finite mounting locations for modular payloads, projected bores. Visual appearance only; not engineering simulation."
+  }
+}

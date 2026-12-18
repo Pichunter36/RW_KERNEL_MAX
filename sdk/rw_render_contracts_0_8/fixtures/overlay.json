@@ -1,0 +1,39 @@
+{
+  "contract": "rw.render/0.8",
+  "viewportId": "view.main",
+  "epoch": 1,
+  "commands": [
+    {
+      "id": "grid.xy",
+      "kind": "grid",
+      "space": "world",
+      "priority": 0,
+      "color": [
+        0.4,
+        0.43,
+        0.48,
+        0.5
+      ]
+    },
+    {
+      "id": "selection.box",
+      "kind": "bounds",
+      "space": "world",
+      "priority": 5,
+      "color": [
+        0.9,
+        0.65,
+        0.4,
+        1
+      ],
+      "widthPx": 1.2
+    },
+    {
+      "id": "handle.x",
+      "kind": "gizmo",
+      "space": "screen",
+      "priority": 10,
+      "widthPx": 1.5
+    }
+  ]
+}

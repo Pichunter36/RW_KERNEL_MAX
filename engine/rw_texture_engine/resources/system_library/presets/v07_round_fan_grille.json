@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "v07_round_fan_grille",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "vent_fan",
+    "revisionSha256": "2947ba6729de668e96518050964e5a3c7f7426e2e492b01f1a591a8f5b970aed"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Round Fan Grille",
+    "category": "Ventilation & Cooling",
+    "description": "V07 · Three annular openings interrupted by cross braces. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

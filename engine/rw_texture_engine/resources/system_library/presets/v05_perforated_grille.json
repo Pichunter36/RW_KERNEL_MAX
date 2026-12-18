@@ -1,0 +1,28 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "v05_perforated_grille",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "vent_perforated",
+    "revisionSha256": "916cca13a7823d3ee113ff0bad72ed19f6ff339e475bc7c97ac0d2420e5955ff"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "periodMm": [
+      10,
+      16
+    ],
+    "featureSizeMm": [
+      5,
+      5
+    ]
+  },
+  "presentation": {
+    "name": "Perforated Grille",
+    "category": "Ventilation & Cooling",
+    "description": "V05 · Bounded staggered round perforation. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

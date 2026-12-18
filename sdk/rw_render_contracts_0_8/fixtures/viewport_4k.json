@@ -1,0 +1,56 @@
+{
+  "contract": "rw.render/0.8",
+  "viewportId": "view.main",
+  "epoch": 1,
+  "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 3840,
+    "height": 2160
+  },
+  "dpr": 2,
+  "frame": {
+    "units": "mm",
+    "handedness": "RH",
+    "up": "Z"
+  },
+  "camera": {
+    "kind": "ortho",
+    "view": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "projection": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+}

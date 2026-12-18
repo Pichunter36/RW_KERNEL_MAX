@@ -1,0 +1,1164 @@
+{
+  "schema": "rw.artist.materialMetadata/1",
+  "operators": {
+    "value.float@1": {
+      "name": "Value",
+      "defaults": {
+        "value": 0.5
+      },
+      "parameters": {
+        "value": {
+          "label": "Value",
+          "type": "V.scalar",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        }
+      },
+      "locals": {}
+    },
+    "value.color@1": {
+      "name": "Color",
+      "defaults": {
+        "value": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "parameters": {
+        "value": {
+          "label": "Color",
+          "type": "V.color3",
+          "default": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "unit": "linear RGB",
+          "min": 0,
+          "max": 1
+        }
+      },
+      "locals": {}
+    },
+    "value.mask@1": {
+      "name": "Mask Constant",
+      "defaults": {
+        "value": 0.5
+      },
+      "parameters": {
+        "value": {
+          "label": "Mask",
+          "type": "V.mask",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      },
+      "locals": {}
+    },
+    "value.normal@1": {
+      "name": "Normal Constant",
+      "defaults": {
+        "value": [
+          0,
+          0,
+          1
+        ]
+      },
+      "parameters": {
+        "value": {
+          "label": "Normal",
+          "type": "V.normalTS",
+          "default": [
+            0,
+            0,
+            1
+          ],
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "frame": "tangent"
+        }
+      },
+      "locals": {}
+    },
+    "value.parameter@1": {
+      "name": "Parameter",
+      "defaults": {
+        "default": {
+          "type": "V.scalar",
+          "value": 0.5
+        }
+      },
+      "parameters": {
+        "default": {
+          "label": "Value",
+          "type": "typed",
+          "variants": {
+            "V.scalar": {
+              "label": "Value",
+              "type": "V.scalar",
+              "default": 0.5,
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "V.color3": {
+              "label": "Color",
+              "type": "V.color3",
+              "default": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "unit": "linear RGB",
+              "min": 0,
+              "max": 1
+            },
+            "V.mask": {
+              "label": "Mask",
+              "type": "V.mask",
+              "default": 0.5,
+              "min": 0,
+              "max": 1,
+              "step": 0.01,
+              "unit": "ratio"
+            },
+            "V.normalTS": {
+              "label": "Normal",
+              "type": "V.normalTS",
+              "default": [
+                0,
+                0,
+                1
+              ],
+              "min": -1,
+              "max": 1,
+              "step": 0.01,
+              "frame": "tangent"
+            }
+          }
+        }
+      },
+      "locals": {}
+    },
+    "mapping.metric@1": {
+      "name": "Metric Mapping",
+      "defaults": {
+        "repeatMm": [
+          100,
+          100
+        ],
+        "rotationDeg": 0,
+        "offsetU": 0,
+        "offsetV": 0,
+        "address": "wrap"
+      },
+      "parameters": {
+        "repeatMm": {
+          "label": "Repeat",
+          "type": "vec2",
+          "unit": "mm",
+          "default": [
+            100,
+            100
+          ],
+          "min": 1,
+          "max": 10000,
+          "step": 1
+        },
+        "rotationDeg": {
+          "label": "Rotation",
+          "type": "number",
+          "default": 0,
+          "min": -180,
+          "max": 180,
+          "step": 1,
+          "unit": "deg"
+        },
+        "offsetU": {
+          "label": "Offset U",
+          "type": "number",
+          "default": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "cycles"
+        },
+        "offsetV": {
+          "label": "Offset V",
+          "type": "number",
+          "default": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "unit": "cycles"
+        },
+        "address": {
+          "label": "Address",
+          "type": "enum",
+          "default": "wrap",
+          "values": [
+            "wrap",
+            "clamp",
+            "mirror"
+          ]
+        }
+      },
+      "locals": {}
+    },
+    "mapping.sample@1": {
+      "name": "Sample Field",
+      "defaults": {
+        "fieldType": "F.mask"
+      },
+      "parameters": {
+        "fieldType": {
+          "label": "Field type",
+          "type": "enum",
+          "default": "F.mask",
+          "values": [
+            "F.float",
+            "F.color3",
+            "F.mask",
+            "F.normalTS"
+          ]
+        }
+      },
+      "locals": {}
+    },
+    "material.combine@1": {
+      "name": "Combine Bundle",
+      "defaults": {
+        "channels": [
+          "baseColor",
+          "metalness",
+          "roughness",
+          "coatWeight",
+          "normal",
+          "emission"
+        ]
+      },
+      "parameters": {
+        "channels": {
+          "label": "Channels",
+          "type": "selection",
+          "values": [
+            "baseColor",
+            "metalness",
+            "roughness",
+            "coatWeight",
+            "normal",
+            "emission"
+          ],
+          "labels": {
+            "baseColor": "Base Color",
+            "metalness": "Metalness",
+            "roughness": "Roughness",
+            "coatWeight": "Coat Weight",
+            "normal": "Normal",
+            "emission": "Emission Color"
+          }
+        }
+      },
+      "locals": {
+        "baseColor": {
+          "label": "Base Color",
+          "type": "V.color3",
+          "default": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "unit": "linear RGB",
+          "min": 0,
+          "max": 1
+        },
+        "metalness": {
+          "label": "Metalness",
+          "type": "V.scalar",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        "roughness": {
+          "label": "Roughness",
+          "type": "V.scalar",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        "coatWeight": {
+          "label": "Coat Weight",
+          "type": "V.scalar",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        "normal": {
+          "label": "Normal",
+          "type": "V.normalTS",
+          "default": [
+            0,
+            0,
+            1
+          ],
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "frame": "tangent"
+        },
+        "emission": {
+          "label": "Emission Color",
+          "type": "V.color3",
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "unit": "linear RGB",
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "material.split@1": {
+      "name": "Split Bundle",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "material.blend@1": {
+      "name": "Material Blend",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "mask": {
+          "label": "Mask",
+          "type": "V.mask",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "material.overlay@1": {
+      "name": "Detail Overlay",
+      "defaults": {
+        "slotModes": [
+          {
+            "channel": "baseColor",
+            "mode": "replace"
+          }
+        ]
+      },
+      "parameters": {
+        "slotModes": {
+          "label": "Slot Modes",
+          "type": "channelModes",
+          "values": {
+            "baseColor": [
+              "off",
+              "replace",
+              "multiply"
+            ],
+            "metalness": [
+              "off",
+              "replace",
+              "multiply"
+            ],
+            "roughness": [
+              "off",
+              "replace",
+              "multiply"
+            ],
+            "coatWeight": [
+              "off",
+              "replace",
+              "multiply"
+            ],
+            "normal": [
+              "off",
+              "replace"
+            ],
+            "emission": [
+              "off",
+              "replace",
+              "multiply"
+            ]
+          },
+          "labels": {
+            "baseColor": "Base Color",
+            "metalness": "Metalness",
+            "roughness": "Roughness",
+            "coatWeight": "Coat Weight",
+            "normal": "Normal",
+            "emission": "Emission Color"
+          }
+        }
+      },
+      "locals": {}
+    },
+    "mask.invert@1": {
+      "name": "Invert Mask",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "a": {
+          "label": "A",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "mask.union@1": {
+      "name": "Mask Union",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "a": {
+          "label": "A",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        },
+        "b": {
+          "label": "B",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "mask.intersect@1": {
+      "name": "Mask Intersect",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "a": {
+          "label": "A",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        },
+        "b": {
+          "label": "B",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "mask.subtract@1": {
+      "name": "Mask Subtract",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "a": {
+          "label": "A",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        },
+        "b": {
+          "label": "B",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "mask.multiply@1": {
+      "name": "Mask Multiply",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "a": {
+          "label": "A",
+          "type": "V.mask",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        },
+        "b": {
+          "label": "B",
+          "type": "V.mask",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "mask.xor@1": {
+      "name": "Mask XOR",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "a": {
+          "label": "A",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        },
+        "b": {
+          "label": "B",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "mask.add@1": {
+      "name": "Mask Add",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "a": {
+          "label": "A",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        },
+        "b": {
+          "label": "B",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "normal.blend@1": {
+      "name": "Normal Blend",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "mask": {
+          "label": "Mask",
+          "type": "V.mask",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "normal.fieldCombine@1": {
+      "name": "Normal Field Combine",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "normal.fieldBlend@1": {
+      "name": "Normal Field Blend",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "normal.combine@1": {
+      "name": "Normal Combine",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "scalar.multiply@1": {
+      "name": "Scalar Multiply",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "a": {
+          "label": "A",
+          "type": "V.scalar",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        "b": {
+          "label": "B",
+          "type": "V.scalar",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        }
+      }
+    },
+    "scalar.mix@1": {
+      "name": "Scalar Mix",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "a": {
+          "label": "A",
+          "type": "V.scalar",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        "b": {
+          "label": "B",
+          "type": "V.scalar",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        "mask": {
+          "label": "Mask",
+          "type": "V.mask",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "color.mix@1": {
+      "name": "Color Mix",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "a": {
+          "label": "A",
+          "type": "V.color3",
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "unit": "linear RGB",
+          "min": 0,
+          "max": 1
+        },
+        "b": {
+          "label": "B",
+          "type": "V.color3",
+          "default": [
+            1,
+            1,
+            1
+          ],
+          "unit": "linear RGB",
+          "min": 0,
+          "max": 1
+        },
+        "mask": {
+          "label": "Mask",
+          "type": "V.mask",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "color.tint@1": {
+      "name": "Tint",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "color": {
+          "label": "Color",
+          "type": "V.color3",
+          "default": [
+            1,
+            1,
+            1
+          ],
+          "unit": "linear RGB",
+          "min": 0,
+          "max": 1
+        },
+        "tint": {
+          "label": "Tint",
+          "type": "V.color3",
+          "default": [
+            1,
+            1,
+            1
+          ],
+          "unit": "linear RGB",
+          "min": 0,
+          "max": 1
+        }
+      }
+    },
+    "mask.mix@1": {
+      "name": "Mask Mix",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "a": {
+          "label": "A",
+          "type": "V.mask",
+          "default": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        },
+        "b": {
+          "label": "B",
+          "type": "V.mask",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        },
+        "mask": {
+          "label": "Mask",
+          "type": "V.mask",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "mask.colorize@1": {
+      "name": "Mask Colorize",
+      "defaults": {},
+      "parameters": {},
+      "locals": {
+        "background": {
+          "label": "Background",
+          "type": "V.color3",
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "unit": "linear RGB",
+          "min": 0,
+          "max": 1
+        },
+        "foreground": {
+          "label": "Foreground",
+          "type": "V.color3",
+          "default": [
+            1,
+            1,
+            1
+          ],
+          "unit": "linear RGB",
+          "min": 0,
+          "max": 1
+        },
+        "mask": {
+          "label": "Mask",
+          "type": "V.mask",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": "ratio"
+        }
+      }
+    },
+    "bundle.combine@1": {
+      "name": "Bundle Combine",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "bundle.override@1": {
+      "name": "Bundle Override",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "bundle.filter@1": {
+      "name": "Bundle Filter",
+      "defaults": {
+        "keys": [],
+        "allow": false
+      },
+      "parameters": {
+        "keys": {
+          "label": "Semantic keys",
+          "type": "semanticSet",
+          "values": [
+            "base_weight",
+            "base_color",
+            "base_metalness",
+            "base_diffuse_roughness",
+            "specular_weight",
+            "specular_color",
+            "specular_roughness",
+            "specular_roughness_anisotropy",
+            "specular_ior",
+            "transmission_weight",
+            "transmission_color",
+            "transmission_depth",
+            "transmission_scatter",
+            "transmission_scatter_anisotropy",
+            "transmission_dispersion_scale",
+            "transmission_dispersion_abbe_number",
+            "subsurface_weight",
+            "subsurface_color",
+            "subsurface_radius",
+            "subsurface_radius_scale",
+            "subsurface_scatter_anisotropy",
+            "coat_weight",
+            "coat_color",
+            "coat_roughness",
+            "coat_roughness_anisotropy",
+            "coat_ior",
+            "coat_darkening",
+            "fuzz_weight",
+            "fuzz_color",
+            "fuzz_roughness",
+            "emission_luminance",
+            "emission_color",
+            "thin_film_weight",
+            "thin_film_thickness",
+            "thin_film_ior",
+            "geometry_opacity",
+            "geometry_thin_walled",
+            "geometry_normal",
+            "geometry_tangent",
+            "geometry_coat_normal",
+            "geometry_coat_tangent",
+            "rw.generator.mask/1",
+            "rw.generator.color/1",
+            "rw.generator.normalTS/1",
+            "rw.generator.data/1",
+            "rw.generator.ao/1",
+            "rw.generator.emissionColor/1"
+          ]
+        },
+        "allow": {
+          "label": "Mode",
+          "type": "boolean"
+        }
+      },
+      "locals": {}
+    },
+    "bundle.uniform@1": {
+      "name": "Uniform Property Bundle",
+      "defaults": {
+        "properties": {}
+      },
+      "parameters": {
+        "properties": {
+          "label": "Properties",
+          "type": "semanticUniformBundle"
+        }
+      },
+      "locals": {}
+    },
+    "bundle.map@1": {
+      "name": "Bundle Map",
+      "defaults": {
+        "semantic": "transmission_weight"
+      },
+      "parameters": {
+        "semantic": {
+          "label": "Semantic",
+          "type": "semanticKey",
+          "values": [
+            "base_weight",
+            "base_color",
+            "base_metalness",
+            "base_diffuse_roughness",
+            "specular_weight",
+            "specular_color",
+            "specular_roughness",
+            "specular_roughness_anisotropy",
+            "transmission_weight",
+            "transmission_color",
+            "transmission_dispersion_scale",
+            "subsurface_weight",
+            "subsurface_color",
+            "coat_weight",
+            "coat_color",
+            "coat_roughness",
+            "coat_roughness_anisotropy",
+            "coat_darkening",
+            "fuzz_weight",
+            "fuzz_color",
+            "fuzz_roughness",
+            "emission_color",
+            "thin_film_weight",
+            "geometry_opacity",
+            "rw.generator.color/1",
+            "rw.generator.mask/1",
+            "rw.generator.normalTS/1",
+            "rw.generator.data/1",
+            "rw.generator.ao/1",
+            "rw.generator.emissionColor/1"
+          ],
+          "sockets": {
+            "base_weight": "V.scalar",
+            "base_color": "V.color3",
+            "base_metalness": "V.scalar",
+            "base_diffuse_roughness": "V.scalar",
+            "specular_weight": "V.scalar",
+            "specular_color": "V.color3",
+            "specular_roughness": "V.scalar",
+            "specular_roughness_anisotropy": "V.scalar",
+            "transmission_weight": "V.scalar",
+            "transmission_color": "V.color3",
+            "transmission_dispersion_scale": "V.scalar",
+            "subsurface_weight": "V.scalar",
+            "subsurface_color": "V.color3",
+            "coat_weight": "V.scalar",
+            "coat_color": "V.color3",
+            "coat_roughness": "V.scalar",
+            "coat_roughness_anisotropy": "V.scalar",
+            "coat_darkening": "V.scalar",
+            "fuzz_weight": "V.scalar",
+            "fuzz_color": "V.color3",
+            "fuzz_roughness": "V.scalar",
+            "emission_color": "V.color3",
+            "thin_film_weight": "V.scalar",
+            "geometry_opacity": "V.scalar",
+            "rw.generator.color/1": "V.color3",
+            "rw.generator.mask/1": "V.mask",
+            "rw.generator.normalTS/1": "V.normalTS",
+            "rw.generator.data/1": "V.scalar",
+            "rw.generator.ao/1": "V.scalar",
+            "rw.generator.emissionColor/1": "V.color3"
+          }
+        }
+      },
+      "locals": {}
+    },
+    "bundle.split@1": {
+      "name": "Smart Split",
+      "defaults": {
+        "keys": [
+          "base_color"
+        ]
+      },
+      "parameters": {
+        "keys": {
+          "label": "Semantic outputs",
+          "type": "semanticSet",
+          "values": [
+            "base_weight",
+            "base_color",
+            "base_metalness",
+            "base_diffuse_roughness",
+            "specular_weight",
+            "specular_color",
+            "specular_roughness",
+            "specular_roughness_anisotropy",
+            "transmission_weight",
+            "transmission_color",
+            "transmission_dispersion_scale",
+            "subsurface_weight",
+            "subsurface_color",
+            "coat_weight",
+            "coat_color",
+            "coat_roughness",
+            "coat_roughness_anisotropy",
+            "coat_darkening",
+            "fuzz_weight",
+            "fuzz_color",
+            "fuzz_roughness",
+            "emission_color",
+            "thin_film_weight",
+            "geometry_opacity",
+            "rw.generator.color/1",
+            "rw.generator.mask/1",
+            "rw.generator.normalTS/1",
+            "rw.generator.data/1",
+            "rw.generator.ao/1",
+            "rw.generator.emissionColor/1"
+          ],
+          "sockets": {
+            "base_weight": "V.scalar",
+            "base_color": "V.color3",
+            "base_metalness": "V.scalar",
+            "base_diffuse_roughness": "V.scalar",
+            "specular_weight": "V.scalar",
+            "specular_color": "V.color3",
+            "specular_roughness": "V.scalar",
+            "specular_roughness_anisotropy": "V.scalar",
+            "transmission_weight": "V.scalar",
+            "transmission_color": "V.color3",
+            "transmission_dispersion_scale": "V.scalar",
+            "subsurface_weight": "V.scalar",
+            "subsurface_color": "V.color3",
+            "coat_weight": "V.scalar",
+            "coat_color": "V.color3",
+            "coat_roughness": "V.scalar",
+            "coat_roughness_anisotropy": "V.scalar",
+            "coat_darkening": "V.scalar",
+            "fuzz_weight": "V.scalar",
+            "fuzz_color": "V.color3",
+            "fuzz_roughness": "V.scalar",
+            "emission_color": "V.color3",
+            "thin_film_weight": "V.scalar",
+            "geometry_opacity": "V.scalar",
+            "rw.generator.color/1": "V.color3",
+            "rw.generator.mask/1": "V.mask",
+            "rw.generator.normalTS/1": "V.normalTS",
+            "rw.generator.data/1": "V.scalar",
+            "rw.generator.ao/1": "V.scalar",
+            "rw.generator.emissionColor/1": "V.color3"
+          }
+        }
+      },
+      "locals": {}
+    },
+    "scalar.fieldMultiply@1": {
+      "name": "Field Multiply",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "scalar.fieldMix@1": {
+      "name": "Field Scalar Mix",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "color.fieldMix@1": {
+      "name": "Field Color Mix",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "color.fieldTint@1": {
+      "name": "Field Tint",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "mask.fieldMix@1": {
+      "name": "Field Mask Mix",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "mask.fieldMultiply@1": {
+      "name": "Field Mask Multiply",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "mask.fieldInvert@1": {
+      "name": "Field Mask Invert",
+      "defaults": {},
+      "parameters": {},
+      "locals": {}
+    },
+    "bundle.route@1": {
+      "name": "Bundle Route",
+      "defaults": {
+        "routes": {}
+      },
+      "parameters": {
+        "routes": {
+          "label": "Exact semantic routes",
+          "type": "semanticRouteMap"
+        }
+      },
+      "locals": {}
+    },
+    "bundle.physicalRange@1": {
+      "name": "Physical Range Bundle",
+      "defaults": {
+        "semantic": "emission_luminance",
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          1500,
+          0,
+          0
+        ]
+      },
+      "parameters": {
+        "semantic": {
+          "label": "Physical semantic",
+          "type": "physicalRangeSemantic"
+        },
+        "start": {
+          "label": "Start",
+          "type": "physicalRangeEndpoint"
+        },
+        "end": {
+          "label": "End",
+          "type": "physicalRangeEndpoint"
+        }
+      },
+      "locals": {}
+    },
+    "source.geometryAttribute@1": {
+      "name": "Geometry Attribute",
+      "defaults": {
+        "selector": {
+          "uid": "paint",
+          "domain": "Corner",
+          "projection": "Rgb"
+        }
+      },
+      "parameters": {
+        "selector": {
+          "label": "Geometry attribute selector",
+          "type": "geometryAttributeSelector"
+        }
+      },
+      "locals": {}
+    }
+  }
+}

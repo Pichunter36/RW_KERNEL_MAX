@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SC-6 browser-only gesture harness</title><link rel="stylesheet" href="../ui/tokens.css"><link rel="stylesheet" href="../ui/shell.css"><style>#test{display:grid;grid-template-columns:220px minmax(0,1fr) 260px;height:100vh;gap:4px}#test>div{min-width:0;min-height:0;overflow:auto;background:var(--rw-panel)}#test>[data-pane=center]{overflow:hidden}</style></head>
+<body><main id="test"><div data-pane="library"></div><div data-pane="center"></div><div data-pane="properties"></div></main>
+<script type="module">
+// Browser integration only: fixture PNGs are flat, never claimed to be a native evaluation.
+import {createTextureGraphWorkspace} from '../ui/texture_graph/workspace.js';
+import {newDraft,addNode,connect} from '../ui/texture_graph/model.js';
+const base='../engine/rw_texture_engine/resources/';
+const regSource=await (await fetch(base+'RW_PROCEDURAL_TEXTURE_NODE_REGISTRY_0_2.json')).json();
+const reg=new Map(regSource.operators.map(n=>[n.id,n]));
+const fixture=await (await fetch(base+'recipes/raised_beveled_panel.json')).json();
+const draft=newDraft('graph_'+'d'.repeat(32));draft.recipe={...fixture,id:draft.recipe.id,presentation:{name:'Direct fixture',nodePositions:{},nodeLabels:{}}};
+addNode(draft,reg.get('array.path@1'),[0,0],'path');connect(draft,reg,{node:'shape',port:'shape'},'path','shape');
+addNode(draft,reg.get('profile.custom@1'),[0,0],'custom');connect(draft,reg,{node:'distance',port:'sdf'},'custom','sdf');
+const bytes=base64=>Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+window.previewCalls=[];window.reported=[];
+const invoke=async (name,args)=>{
+ if(name==='rw_generator_graph_registry')return [...reg.values()];
+ if(name==='rw_generator_recipe_list')return [];
+ if(name==='rw_generator_graph_catalog')return {catalog:{schema:'rw.generator.graphCatalog/1',graphs:{}},catalogHash:null,storageMode:'SPLIT',documentHashes:{}};
+ if(name==='rw_pt_builtin_catalog')return {schema:'rw.pt.builtinCatalogReport/1',recipes:[],rejected:[],systemModules:[]};
+ if(name==='rw_pt_cancel')return true;
+ if(name==='rw_generator_graph_preview'){
+  const r=JSON.parse(args.recipeJson),o=r.outputs[0];window.previewCalls.push(r);if(args.width!==512||args.height!==512)throw Error('Fixture resolution must remain 512');
+  const rgb=['srgb8.rgb','normal8.rgb','data8.rgb'].includes(o.encoding),png=bytes(window.fixturePng[rgb?'rgb':'gray']),hash='a'.repeat(64),entry={id:o.id,encoding:o.encoding,semantic:o.semantic,sha256:hash,offset:0,length:png.length,channels:Array.from({length:rgb?3:1},()=>({min:0,max:1,clipped:0}))},receipt={schema:'rw.pt.draftTransport/1',recipeId:r.id,profile:'rw.pt.cpu.preview/1',width:512,height:512,identity:{generationSha256:hash},outputs:[entry]};
+  const h=new TextEncoder().encode(JSON.stringify(receipt)),b=new Uint8Array(4+h.length+png.length);new DataView(b.buffer).setUint32(0,h.length,true);b.set(h,4);b.set(png,4+h.length);return b;
+ }
+ throw Error('Unexpected mocked IPC: '+name);
+};
+window.ws=createTextureGraphWorkspace(document.getElementById('test'),{invoke,report:(...a)=>window.reported.push(a)});window.ws.resume();window.ws.openBakedCopy({recipe:draft.recipe,name:'Direct test',settings:draft.settings});window.ready=true;
+</script></body></html>

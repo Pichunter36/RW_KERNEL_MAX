@@ -1,0 +1,179 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "shape_composition",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "panelSize",
+      "type": "U.vec2",
+      "default": [
+        40,
+        24
+      ],
+      "label": "Rectangle Size",
+      "group": "Geometry",
+      "unit": "mm"
+    },
+    {
+      "id": "circleRadius",
+      "type": "U.float",
+      "default": 15,
+      "label": "Circle Radius",
+      "group": "Geometry",
+      "unit": "mm",
+      "min": 0.1,
+      "max": 100,
+      "step": 0.1
+    },
+    {
+      "id": "circleCenter",
+      "type": "U.vec2",
+      "default": [
+        12,
+        0
+      ],
+      "label": "Circle Center",
+      "group": "Geometry",
+      "unit": "mm"
+    },
+    {
+      "id": "fillColor",
+      "type": "U.color3",
+      "default": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "label": "Fill Color",
+      "group": "Color"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "rect",
+      "op": "shape2.rectangle@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            -10,
+            0
+          ]
+        },
+        "sizeMm": {
+          "param": "panelSize"
+        }
+      }
+    },
+    {
+      "id": "circle",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "param": "circleCenter"
+        },
+        "radiusMm": {
+          "param": "circleRadius"
+        }
+      }
+    },
+    {
+      "id": "union",
+      "op": "shape2.union@1",
+      "inputs": {
+        "a": {
+          "node": "rect",
+          "port": "shape"
+        },
+        "b": {
+          "node": "circle",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "coverage",
+      "op": "shape2.coverage@1",
+      "inputs": {
+        "shape": {
+          "node": "union",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "coverage",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.03,
+            0.03,
+            0.03
+          ]
+        },
+        "foreground": {
+          "param": "fillColor"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "coverage",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Shape Composition · Analytic",
+    "description": "Metric rectangle and circle union; analytic until coverage.",
+    "category": "Fundamentals",
+    "nodePositions": {
+      "rect": [
+        0,
+        0
+      ],
+      "circle": [
+        0,
+        140
+      ],
+      "union": [
+        210,
+        70
+      ],
+      "coverage": [
+        420,
+        70
+      ],
+      "color": [
+        630,
+        0
+      ]
+    }
+  }
+}

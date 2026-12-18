@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "h13_woven_wire_mesh",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "projected_mesh",
+    "revisionSha256": "7c306dc98d777e837e2452f9f7e0a94ef174db8681a34988f049f59f145ead6a"
+  },
+  "tileSizeMm": [
+    32,
+    32
+  ],
+  "defaults": {
+    "periodMm": [
+      8,
+      8
+    ],
+    "featureSizeMm": [
+      1.5,
+      1.5
+    ],
+    "heightMm": 1.5,
+    "roughness": 0.42,
+    "periodicRelief": "wovenMesh"
+  },
+  "presentation": {
+    "name": "Woven Wire Mesh",
+    "category": "Perforated Metal & Mesh",
+    "description": "H13 · Two-by-two repeat with alternating projected crossing crowns. Visual surface approximation; dimensions in mm."
+  }
+}

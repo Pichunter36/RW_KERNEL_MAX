@@ -1,0 +1,50 @@
+/** S20F112 replaces the obsolete explicit RR launch gate. Real portable policy test + wiring. */
+import {readFileSync,existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+import assert from 'node:assert/strict';
+import {runPortableCppQa} from './portable_cpp_qa.mjs';
+const root=resolve(import.meta.dirname,'..');
+const rd=p=>readFileSync(resolve(root,p),'utf8');
+const b='engine/rw_kernel_gpu/backends/';
+const host=rd(b+'d3d12_raster/raster_d3d12.cpp');
+const sdk=rd(b+'d3d12_raster/rw_raster_nvidia_streamline.h');
+const rt=rd(b+'rt_beauty/rt1b_shared_device.h');
+const cold=host.slice(host.indexOf('void init(const fs::path&'),host.indexOf('void ensure_rt5b_progressive()'));
+const lazy=host.slice(host.indexOf('void ensure_rt5b_progressive()'),host.indexOf('void set_rt_render_profile('));
+assert.match(cold,/initialize_canonical_rt\(rt3d_len!=0\)/);
+assert.match(lazy,/initialize_canonical_rt\(true\)/);
+assert.equal((host.match(/rw_rt_init::initialize\(/g)||[]).length,1);
+assert.match(host,/rw_rt_init::load\(temporal,required,optional,optional_rr\)/);
+assert.match(rt,/if\(rr1dActive && interactive && rr1b_guides_\.configured\(\)\)/);
+assert.match(host,/rr_activation_available\(\).*\)/);
+assert.match(sdk,/runtime_installed\(\)/);
+assert.match(sdk,/rr_activation_available\(\)/);
+assert.match(host,/recording_transaction\.submitted\(\)/);
+assert.match(host,/recording_transaction\.fenced\(value\)/);
+assert.match(host,/rt1b\.discard_rr_recording\(\)/);
+assert(!existsSync(resolve(root,'RUN_RR_PILOT.BAT')));
+for(const token of ['--rr-pilot','RW_NVIDIA_RR_CAPABILITY_PROBE','RW_GPU_RR1D_FRAME_PROBE','RW_GPU_RR1B_GUIDE_PROBE']){
+ assert(!rd('STANDALONE_RUN.BAT').includes(token));assert(!host.includes(token));assert(!sdk.includes(token));
+}
+assert(!rd('src-tauri/src/rw_pilot_session.rs').includes('enable_installed_nvidia_runtime'));
+assert(!rd('ui/modules/rw-rt-quality/panel.js').includes('NVIDIA_DLSS_RR'));
+assert.match(rd('ui/renderer/native_managed_viewport_bridge.js'),/const rtIntent=actualMode==='beauty-progressive'\?getRtInteractiveIntent\(\):null/);
+assert.match(rd('ui/renderer/native_managed_viewport_bridge.js'),/rtReconstruction:rtIntent/);
+assert.match(rd('src-tauri/src/rw_gpu_managed_viewport.rs'),/rw_kernel_gpu::reconstruction::resolve_interactive/);
+assert.match(rd('PREPARE_FOR_RW_PILOT.bat'),/stage_nvidia_streamline\.ps1.*-CheckOnly/);
+// RR-2B: status must originate in the actual native session, not a Rust/UI constant.
+assert.match(host,/else if\(!rt1b\.rr_guides_configured\(\)\)/);
+assert.match(host,/if\(rr1eSelected\)\{char reason\[192\]/);
+assert.match(host,/rr_recording_started=rr1dActive;\s*rt1b\.record/);
+assert.match(host,/submit\(\);\s*rr_recording_started=false;\s*if\(rr1d_frame_output&&rr_log_frame\)rw_gpu_runtime_log::write\("raster","\[INFO\] RW_RR2B_GPU_FENCED/);
+assert.match(host,/if\(!rr1dActive&&\(!sr_requested\|\|sr_enabled\)/);
+assert.match(sdk,/rr_cached_quality_==static_cast<uint32_t>\(quality\)/);
+assert.match(sdk,/rr_resources_touched_=true;[^\n]*\n\s*r=evaluate_\(sl::kFeatureDLSS_RR/);
+const nativeHost=rd('engine/rw_kernel_gpu/adapters/raster_dcomp/rw08_viewport_host.cpp');
+assert.match(nativeHost,/rw_gpu_raster_reconstruction_status_v1\(host->raster,message,capacity\)/);
+assert.match(nativeHost,/rw_present_dcomp_frame_v1\(host->presenter,&frame,&presented\)!=0\)[\s\S]*?RW_RR2B_PRESENTED/);
+assert.match(rd('engine/rw_kernel_gpu/runtime/dcomp/rw_gpu_dcomp_session.cpp'),/rw08_host_reconstruction_status_v1\(h->backend,message,capacity\)/);
+assert.match(rd('src-tauri/src/rw_gpu_managed_viewport.rs'),/session.module.reconstruction_status\(session.id\)/);
+assert.match(rd('engine/rw_kernel_gpu/src/reconstruction.rs'),/\("NVIDIA_DLSS_RR","OFF"\)=>Ok\(175\)/);
+const portable=runPortableCppQa({root,source:b+'rt_beauty/tests/rt_infrastructure_s112_portable.cpp',label:'RR-2A shared initialization & frame transaction'});
+console.log(`[PASS] S20F112 source wiring; portable=${portable}; Windows/RTX OPEN`);

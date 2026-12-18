@@ -1,0 +1,95 @@
+/* RW_2D_PRECONSTRUCTION P4.5 — compact figure cards; existing Quiet Industrial tokens. */
+.rw-p45-figure{border:1px solid var(--rw-line);margin:5px 5px 7px;padding:3px 2px;background:var(--rw-panel);min-width:0}
+.rw-p45-figure.is-disabled{opacity:.53}
+.rw-p45-figure-body{padding:2px 3px 5px}
+.rw-p45-icon-button{width:24px;height:24px;flex:none;padding:2px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--rw-dim);border:1px solid transparent;cursor:pointer}
+.rw-p45-icon-button .rw-tool-svg,.rw-p45-type .rw-tool-svg{width:15px;height:15px}
+.rw-p45-icon-button[aria-pressed=true]{color:var(--rw-active-hi);background:var(--rw-selected)}
+.rw-p45-icon-button:hover,.rw-p45-icon-button:focus-visible{background:var(--rw-hover);border-color:var(--rw-line)}
+.rw-p45-type{width:20px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--rw-dim);flex:none}
+.rw-p45-figure .rw-profile-loop-button{font-size:11px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:3px 2px}
+.rw-p45-figure .rw-profile-loop-headrow{gap:1px}
+.rw-p45-figure .rw-profile-role-toggle{border:1px solid transparent;padding:2px}
+.rw-p45-pair-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:4px 2px;min-width:0}
+.rw-p45-pair-row>:only-child{grid-column:1/-1}
+.rw-p45-pair-field{display:flex;flex-direction:column;min-width:0;gap:2px}
+.rw-p45-pair-field .rw-visual-coordinate-cell{width:100%;min-width:0}
+.rw-p45-field-label{width:100%;display:block;text-align:left;padding:0 2px;border:0;background:transparent;font-size:10px;color:var(--rw-dim);cursor:pointer}
+.rw-p45-field-label:hover{color:var(--rw-active-hi)}
+.rw-p45-figure-actions{display:flex;justify-content:flex-end;padding:0 3px}
+.rw-p45-convert{width:24px;height:23px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;background:transparent;color:var(--rw-dim);cursor:pointer}
+.rw-p45-convert:hover{background:var(--rw-hover);border-color:var(--rw-line)}
+.rw-p45-convert .rw-tool-svg{width:15px;height:15px}
+.rw-p45-modifiers{border-top:1px solid var(--rw-line);margin-top:4px;padding-top:3px}
+.rw-p45-modifier-actions{display:flex;align-items:center;gap:3px;padding:2px 1px}
+.rw-p45-modifier-rule{margin:2px 0 4px;padding:3px 4px 4px;border:1px solid var(--rw-line);background:var(--rw-raised)}
+.rw-p45-rule-axis{display:flex;gap:2px;margin-bottom:3px}
+.rw-p45-axis{min-width:26px;height:20px;border:1px solid var(--rw-line);background:transparent;color:var(--rw-dim);font-size:10px;cursor:pointer}
+.rw-p45-axis[aria-pressed=true]{background:var(--rw-selected);color:var(--rw-active-hi)}
+.rw-p45-modifier-rule .rw-p45-pair-row{margin:3px 0}
+.rw-p45-collapsed-summary{padding:0 7px 4px 27px;font-size:9px;color:var(--rw-dim)}
+.rw-p45-figure :focus-visible{outline:1px solid var(--rw-focus);outline-offset:1px}
+
+/* P4.6 UI refinement — glyph-only size-mode selector; no native white dropdown. */
+.rw-p5-size-modes{display:flex;align-items:center;gap:3px;margin:4px 2px;padding:3px;border:1px solid var(--rw-line);background:var(--rw-raised)}
+.rw-p5-size-button{width:27px;height:24px;border-color:var(--rw-line)}
+.rw-p5-size-button[aria-pressed="true"]{background:var(--rw-selected);color:var(--rw-active-hi)}
+.rw-p5-size-button:disabled{opacity:.28;cursor:not-allowed}
+/* P5.1 — figure-owned corner treatment; compact row / same RW tokens. */
+.rw-p5-corners{border-top:1px solid var(--rw-line);margin-top:5px;padding:4px 2px 3px}
+.rw-p5-corners-header{display:flex;gap:3px;align-items:center}
+.rw-p5-corners-header>.rw-p45-field-label{flex:1;min-width:0;width:auto}
+.rw-p5-corner-field{display:flex;align-items:center;margin-top:3px;gap:4px}
+.rw-p5-corner-field>.rw-p45-field-label{width:55px;flex:none}
+.rw-p5-corner-field>.rw-profile-coordinate{flex:1;min-width:0}
+
+/* P5 RC2: strictly ordered context inspector, same RW quiet tokens. */
+.rw-profile-inspector-section{padding:9px 8px 11px;border-bottom:1px solid var(--rw-line)}
+.rw-profile-inspector-heading,.rw-profile-inspector-section>summary{font-size:11px;font-weight:600;color:var(--rw-text);padding:5px 0 9px;letter-spacing:0;text-transform:none}
+.rw-profile-inspector-section>summary{cursor:pointer;user-select:none}
+.rw-profile-inspector-section .rw-visual-section-title{text-transform:none;letter-spacing:0}
+.rw-profile-inspector-section .rw-profile-prop-future{padding:4px 2px;opacity:.55;border:0}
+.rw-profile-inspector-minor{display:block;font:inherit;font-size:11px;color:var(--rw-dim);background:transparent;border:1px solid var(--rw-line);padding:4px 8px;cursor:pointer}
+
+/* P5.2: compact per-point curve behavior; uses existing RW tokens only. */
+.rw-p52-point-mode-row{display:flex;align-items:center;gap:3px;padding:2px 5px 3px 49px;border-left:1px solid var(--rw-line)}
+.rw-p52-point-mode-title{color:var(--rw-dim);font-size:10px;flex:1;min-width:0}
+.rw-p52-point-inherit{font-size:10px;padding:2px 4px;color:var(--rw-dim);background:transparent;border:1px solid var(--rw-line);cursor:pointer}
+.rw-p52-point-size{display:flex;align-items:center;gap:7px;padding:2px 5px 5px 49px;font-size:10px;color:var(--rw-dim)}
+.rw-p52-point-size label{flex:1}.rw-p52-point-size input{width:68px;min-width:0;min-height:22px;background:var(--rw-panel);border:1px solid var(--rw-line);color:var(--rw-text)}
+
+/* V1 — shared 2D/3D Toggle + Split inside the existing focused Workspace.
+   The same #viewport WebGL canvas is moved, not copied or rebuilt. */
+.rw-profile-header .rw-v1-modes{display:inline-flex;flex:none;align-items:center;gap:1px;padding:0 5px;border-left:1px solid var(--rw-line);border-right:1px solid var(--rw-line)}
+.rw-profile-header .rw-v1-modes button{width:26px;min-width:26px;height:25px;padding:3px;color:var(--rw-dim);border:0;background:transparent}
+.rw-profile-header .rw-v1-modes button[aria-pressed="true"]{color:var(--rw-text);background:var(--rw-selected);box-shadow:inset 0 -1px var(--rw-active)}
+.rw-profile-header .rw-v1-modes button:hover{background:var(--rw-hover)}
+.rw-profile-header .rw-v1-modes button .rw-tool-svg{height:17px;width:17px}
+.rw-profile-workspace .rw-profile-2d-body{display:flex;align-items:stretch;justify-content:stretch;min-width:0;min-height:0}
+.rw-v1-surface{position:relative;display:flex;flex-direction:column;flex:1 1 100%;min-width:0;min-height:0;overflow:hidden}
+.rw-v1-surface[hidden],.rw-v1-divider[hidden]{display:none!important}
+.rw-v1-surface-2d{background:var(--rw-panel)}
+.rw-v1-surface-2d>.rw-profile-svg{width:100%;height:100%;flex:1 1 auto;min-width:0;min-height:0;display:block}
+.rw-v1-surface-2d>.rw-profile-note{z-index:3}
+.rw-v1-surface-3d>.viewport{position:relative;display:block;width:100%;height:100%;flex:1 1 auto;min-width:0;min-height:0}
+.rw-v1-divider{flex:0 0 6px;background:var(--rw-panel);border-left:1px solid var(--rw-line);border-right:1px solid var(--rw-line);cursor:col-resize;touch-action:none;z-index:2}
+.rw-v1-divider:hover,.rw-v1-divider:focus-visible{background:var(--rw-active);outline:0}
+.rw-v1-divider:focus-visible{box-shadow:0 0 0 2px var(--rw-focus)}
+.rw-profile-2d-body[data-preview-mode="split"] .rw-v1-surface{flex-grow:0;flex-shrink:0}
+@media(max-width:850px){.rw-profile-header{gap:4px;padding:0 5px}.rw-profile-header .rw-profile-label{font-size:9px}.rw-profile-header .rw-v1-modes{padding:0 2px}}
+
+/* P6.2 — single compact junction row, all controls using shared SVG glyphs. */
+.rw-p6-section{padding-top:5px;padding-bottom:7px}
+.rw-p6-section>.rw-profile-inspector-heading{padding-bottom:4px}
+.rw-p6-section .rw-profile-inspector-content{display:flex;flex-direction:column;gap:3px}
+.rw-p6-junction-row{display:flex;flex-wrap:nowrap;align-items:center;gap:3px;min-width:0;min-height:25px}
+.rw-p6-junction-pick{flex:0 0 47px;min-width:0;height:24px;white-space:nowrap;padding:0 2px;border:0;border-left:2px solid transparent;background:transparent;color:var(--rw-dim);font-size:10px;line-height:1;text-align:left;cursor:pointer}
+.rw-p6-junction-pick[aria-pressed="true"]{border-left-color:var(--rw-active);color:var(--rw-text);background:var(--rw-selected)}
+.rw-p6-junction-pick:hover{background:var(--rw-hover)}
+.rw-p6-junction-row .rw-p6-tool{flex:0 0 23px;width:23px;height:23px;padding:2px;border:1px solid transparent}
+.rw-p6-junction-row .rw-p6-tool .rw-tool-svg{display:block;width:16px;height:16px;stroke:currentColor;fill:none;margin:auto}
+.rw-p6-junction-row .rw-p6-tool[aria-pressed="true"]{color:var(--rw-active-hi);background:var(--rw-selected);border-color:var(--rw-line)}
+.rw-p6-junction-row .rw-p6-tool:disabled{opacity:.28;cursor:default}
+.rw-p6-junction-row .rw-p6-size{flex:1 1 54px;width:0;min-width:36px;height:23px;text-align:right;font-variant-numeric:tabular-nums}
+.rw-p6-junction-row :focus-visible{outline:2px solid var(--rw-focus);outline-offset:1px}
+

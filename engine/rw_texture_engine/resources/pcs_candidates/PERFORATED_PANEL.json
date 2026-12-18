@@ -1,0 +1,357 @@
+{
+  "schema": "rw.texture.recipe/0.4",
+  "domain": "texture2d",
+  "id": "pcs_perforated_panel",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "width",
+      "type": "U.float",
+      "quantity": "length",
+      "default": 80,
+      "visibility": "public",
+      "unit": "mm",
+      "min": 40,
+      "max": 90
+    },
+    {
+      "id": "margin",
+      "type": "U.float",
+      "quantity": "length",
+      "default": 10,
+      "visibility": "public",
+      "unit": "mm",
+      "min": 5,
+      "max": 15
+    },
+    {
+      "id": "counts",
+      "type": "U.ivec2",
+      "quantity": "count",
+      "default": [
+        5,
+        3
+      ],
+      "visibility": "public",
+      "min": [
+        2,
+        2
+      ],
+      "max": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "radius",
+      "type": "U.float",
+      "quantity": "length",
+      "default": 3,
+      "visibility": "public",
+      "unit": "mm",
+      "min": 1,
+      "max": 4
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "panel",
+      "op": "shape2.rectangle@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "sizeMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                80,
+                60
+              ]
+            },
+            "source": {
+              "kind": "components",
+              "items": {
+                "x": {
+                  "kind": "param",
+                  "paramId": "width"
+                },
+                "y": {
+                  "kind": "expr",
+                  "language": "rw.quantity.ast/1",
+                  "ast": {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "input": "w"
+                      },
+                      {
+                        "const": 0.75
+                      }
+                    ]
+                  },
+                  "refs": {
+                    "w": {
+                      "kind": "param",
+                      "paramId": "width"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hole",
+      "op": "shape2.circle@1",
+      "inputs": {
+        "centerMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                0,
+                0
+              ]
+            }
+          }
+        },
+        "radiusMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 3
+            },
+            "source": {
+              "kind": "param",
+              "paramId": "radius"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "grid",
+      "op": "array.rectangular@1",
+      "inputs": {
+        "shape": {
+          "node": "hole",
+          "port": "shape"
+        },
+        "arrayCounts": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                5,
+                3
+              ]
+            },
+            "source": {
+              "kind": "param",
+              "paramId": "counts"
+            }
+          }
+        },
+        "pitchOrExtentXYMm": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                15,
+                20
+              ]
+            },
+            "source": {
+              "kind": "components",
+              "items": {
+                "x": {
+                  "kind": "expr",
+                  "language": "rw.quantity.ast/1",
+                  "ast": {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "input": "size"
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "input": "m"
+                              },
+                              {
+                                "const": 2
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "input": "n"
+                          },
+                          {
+                            "const": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "refs": {
+                    "size": {
+                      "kind": "input",
+                      "nodeId": "panel",
+                      "portId": "sizeMm",
+                      "component": "x"
+                    },
+                    "m": {
+                      "kind": "param",
+                      "paramId": "margin"
+                    },
+                    "n": {
+                      "kind": "param",
+                      "paramId": "counts",
+                      "component": "x"
+                    }
+                  }
+                },
+                "y": {
+                  "kind": "expr",
+                  "language": "rw.quantity.ast/1",
+                  "ast": {
+                    "op": "div",
+                    "args": [
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "input": "size"
+                          },
+                          {
+                            "op": "mul",
+                            "args": [
+                              {
+                                "input": "m"
+                              },
+                              {
+                                "const": 2
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "sub",
+                        "args": [
+                          {
+                            "input": "n"
+                          },
+                          {
+                            "const": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "refs": {
+                    "size": {
+                      "kind": "input",
+                      "nodeId": "panel",
+                      "portId": "sizeMm",
+                      "component": "y"
+                    },
+                    "m": {
+                      "kind": "param",
+                      "paramId": "margin"
+                    },
+                    "n": {
+                      "kind": "param",
+                      "paramId": "counts",
+                      "component": "y"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "spacingMode": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": "pitch"
+            }
+          }
+        },
+        "alignment": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": "center"
+            }
+          }
+        },
+        "rotationDeg": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "cut",
+      "op": "shape2.difference@1",
+      "inputs": {
+        "a": {
+          "node": "panel",
+          "port": "shape"
+        },
+        "b": {
+          "node": "grid",
+          "port": "shape"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "result",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "cut",
+        "port": "shape",
+        "conversion": {
+          "policy": "shapeMask@1"
+        }
+      }
+    }
+  ]
+}

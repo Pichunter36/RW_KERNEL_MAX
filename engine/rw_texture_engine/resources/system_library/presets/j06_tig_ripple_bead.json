@@ -1,0 +1,26 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "j06_tig_ripple_bead",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "joint_ripple",
+    "revisionSha256": "9fd73eb250f63b46574ee4fc80812ecbc9a950494f330d79b9ddad24b85a3467"
+  },
+  "tileSizeMm": [
+    60,
+    24
+  ],
+  "defaults": {
+    "count": 12,
+    "pitchMm": 3,
+    "heightMm": 1.2,
+    "bevelMm": 1.2,
+    "profileMode": "round",
+    "featureRoughness": 0.48
+  },
+  "presentation": {
+    "name": "TIG Ripple Bead",
+    "category": "Joints, Seams & Seals",
+    "description": "J06 · Repeated raised crowns clipped to base bead, projected weld appearance. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

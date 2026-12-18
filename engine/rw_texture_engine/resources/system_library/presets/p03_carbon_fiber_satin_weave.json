@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p03_carbon_fiber_satin_weave",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fiber_finish",
+    "revisionSha256": "425000af2861e9c774367c3d7e18193155c2e85e97379816ff748c1b3854b7e6"
+  },
+  "tileSizeMm": [
+    10,
+    10
+  ],
+  "defaults": {
+    "microMode": "weaveSatin",
+    "periodMm": [
+      5,
+      5
+    ],
+    "axis": "u",
+    "reliefMm": 0.024,
+    "colorLow": [
+      0.016,
+      0.018,
+      0.021
+    ],
+    "colorHigh": [
+      0.055,
+      0.06,
+      0.066
+    ],
+    "roughLow": 0.25,
+    "roughHigh": 0.41,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Carbon Fiber — Satin Weave",
+    "category": "Composites & Polymers",
+    "description": "P03 · Five-tow satin-like staggered crossover approximation. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

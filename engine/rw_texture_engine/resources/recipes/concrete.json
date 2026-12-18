@@ -1,0 +1,374 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "concrete",
+  "tile": {
+    "defaultSizeMm": [
+      400,
+      400
+    ],
+    "boundary": "wrap"
+  },
+  "parameters": [
+    {
+      "id": "macroCells",
+      "type": "U.ivec2",
+      "default": [
+        5,
+        5
+      ],
+      "label": "macro cells U / V"
+    },
+    {
+      "id": "grainCells",
+      "type": "U.ivec2",
+      "default": [
+        48,
+        48
+      ],
+      "label": "grain cells U / V"
+    },
+    {
+      "id": "grainBlend",
+      "type": "U.float",
+      "default": 0.35,
+      "label": "Grain blend",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "colorLow",
+      "type": "U.color3",
+      "default": [
+        0.15,
+        0.14,
+        0.12
+      ],
+      "label": "Dark · linear RGB"
+    },
+    {
+      "id": "colorHigh",
+      "type": "U.color3",
+      "default": [
+        0.4,
+        0.38,
+        0.34
+      ],
+      "label": "Light · linear RGB"
+    },
+    {
+      "id": "roughLow",
+      "type": "U.float",
+      "default": 0.92,
+      "label": "Roughness low",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "roughHigh",
+      "type": "U.float",
+      "default": 0.7,
+      "label": "Roughness high",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "reliefMm",
+      "type": "U.float",
+      "default": 0.7,
+      "label": "Relief",
+      "min": 0,
+      "max": 5,
+      "unit": "mm"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "uv",
+      "op": "coord.uv@1",
+      "inputs": {}
+    },
+    {
+      "id": "macro",
+      "op": "noise.fbm@1",
+      "inputs": {
+        "uv": {
+          "node": "uv",
+          "port": "out"
+        },
+        "cells": {
+          "param": "macroCells"
+        },
+        "seedOffset": {
+          "value": 0
+        },
+        "octaves": {
+          "value": 3
+        },
+        "lacunarity": {
+          "value": 2
+        },
+        "gain": {
+          "value": 0.5
+        }
+      }
+    },
+    {
+      "id": "grain",
+      "op": "noise.gradient@1",
+      "inputs": {
+        "uv": {
+          "node": "uv",
+          "port": "out"
+        },
+        "cells": {
+          "param": "grainCells"
+        },
+        "seedOffset": {
+          "value": 19
+        }
+      }
+    },
+    {
+      "id": "grainRemap",
+      "op": "math.scaleBias@1",
+      "inputs": {
+        "x": {
+          "node": "grain",
+          "port": "out"
+        },
+        "scale": {
+          "value": 0.5
+        },
+        "bias": {
+          "value": 0.5
+        }
+      }
+    },
+    {
+      "id": "grain01",
+      "op": "math.clamp@1",
+      "inputs": {
+        "x": {
+          "node": "grainRemap",
+          "port": "out"
+        },
+        "low": {
+          "value": 0
+        },
+        "high": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "surfaceWeight",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "param": "grainBlend"
+        }
+      }
+    },
+    {
+      "id": "surface",
+      "op": "math.mix@1",
+      "inputs": {
+        "a": {
+          "node": "macro",
+          "port": "out"
+        },
+        "b": {
+          "node": "grain01",
+          "port": "out"
+        },
+        "t": {
+          "node": "surfaceWeight",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "heightSafe",
+      "op": "math.clamp@1",
+      "inputs": {
+        "x": {
+          "node": "surface",
+          "port": "out"
+        },
+        "low": {
+          "value": 0
+        },
+        "high": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "colorLow",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorLow"
+        }
+      }
+    },
+    {
+      "id": "colorHigh",
+      "op": "field.constant.color3@1",
+      "inputs": {
+        "value": {
+          "param": "colorHigh"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "color.mix@1",
+      "inputs": {
+        "a": {
+          "node": "colorLow",
+          "port": "out"
+        },
+        "b": {
+          "node": "colorHigh",
+          "port": "out"
+        },
+        "t": {
+          "node": "heightSafe",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "roughLow",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "param": "roughLow"
+        }
+      }
+    },
+    {
+      "id": "roughHigh",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "param": "roughHigh"
+        }
+      }
+    },
+    {
+      "id": "rough",
+      "op": "math.mix@1",
+      "inputs": {
+        "a": {
+          "node": "roughLow",
+          "port": "out"
+        },
+        "b": {
+          "node": "roughHigh",
+          "port": "out"
+        },
+        "t": {
+          "node": "heightSafe",
+          "port": "out"
+        }
+      }
+    },
+    {
+      "id": "roughSafe",
+      "op": "math.clamp@1",
+      "inputs": {
+        "x": {
+          "node": "rough",
+          "port": "out"
+        },
+        "low": {
+          "value": 0
+        },
+        "high": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "normal",
+      "op": "normal.fromHeight@1",
+      "inputs": {
+        "height": {
+          "node": "heightSafe",
+          "port": "out"
+        },
+        "amplitudeMm": {
+          "param": "reliefMm"
+        },
+        "boundary": {
+          "value": "wrap"
+        }
+      }
+    },
+    {
+      "id": "metal",
+      "op": "field.constant.float@1",
+      "inputs": {
+        "value": {
+          "value": 0
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "source": {
+        "node": "color",
+        "port": "out"
+      },
+      "encoding": "srgb8.rgb"
+    },
+    {
+      "id": "roughness",
+      "semantic": "roughness",
+      "source": {
+        "node": "roughSafe",
+        "port": "out"
+      },
+      "encoding": "data8.r"
+    },
+    {
+      "id": "height",
+      "semantic": "height",
+      "source": {
+        "node": "heightSafe",
+        "port": "out"
+      },
+      "encoding": "data16.r"
+    },
+    {
+      "id": "normal",
+      "semantic": "normalTS",
+      "source": {
+        "node": "normal",
+        "port": "out"
+      },
+      "encoding": "normal8.rgb"
+    },
+    {
+      "id": "metalness",
+      "semantic": "metalness",
+      "source": {
+        "node": "metal",
+        "port": "out"
+      },
+      "encoding": "data8.r"
+    }
+  ],
+  "presentation": {
+    "name": "Concrete",
+    "category": "Architectural",
+    "description": "Multiscale value/fBm and gradient detail; no baked lighting. Periodic noise, approximate surface."
+  }
+}

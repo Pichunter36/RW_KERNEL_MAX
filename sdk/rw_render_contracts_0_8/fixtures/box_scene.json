@@ -1,0 +1,131 @@
+{
+  "contract": "rw.render/0.8",
+  "revision": 1,
+  "epochs": {
+    "geometry": 1,
+    "transform": 1,
+    "appearance": 1
+  },
+  "units": "mm",
+  "up": "Z",
+  "handedness": "RH",
+  "meshes": [
+    {
+      "id": "mesh.box",
+      "positions": [
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      "indices": [
+        0,
+        1,
+        2,
+        0,
+        2,
+        3,
+        4,
+        6,
+        5,
+        4,
+        7,
+        6,
+        0,
+        4,
+        5,
+        0,
+        5,
+        1,
+        1,
+        5,
+        6,
+        1,
+        6,
+        2,
+        2,
+        6,
+        7,
+        2,
+        7,
+        3,
+        3,
+        7,
+        4,
+        3,
+        4,
+        0
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat.neutral",
+      "baseColor": [
+        0.65,
+        0.67,
+        0.7,
+        1
+      ],
+      "metallic": 0.05,
+      "roughness": 0.55
+    }
+  ],
+  "lights": [
+    {
+      "id": "light.key",
+      "kind": "directional",
+      "direction": [
+        -0.4,
+        -0.5,
+        -0.7
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": "instance.box",
+      "meshId": "mesh.box",
+      "materialId": "mat.neutral",
+      "transform": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "sceneId": "synthetic.box.01"
+}

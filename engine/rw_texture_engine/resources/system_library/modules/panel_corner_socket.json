@@ -1,0 +1,180 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Corner Socket Head Layout",
+  "moduleId": "panel_corner_socket",
+  "version": "1.0.0",
+  "contextPolicy": "metricAbsoluteClamp",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_panel_corner_socket",
+    "tile": {
+      "defaultSizeMm": [
+        300,
+        200
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "headRadiusMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Head Radius",
+        "group": "Dimensions",
+        "min": 4,
+        "max": 15,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "driveRadiusMm",
+        "type": "U.float",
+        "default": 2.5,
+        "label": "Drive Radius",
+        "group": "Dimensions",
+        "min": 0.25,
+        "max": 3,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "headSpanMm",
+        "type": "U.vec2",
+        "default": [
+          240,
+          150
+        ],
+        "label": "Fastener Center Span",
+        "group": "Layout",
+        "unit": "mm"
+      }
+    ],
+    "dependencies": {
+      "source": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_8a371813bdbea2943ed9a72c4ad16140cd64d3ccfe59b64da248a7473ad116ef",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "source",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "source"
+          },
+          "p.center": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "p.radiusMm": {
+            "param": "headRadiusMm"
+          },
+          "p.rotationDeg": {
+            "value": 0
+          },
+          "p.heightMm": {
+            "value": 2
+          },
+          "p.bevelMm": {
+            "value": 0.6
+          },
+          "p.profileMode": {
+            "value": "smooth"
+          },
+          "p.driveRadiusMm": {
+            "param": "driveRadiusMm"
+          },
+          "p.driveDepthMm": {
+            "value": 0.8
+          },
+          "p.driveBevelMm": {
+            "value": 0.2
+          }
+        }
+      },
+      {
+        "id": "heads",
+        "op": "array.corner@1",
+        "inputs": {
+          "shape": {
+            "node": "source",
+            "port": "shape"
+          },
+          "spanMm": {
+            "param": "headSpanMm"
+          },
+          "sourcePivotMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "drives",
+        "op": "array.corner@1",
+        "inputs": {
+          "shape": {
+            "node": "source",
+            "port": "driveShape"
+          },
+          "spanMm": {
+            "param": "headSpanMm"
+          },
+          "sourcePivotMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "rotationDeg": {
+            "value": 0
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "heads",
+        "type": "S.shape2",
+        "source": {
+          "node": "heads",
+          "port": "shape"
+        }
+      },
+      {
+        "id": "drives",
+        "type": "S.shape2",
+        "source": {
+          "node": "drives",
+          "port": "shape"
+        }
+      }
+    ]
+  }
+}

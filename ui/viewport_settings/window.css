@@ -1,0 +1,16 @@
+/* WINDOWS-1: independent native tool window; the controls keep the main UI's CAD styling. */
+html,body.rw-detached-settings { width:100%;height:100%;margin:0;background:var(--rw-bg);overflow:hidden; }
+#vps-root{height:100dvh;display:grid;grid-template-rows:38px minmax(0,1fr) 24px;background:var(--rw-bg)}
+.vps-toolbar{display:flex;align-items:center;gap:9px;background:var(--rw-panel);border-bottom:1px solid var(--rw-line);padding:0 10px}
+.vps-heading{font-size:10px;font-weight:600;letter-spacing:.065em;color:var(--rw-text);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vps-status{font-size:9px;letter-spacing:.045em;color:var(--rw-low);white-space:nowrap}
+#vps-status[data-state="live"]{color:var(--rw-dim)}
+#vps-refresh,#vps-dock{display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--rw-line);background:transparent;color:var(--rw-dim);padding:0}
+#vps-refresh:hover,#vps-dock:hover{color:var(--rw-text);background:var(--rw-hover)}
+#vps-refresh svg,#vps-dock svg{width:15px;height:15px}
+.vps-panel{min-height:0;overflow:auto;overscroll-behavior:contain;padding:9px 14px 16px;background:var(--rw-bg)}
+.vps-panel .rw-visual-settings{width:100%;max-width:none;margin:0;padding:0 0 14px;background:transparent}
+.vps-panel .rw-rt-quality,.vps-panel .rw-visual-lighting,.vps-panel .rw-visual-effects{max-width:none;min-width:0}
+.vps-panel button,.vps-panel input{touch-action:auto}
+.vps-empty{color:var(--rw-low);font-size:11px;line-height:1.6}
+.vps-foot{display:flex;align-items:center;justify-content:space-between;background:var(--rw-panel);border-top:1px solid var(--rw-line);padding:0 10px;font-size:9px;letter-spacing:.04em;color:var(--rw-low)}

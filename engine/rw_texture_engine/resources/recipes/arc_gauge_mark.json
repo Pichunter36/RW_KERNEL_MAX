@@ -1,0 +1,225 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "arc_gauge_mark",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      80
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "sweep",
+      "type": "U.float",
+      "default": 220,
+      "label": "Arc Sweep",
+      "min": 10,
+      "max": 360,
+      "unit": "deg",
+      "group": "Geometry"
+    },
+    {
+      "id": "opacity",
+      "type": "U.float",
+      "default": 0.7,
+      "label": "Sector Opacity",
+      "min": 0,
+      "max": 1,
+      "group": "Geometry"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "arc",
+      "op": "maskShape.arc@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "radiusMm": {
+          "value": 27
+        },
+        "widthMm": {
+          "value": 3
+        },
+        "rotationDeg": {
+          "value": 0
+        },
+        "sweepDeg": {
+          "param": "sweep"
+        }
+      }
+    },
+    {
+      "id": "needle",
+      "op": "maskShape.line@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            7,
+            0
+          ]
+        },
+        "lengthMm": {
+          "value": 19
+        },
+        "widthMm": {
+          "value": 2
+        },
+        "rotationDeg": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "mark",
+      "op": "mask.union@1",
+      "inputs": {
+        "a": {
+          "node": "arc",
+          "port": "mask"
+        },
+        "b": {
+          "node": "needle",
+          "port": "mask"
+        }
+      }
+    },
+    {
+      "id": "sector",
+      "op": "maskShape.sector@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "radiusMm": {
+          "value": 22
+        },
+        "rotationDeg": {
+          "value": 0
+        },
+        "sweepDeg": {
+          "param": "sweep"
+        }
+      }
+    },
+    {
+      "id": "white",
+      "op": "mask.constant@1",
+      "inputs": {
+        "value": {
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "blend",
+      "op": "mask.blend@1",
+      "inputs": {
+        "a": {
+          "node": "mark",
+          "port": "out"
+        },
+        "b": {
+          "node": "white",
+          "port": "out"
+        },
+        "mask": {
+          "node": "sector",
+          "port": "mask"
+        },
+        "opacity": {
+          "param": "opacity"
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "blend",
+          "port": "mask"
+        },
+        "background": {
+          "value": [
+            0.035,
+            0.035,
+            0.035
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "blend",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Arc Gauge Mark",
+    "description": "Arc stroke and radial line combined by Mask Union; a sector controls a second mask using Mask Blend.",
+    "category": "Fundamentals",
+    "nodePositions": {
+      "arc": [
+        0,
+        80
+      ],
+      "needle": [
+        220,
+        80
+      ],
+      "mark": [
+        440,
+        80
+      ],
+      "sector": [
+        660,
+        80
+      ],
+      "white": [
+        880,
+        80
+      ],
+      "blend": [
+        1100,
+        80
+      ],
+      "color": [
+        1320,
+        80
+      ]
+    }
+  }
+}

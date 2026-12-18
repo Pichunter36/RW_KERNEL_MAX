@@ -1,0 +1,79 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Domain Relative Gradient",
+  "moduleId": "domain_gradient",
+  "version": "1.0.0",
+  "contextPolicy": "domainRelative",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_domain_gradient",
+    "tile": {
+      "defaultSizeMm": [
+        100,
+        100
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "axis",
+        "type": "U.enum",
+        "default": "u",
+        "label": "Axis",
+        "group": "Domain",
+        "values": [
+          "u",
+          "v"
+        ]
+      },
+      {
+        "id": "mode",
+        "type": "U.enum",
+        "default": "linear",
+        "label": "Gradient Mode",
+        "group": "Domain",
+        "values": [
+          "linear",
+          "saw",
+          "triangle"
+        ]
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "uv",
+        "op": "coord.uv@1",
+        "inputs": {}
+      },
+      {
+        "id": "gradient",
+        "op": "pattern.gradient@1",
+        "inputs": {
+          "uv": {
+            "node": "uv",
+            "port": "out"
+          },
+          "mode": {
+            "param": "mode"
+          },
+          "axis": {
+            "param": "axis"
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "gradient",
+        "type": "F.float",
+        "source": {
+          "node": "gradient",
+          "port": "out"
+        }
+      }
+    ]
+  }
+}

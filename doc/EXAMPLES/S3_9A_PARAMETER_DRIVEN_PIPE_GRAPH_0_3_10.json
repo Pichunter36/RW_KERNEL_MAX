@@ -1,0 +1,211 @@
+{
+  "description": "Illustrative OperationGraph data for Expression R/Z Profile and one Graph Parameter; construct through UI rather than importing this file.",
+  "graph": {
+    "outputNode": "output",
+    "nextParameterId": 2,
+    "interfaceParameters": [
+      {
+        "uid": "gp_0001",
+        "label": "Tube Length",
+        "valueType": "length",
+        "unit": "mm",
+        "defaultValue": 60.0,
+        "min": 1.0,
+        "max": 1000.0,
+        "animatable": true,
+        "bindings": []
+      }
+    ],
+    "nodes": [
+      {
+        "id": "length_input",
+        "operationId": "rw.operation.input.parameter",
+        "position": [
+          32,
+          200
+        ],
+        "parameters": {
+          "parameterUid": "gp_0001"
+        }
+      },
+      {
+        "id": "profile",
+        "operationId": "rw.operation.profile.expression_rz",
+        "position": [
+          250,
+          100
+        ],
+        "parameters": {
+          "outerDiameter": 24.0,
+          "innerDiameter": 16.0,
+          "length": 60.0,
+          "points": [
+            [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "input": "outerDiameter"
+                  },
+                  {
+                    "const": 2
+                  }
+                ]
+              },
+              {
+                "op": "neg",
+                "args": [
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "input": "length"
+                      },
+                      {
+                        "const": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "input": "outerDiameter"
+                  },
+                  {
+                    "const": 2
+                  }
+                ]
+              },
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "input": "length"
+                  },
+                  {
+                    "const": 2
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "input": "innerDiameter"
+                  },
+                  {
+                    "const": 2
+                  }
+                ]
+              },
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "input": "length"
+                  },
+                  {
+                    "const": 2
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "input": "innerDiameter"
+                  },
+                  {
+                    "const": 2
+                  }
+                ]
+              },
+              {
+                "op": "neg",
+                "args": [
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "input": "length"
+                      },
+                      {
+                        "const": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "id": "revolve",
+        "operationId": "rw.operation.geometry.revolve",
+        "position": [
+          495,
+          100
+        ],
+        "parameters": {
+          "segments": 48
+        }
+      },
+      {
+        "id": "output",
+        "operationId": "rw.operation.output.geometry",
+        "position": [
+          735,
+          100
+        ],
+        "parameters": {}
+      }
+    ],
+    "connections": [
+      {
+        "fromNode": "length_input",
+        "fromPort": "value",
+        "toNode": "profile",
+        "toPort": "length"
+      },
+      {
+        "fromNode": "profile",
+        "fromPort": "profile",
+        "toNode": "revolve",
+        "toPort": "profile"
+      },
+      {
+        "fromNode": "revolve",
+        "fromPort": "geometry",
+        "toNode": "output",
+        "toPort": "port_0001"
+      }
+    ],
+    "dynamicPorts": [
+      {
+        "nodeId": "output",
+        "groupKey": "bodies",
+        "portUid": "port_0001",
+        "label": "Body 1"
+      }
+    ],
+    "nextDynamicPortId": 2
+  },
+  "instanceValues": {
+    "gp_0001": 100.0
+  },
+  "expectedBoundsMM": [
+    24.0,
+    24.0,
+    100.0
+  ]
+}

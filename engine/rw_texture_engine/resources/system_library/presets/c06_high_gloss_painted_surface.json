@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "c06_high_gloss_painted_surface",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "coating_finish",
+    "revisionSha256": "b623043259b3db9d1222341e271ec8794577a41bb5059430d6778522fbab7b10"
+  },
+  "tileSizeMm": [
+    4,
+    4
+  ],
+  "defaults": {
+    "microMode": "flat",
+    "periodMm": [
+      1,
+      1
+    ],
+    "axis": "u",
+    "reliefMm": 0,
+    "colorLow": [
+      0.45,
+      0.055,
+      0.035
+    ],
+    "colorHigh": [
+      0.45,
+      0.055,
+      0.035
+    ],
+    "roughLow": 0.08,
+    "roughHigh": 0.08,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "High Gloss Painted Surface",
+    "category": "Coatings & Treatments",
+    "description": "C06 · Smooth gloss red paint; no baked highlight. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

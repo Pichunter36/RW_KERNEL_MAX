@@ -1,0 +1,23 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i06_circular_manhole",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_manhole",
+    "revisionSha256": "4c62631fe988920357bd839823779b03e5f258c44bdde233a712ad03045067a0"
+  },
+  "tileSizeMm": [
+    200,
+    200
+  ],
+  "defaults": {
+    "panelRadiusMm": 80,
+    "headPcdMm": 128,
+    "headCount": 8
+  },
+  "presentation": {
+    "name": "Circular Manhole",
+    "category": "Industrial Panels",
+    "description": "I06 · Circular cover with eight radial hex heads. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

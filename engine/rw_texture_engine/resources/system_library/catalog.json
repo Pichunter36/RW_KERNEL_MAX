@@ -1,0 +1,787 @@
+{
+  "schema": "rw.texture.systemCatalog/1",
+  "modules": [
+    {
+      "moduleId": "socket_head",
+      "revisionSha256": "fad7dd5b6ebefa43f14715f6854e714706085f2da9de0a17eca27d357a41cfeb"
+    },
+    {
+      "moduleId": "panel_core",
+      "revisionSha256": "c3a6fa7269e32831652f7ff1fe6d6016202465f3a89cd536b7d3db4973010bcf"
+    },
+    {
+      "moduleId": "microstructure_core",
+      "revisionSha256": "b5aa2685324693d9d1ec2c52a291557a8be97e6b0af3a63950a66b0937d73f49"
+    },
+    {
+      "moduleId": "domain_gradient",
+      "revisionSha256": "2bec851e57a86c6d25d11349ddee00a8e3fbc031dde10479bef868d53d36b25d"
+    },
+    {
+      "moduleId": "fixed_reference",
+      "revisionSha256": "7e89d5a81ab2ca1c69febfebe4922001a8db4fc04af2d954253f631b178edbc4"
+    },
+    {
+      "moduleId": "periodic_distance_core",
+      "revisionSha256": "9aaacaa9ffcaea156740c9524344af25c62f9fe20d76c5b3dae80e8eb40f8a57"
+    },
+    {
+      "moduleId": "periodic_relief_core",
+      "revisionSha256": "199c8f5fd6acac6f72290bfc968b0a32772949545253e766dee6230fe4f0a09f"
+    },
+    {
+      "moduleId": "fastener_hex",
+      "revisionSha256": "d2f1c29f4964d39704a74aa67b6be5b506bb099b50f873727570d0fde445ebfb"
+    },
+    {
+      "moduleId": "fastener_socket",
+      "revisionSha256": "8a371813bdbea2943ed9a72c4ad16140cd64d3ccfe59b64da248a7473ad116ef"
+    },
+    {
+      "moduleId": "fastener_slot",
+      "revisionSha256": "a6d9139eb31f9b72ee39db4fdd6eeee33bb853d5a9c1a7e25d95c7fde1a6ce93"
+    },
+    {
+      "moduleId": "fastener_cross",
+      "revisionSha256": "a3e733a4fb20a0aa8f0cb68c797531f5b7edf95af53b42375d8bfd4ce79e4d2f"
+    },
+    {
+      "moduleId": "fastener_lobes",
+      "revisionSha256": "c1b338f44168b07c97bf5f94ca907256c9d81ab87834318d2adb839965326279"
+    },
+    {
+      "moduleId": "fastener_countersunk",
+      "revisionSha256": "ca59a247274d46afb3eb454fa7240250f08aa59f9b3e2dd01337b935bacfcddb"
+    },
+    {
+      "moduleId": "fastener_flush",
+      "revisionSha256": "aa047376c8c08ad84a0bebf31efa5a6df71ad9610e2436c8476bddc226624e9b"
+    },
+    {
+      "moduleId": "fastener_round",
+      "revisionSha256": "7c1c2fac2db9c6935176a5f2c9bf7cf91bb52dbc64cae61cc20d8a0e3e51f613"
+    },
+    {
+      "moduleId": "fastener_blind",
+      "revisionSha256": "5a4e272065e968029d95d3ea046d85ea913985c0b1e0ee59cc65b6a5a7cea28b"
+    },
+    {
+      "moduleId": "fastener_collar",
+      "revisionSha256": "ab3091614e2866ca021ceecccf7083793fb9e7bb7ea5d3a91dbdbe2137e2fbab"
+    },
+    {
+      "moduleId": "fastener_nut",
+      "revisionSha256": "f4e18168174e8d318299009a47398d3510974f3d838e30a3f76ea14460198e7d"
+    },
+    {
+      "moduleId": "annular_profile",
+      "revisionSha256": "60f6ec8d76e453c6f67ed6beeb926b7a4318ecbfdcf6e9f1e92fefce3528a614"
+    },
+    {
+      "moduleId": "joint_recess",
+      "revisionSha256": "19752c20d2edf5c2abb442b59e3bf1913036c504f766e207e1b78e9fd1582e35"
+    },
+    {
+      "moduleId": "joint_bead",
+      "revisionSha256": "7951e5ea4946f793ccbdc907df2d9d61bcaf24089e2d8ed7d49a65ae23132469"
+    },
+    {
+      "moduleId": "joint_lap",
+      "revisionSha256": "d629b7d6abbb95176f9c2b8c176374324ad4c8df83855d0247225173e0295edf"
+    },
+    {
+      "moduleId": "joint_round_row",
+      "revisionSha256": "f7fbc87e71775aec98df9e6faa8a9a0099cd252cd2e0072a907cfaab91fe3ba8"
+    },
+    {
+      "moduleId": "joint_intermit",
+      "revisionSha256": "0ea5224e8503ea9e83ae18c94846cfa43c8d3ff5eb2be2bf27cd162ffe028e60"
+    },
+    {
+      "moduleId": "joint_ripple",
+      "revisionSha256": "bffa08fe6801084465da11aafa434b8c41cbd5ff7c8ef48a1fe5412143d4c765"
+    },
+    {
+      "moduleId": "joint_riveted_seam",
+      "revisionSha256": "98d98e4c19d601c694ea3be4b087947ffc8f12d58d6aa20b5d7ded58d84b1da8"
+    },
+    {
+      "moduleId": "panel_corner_hex",
+      "revisionSha256": "3ca1bdfbe875fe597b4346d64e4a365f7fd0abeec06834a396073e387b77e6e3"
+    },
+    {
+      "moduleId": "panel_corner_socket",
+      "revisionSha256": "9b15a0d29cdc59b35f456fbf80b25d3d9d3a5d6569ea883099906de166cd37e0"
+    },
+    {
+      "moduleId": "panel_corner_slot",
+      "revisionSha256": "178f8c70d01757ec5b69018ce29f747e17bcbb340704a4b0a3c9078bb769f840"
+    },
+    {
+      "moduleId": "panel_border_rivet",
+      "revisionSha256": "e9e7469b9aa5fe5555d17ba22097293a8deccf480bade1c996f4efa3f32fbf64"
+    },
+    {
+      "moduleId": "panel_radial_head",
+      "revisionSha256": "7f87c3a04f44c51aabf0d5dcbe5917df6fce5d985ccbc5fbe5eddf4f05e2badb"
+    },
+    {
+      "moduleId": "panel_outline_core",
+      "revisionSha256": "46b71c896f40a1a5b2d5a82168384e134b62e51b02f17ab1901c0abee1e93172"
+    },
+    {
+      "moduleId": "thermal_blanket_fold_core",
+      "revisionSha256": "95dbb48facaf669bc92c6d8f55d516814cf9c5f4428d895edf6031dde38a6cd0"
+    }
+  ],
+  "presets": [
+    {
+      "presetId": "service_hatch_compact",
+      "revisionSha256": "5a075e32adddb53e623a99236be579af22c2ca9cf5f7c8c9824df18600d61867"
+    },
+    {
+      "presetId": "service_hatch_large",
+      "revisionSha256": "d308597f6d46ade3e5845ace4d28ccbb817c5b5269f9a7641d8d13febb30af9a"
+    },
+    {
+      "presetId": "m01_mill_finish_aluminium",
+      "revisionSha256": "e2a19fade8b78f60874412b55cd1bc45ef841b782e34bd8248e00332e09e38e0"
+    },
+    {
+      "presetId": "m02_brushed_aluminium",
+      "revisionSha256": "469f6226b6515f3f0d7b1e9c60dd64b3a6ef8f122e6dc7ba6b47ad3fd8fcc7c6"
+    },
+    {
+      "presetId": "m03_brushed_stainless_steel",
+      "revisionSha256": "fc1d0eaed13a963b9da224ce310d7d896d39b4471f82ff5b4588086191fdbe0b"
+    },
+    {
+      "presetId": "m04_cold_rolled_stainless",
+      "revisionSha256": "053108610a8fe44ef178c972de626944440509798dbb16b5aec95ba8f12bb166"
+    },
+    {
+      "presetId": "m05_satin_metal",
+      "revisionSha256": "b16ee520dfa20793477e270cf697a3c4c1c53c9ea975f14672b67c2902f86b91"
+    },
+    {
+      "presetId": "m06_mirror_polished_metal",
+      "revisionSha256": "6bae197305f8d25e6a8becd9e0476ff6694572932e25ced0fb2878073bf6612b"
+    },
+    {
+      "presetId": "m07_belt_ground_metal",
+      "revisionSha256": "00cf71bbab2a196c7380cb0161ccdd4171767861afd7ec7789b6fb2d7306cd1d"
+    },
+    {
+      "presetId": "m08_bead_blasted_metal",
+      "revisionSha256": "905ffe8325d925da9e7d34c20dcd307dc2dbed4f90aa38841f977ad68c024265"
+    },
+    {
+      "presetId": "m09_sandblasted_metal",
+      "revisionSha256": "234ba673cd04a4e21e2fc9318f45957ca78219a9cc8e80d665a752310ca6bd8b"
+    },
+    {
+      "presetId": "m10_cast_aluminium",
+      "revisionSha256": "3e897575653dc33927eeccb00db7b9998525fb7500d5eeaa9a4ab948c8d7e439"
+    },
+    {
+      "presetId": "m11_cast_iron",
+      "revisionSha256": "50590bfd901342043eef95cf6fb197c889d99f19d2dd2d7da151f762ea87f205"
+    },
+    {
+      "presetId": "m12_machined_flat_metal",
+      "revisionSha256": "e3b10c501ed84947bf208877d09e4b60e8ffc3a4eeafb5c16c2acd8637d9ba46"
+    },
+    {
+      "presetId": "m13_circular_machined_metal",
+      "revisionSha256": "36db018a1dcf3c322987feff689aac93a28f5d06c4144fa0d9ae1737ce3f75c3"
+    },
+    {
+      "presetId": "m14_turned_metal",
+      "revisionSha256": "52564df7401cb91ae9b39a1d1bed16f172b37408460f3d23eeb30f29dd3fad7e"
+    },
+    {
+      "presetId": "m15_engine_turned_metal",
+      "revisionSha256": "5a140d4527965ad09a73b625e41c149ee89f6f9c6a8635f0e7041f2d2aef2bd3"
+    },
+    {
+      "presetId": "m16_galvanized_steel",
+      "revisionSha256": "ad8f4a437e3d78c8ebc5920f402dd528b08de7a1afd248e89979514fa48c9fec"
+    },
+    {
+      "presetId": "m17_hot_rolled_steel",
+      "revisionSha256": "37c37c2ca1409f03e3c1300181f564714dca04964333bf8fa5e5739c45bc65d4"
+    },
+    {
+      "presetId": "m18_heat_tinted_metal",
+      "revisionSha256": "5956721f22b73912efec64d4445c7ad13ba6e6cf47c7480651166bedca87251c"
+    },
+    {
+      "presetId": "c01_smooth_industrial_paint",
+      "revisionSha256": "57f2278e752d1eac0383fee0c162f4b38142155490f3e000e62f715d324432d3"
+    },
+    {
+      "presetId": "c02_fine_powder_coating",
+      "revisionSha256": "3ed6f4e2cac3e904762fb7f3062c3c628418a00394909c2eadf76b24030c378c"
+    },
+    {
+      "presetId": "c03_coarse_powder_coating",
+      "revisionSha256": "e909e2124f173cf0c74eb90d3a5a5685e1e6bff5e29879881e6d97d2c48c0ffe"
+    },
+    {
+      "presetId": "c04_hammer_tone_enamel",
+      "revisionSha256": "61b15e16f86a59f0b1d28544f0cc20d40e51b4448238075080d1d191ee60a390"
+    },
+    {
+      "presetId": "c05_satin_enamel",
+      "revisionSha256": "22e9417cd162e364d3578029e4129dd862a17064da6be11d3139abc38f497ace"
+    },
+    {
+      "presetId": "c06_high_gloss_painted_surface",
+      "revisionSha256": "3385379dbade44c78d607a405481d1f93d76d42085f6cdc79ea464c07ceba66d"
+    },
+    {
+      "presetId": "c07_anodized_aluminium",
+      "revisionSha256": "941b77c20fa86e07024459f1eba0e494426573f38bf0ef4576e639302dff1b63"
+    },
+    {
+      "presetId": "c08_hard_anodized_aluminium",
+      "revisionSha256": "98a3748d72d8dcaba88cef16f43e6d6887b545df5879d5107bebb0c8b74fdf46"
+    },
+    {
+      "presetId": "c09_aerospace_primer",
+      "revisionSha256": "323613be30c91c8b20d6bd767ace282f17a68199589203db3fd31ae34ac1ae0e"
+    },
+    {
+      "presetId": "c10_conversion_coated_aluminium",
+      "revisionSha256": "6a58fa15015e49b21f4ad3a61f74a4caf3c9fd1e500e8668eb7586a051eb36b5"
+    },
+    {
+      "presetId": "c11_industrial_ceramic_coating",
+      "revisionSha256": "af5a9703d934192de3db52d6dd89a6c042e442b205fb9a81b0b7b3f0defb6a2d"
+    },
+    {
+      "presetId": "c12_anti_slip_coating",
+      "revisionSha256": "4e8670f8e190ecd879bbc55363a258a0b9693a532f06070c5497cb9fa374f841"
+    },
+    {
+      "presetId": "p01_carbon_fiber_plain_weave",
+      "revisionSha256": "3f3281f279b575e6c50e36243d799abfcb438cc217915845415553a572cdeb59"
+    },
+    {
+      "presetId": "p02_carbon_fiber_2_2_twill",
+      "revisionSha256": "f4e526af4339702a7e9f30b1497f5870b68ee80c6f6c2aab01b9713cbcd2ebd9"
+    },
+    {
+      "presetId": "p03_carbon_fiber_satin_weave",
+      "revisionSha256": "d4984b234b8f475de5f267f605e0f794b7926996a1fe4135af17788a503d4655"
+    },
+    {
+      "presetId": "p04_unidirectional_carbon_composite",
+      "revisionSha256": "cf066dbbd87d50bda85dc69634218061442dd1a73de0fdf3c64735a92e7b03f7"
+    },
+    {
+      "presetId": "p05_forged_carbon_appearance",
+      "revisionSha256": "ba4692826238a6ef6cd545054e4d5253e05221fce78a5d75124f1cd1c510619e"
+    },
+    {
+      "presetId": "p06_glass_fiber_composite",
+      "revisionSha256": "887ca112bfac442bbbb81b8957ec5470b220538ac8d4cd4f60c6bee6b200d081"
+    },
+    {
+      "presetId": "p07_aramid_fabric",
+      "revisionSha256": "3714a709cf4b5a39905c4b6d64ed11a0a0175a7bc333211198a1dd25d2f83083"
+    },
+    {
+      "presetId": "p08_molded_abs",
+      "revisionSha256": "720a7bcf23b144f15bb4322bfdda86dc499a6c394e129c0a7c04841d0e26d359"
+    },
+    {
+      "presetId": "p09_molded_nylon",
+      "revisionSha256": "72ce886a02a89e7f35bd70b54bed86a1bc26910d5fee91d83a3744d16de78448"
+    },
+    {
+      "presetId": "p10_hdpe_surface",
+      "revisionSha256": "cdd4b8dae4b0a73605d62431d7a29912c786b97b4a94b5ee3f5c372831a5502e"
+    },
+    {
+      "presetId": "p11_technical_elastomer",
+      "revisionSha256": "3704fdd0cc97eede889bb3a4181819919913a9029f68e8035354edb0ef22692d"
+    },
+    {
+      "presetId": "p12_industrial_rubber",
+      "revisionSha256": "723087bc6c7a70dd1c57e539163262b4623ecbd53d29f57f157b016a80aa35b2"
+    },
+    {
+      "presetId": "f01_diamond_tread_plate",
+      "revisionSha256": "bb3b03f58afec7bc6411cbf2096108180f6fc77e885a2c004ac3e9aa39ed3b65"
+    },
+    {
+      "presetId": "f02_single_bar_tread_plate",
+      "revisionSha256": "5c9f05069d41aad62c5c8c7eeee80d4a543df22e061f047fb4bc6c7cd8886c7f"
+    },
+    {
+      "presetId": "f03_two_bar_tread_plate",
+      "revisionSha256": "a1a7a843e24e950cfbe6b8d90b4c0efe12da728c5caee8315f742d29a90313a6"
+    },
+    {
+      "presetId": "f04_five_bar_tread_plate",
+      "revisionSha256": "58877c29a577c1a4d9234774ed0108e8ad880fa2ad906338aaf1571edef4dd7f"
+    },
+    {
+      "presetId": "f05_raised_round_dimple_sheet",
+      "revisionSha256": "cbf5f54fb4b179a8ff8a16c1f44c2ebabb45f25a61d63c164febc48f2a8cc2b2"
+    },
+    {
+      "presetId": "f06_recessed_dimple_sheet",
+      "revisionSha256": "2972104c312a302926b75eebee7122010e11f516f8cec767eac8c08df8c7595c"
+    },
+    {
+      "presetId": "f07_diamond_embossed_sheet",
+      "revisionSha256": "1ac06664e49ee84e0b4e4f2f53f7bf4ffe126e9475a91f31602ebf353f7c14d3"
+    },
+    {
+      "presetId": "f08_square_embossed_sheet",
+      "revisionSha256": "87eb7ec22d6b7c4dc8a0a169f71e868e984078e5c1e6cfe9d38d506066bb5d9b"
+    },
+    {
+      "presetId": "f09_sinusoidal_corrugated_sheet",
+      "revisionSha256": "25c90131b647e54814d85c64d0ac7027030029b494b50196333f285137b4b92c"
+    },
+    {
+      "presetId": "f10_trapezoidal_corrugated_sheet",
+      "revisionSha256": "39b48db90bc34918f1e5686b2b8fb577378f19d6890ced157d94ae99d43e9fed"
+    },
+    {
+      "presetId": "f11_ribbed_metal_sheet",
+      "revisionSha256": "7741e8eaaf2486ca266b5354a1b569db171e9bee8d47dae50943f7c05e0f4196"
+    },
+    {
+      "presetId": "f12_stiffening_bead_sheet",
+      "revisionSha256": "0b0bf1a7eeeadcfcdf7cb52e0a469381028cb29a62546bc59e447cffef9f6b57"
+    },
+    {
+      "presetId": "f13_straight_knurled_surface",
+      "revisionSha256": "6e04627fc66c193ab76c6edc6d01e063beb15b1b519ee661863fea54cb34a3aa"
+    },
+    {
+      "presetId": "f14_diamond_knurled_surface",
+      "revisionSha256": "53cf6c531d4f53de94b726cedb93a0365aaf9533b58babfedf928d082cb82d02"
+    },
+    {
+      "presetId": "h01_round_perforation_straight",
+      "revisionSha256": "653f25ef03c4262eea04fac3107f86dccda310982a0819cca62b42147f2ad542"
+    },
+    {
+      "presetId": "h02_round_perforation_staggered",
+      "revisionSha256": "0b88316a8113f745e6fba3a0936fc594f3a69c24ceb40d2c9b2914f2d94a7de1"
+    },
+    {
+      "presetId": "h03_square_perforation",
+      "revisionSha256": "c598215adc325c365a30744a69e01506a1eb1593df2c74c8fc7d37c1b69da6f9"
+    },
+    {
+      "presetId": "h04_rectangular_perforation",
+      "revisionSha256": "6955e59fc53e99c66207f95c7ebf97042bf04047ea7fc00b4dc8826684dcb3be"
+    },
+    {
+      "presetId": "h05_hexagonal_perforation",
+      "revisionSha256": "3594810064e4c0904e1a76a56ca47bfbdc0bb5c8c103f07e221f68ff8d908624"
+    },
+    {
+      "presetId": "h06_diamond_perforation",
+      "revisionSha256": "dd334649b09bfab8dd72466b5826f2d68188c0e00ae7eef5925f5a7d1803262e"
+    },
+    {
+      "presetId": "h07_capsule_slot_perforation",
+      "revisionSha256": "8f199d7ad987eb62df30cb821ba04e17bb4a4c5b5793014a0766410c135f4f6b"
+    },
+    {
+      "presetId": "h08_staggered_slot_perforation",
+      "revisionSha256": "be5c589042567efb0c1be498334aafb884c3a4818b1c71515686695ea0056528"
+    },
+    {
+      "presetId": "h09_microperforated_sheet",
+      "revisionSha256": "8fa995e66ae7fb63fa3c93b9cf558550e79b854c8c991f7b7da773f6c191d28f"
+    },
+    {
+      "presetId": "h10_conical_perforation",
+      "revisionSha256": "4c8066b7d29b0c0ad1a233b22ee8d5731478659c38598203427ca3e240545ea3"
+    },
+    {
+      "presetId": "h11_flanged_hole_sheet",
+      "revisionSha256": "06b5a2a6e9f6615960710579e7d69769504943ebfb490cd8d106e96b8263cf75"
+    },
+    {
+      "presetId": "h12_expanded_metal_mesh",
+      "revisionSha256": "285778dcddf898eb8386044dadec3dab7dd3dc381ee06c75e1ff661fd906b405"
+    },
+    {
+      "presetId": "h13_woven_wire_mesh",
+      "revisionSha256": "7dbe94fbd36fcc460e58f84cd89b2f2351ef633f8bc5238309ad92834c2f828d"
+    },
+    {
+      "presetId": "h14_welded_wire_grid",
+      "revisionSha256": "95f42c6221968e51e151f1c10fb6ce08c09830176aac79db1b9f4a29ec99f88a"
+    },
+    {
+      "presetId": "k01_hex_bolt",
+      "revisionSha256": "b2e91f60382dee231af2d1fb0ee92e739e4d85dae4c3e11946b7ad42281234b2"
+    },
+    {
+      "presetId": "k02_hex_socket",
+      "revisionSha256": "b09b2548d4df69de25d5d2ee57775630ab83d87f981a4db5992bfbbc72674a98"
+    },
+    {
+      "presetId": "k03_button_head",
+      "revisionSha256": "2428a902f06e0977e1069aaa79b169a456a5f2f94bf7222028a366742755e47f"
+    },
+    {
+      "presetId": "k04_slotted_screw",
+      "revisionSha256": "da0ee3db4bd687b985b68594b69c2076dac66263bb879fb9fa79f8aa159103bd"
+    },
+    {
+      "presetId": "k05_cross_recess",
+      "revisionSha256": "7bc682e7fed655b10283cf680d08c7c92315aace3b410e5950cc8d62eb4e13f3"
+    },
+    {
+      "presetId": "k06_six_lobe_socket",
+      "revisionSha256": "c1efc232cf99ff2dd2020571c3925aa6b9256f6d1bd197a347f7d3a936a36035"
+    },
+    {
+      "presetId": "k07_countersunk",
+      "revisionSha256": "cc175eac36132225ef2d1d1dc58f31b7ab4098b80009990e9c72e2e2784cbaa6"
+    },
+    {
+      "presetId": "k08_flush_rivet",
+      "revisionSha256": "c8ef4d0f36e7aa3099b95d3d4153245b1d126080434d51ff4ea3008883e8e3f7"
+    },
+    {
+      "presetId": "k09_dome_rivet",
+      "revisionSha256": "f48fa07147347728da8417549aa1893b3fc7bec5aeaaea3754c466a881f9ed4d"
+    },
+    {
+      "presetId": "k10_blind_rivet",
+      "revisionSha256": "1e55c11ed94a667bdcbedee566a34e59d085b75abebffdb75d1fc0f5fbd2aa4a"
+    },
+    {
+      "presetId": "k11_lockbolt",
+      "revisionSha256": "d83784e1951583fc9df98412454df68a5c8da1c891b48c5deeab236f8814ae21"
+    },
+    {
+      "presetId": "k12_hex_nut",
+      "revisionSha256": "ae6b79f43183e1893e7a4047d701fc5e9ad5ae738c1b2a8de499b01517a6cbb7"
+    },
+    {
+      "presetId": "k13_washer",
+      "revisionSha256": "cea9f83470a3e33210eb84018281e095b10a683af23d5bdd817c2d023678e183"
+    },
+    {
+      "presetId": "k14_quarter_turn",
+      "revisionSha256": "7270721e080e79b057b1b072dc75fd4327f0e03c6cb693a5713c3be308a6ad2c"
+    },
+    {
+      "presetId": "j01_butt_joint",
+      "revisionSha256": "effee835beac46d7e32c5092616aa69c6f4322576e7bc10931d9b6345837be3c"
+    },
+    {
+      "presetId": "j02_lap_joint",
+      "revisionSha256": "8d60fd4f6079fce77e7c2a5f37931d9570a47910f2a01bd45de655ca87cb112f"
+    },
+    {
+      "presetId": "j03_v_groove_seam",
+      "revisionSha256": "d2690cdcf9bbf9ea5e3879ad9c9fcab24f7e14bdf5b59ba8f6e55a062d7df65a"
+    },
+    {
+      "presetId": "j04_u_groove_seam",
+      "revisionSha256": "64d76a3f26974c1da2493320d09a1bc952352c40a6c84c841d883f9372510bd2"
+    },
+    {
+      "presetId": "j05_weld_bead",
+      "revisionSha256": "2ecda4bc801992d06684645455c8fedfcded3df0141b2491eb92286117dfd38f"
+    },
+    {
+      "presetId": "j06_tig_ripple_bead",
+      "revisionSha256": "40bf1ef1dfc6689e3df4984eea6e3c6509b94aef775f5bf295d7091347986d06"
+    },
+    {
+      "presetId": "j07_intermittent_weld",
+      "revisionSha256": "8be027718078ca9adf461c8cc314697da3bfe9866126aeb02097974c38d1f487"
+    },
+    {
+      "presetId": "j08_spot_weld_row",
+      "revisionSha256": "0059dc4ecf0aa9b5d00fec0d0595a1e5bfe84d50699a651d1a84fdb5de293d15"
+    },
+    {
+      "presetId": "j09_riveted_seam",
+      "revisionSha256": "ad67504b0e5cb7bc160fd2ffe75065cb0733e238f9323c0b8ba7705a20fbd74c"
+    },
+    {
+      "presetId": "j10_sealant_bead",
+      "revisionSha256": "77780660fddd37ec25e076a8d1bd2de1b854ca0a13e9ebac8618ecaaee7373b3"
+    },
+    {
+      "presetId": "j11_gasket_channel",
+      "revisionSha256": "226a1b5320265424bbddea293f9f7c04020eeca13967aacef53afb35f9624d82"
+    },
+    {
+      "presetId": "j12_o_ring_seal",
+      "revisionSha256": "971c58d49d20d10130175494efa9b6c9af5cbbb180aa97792ede74ea2fe1e1f7"
+    },
+    {
+      "presetId": "v01_horizontal_slots",
+      "revisionSha256": "518aacfd392d4e905766f3883c32039d89f05161872ef749f8f9f9e91ab113b6"
+    },
+    {
+      "presetId": "v02_vertical_slots",
+      "revisionSha256": "b4a53d7d5924936b247d7998b9f66895c293655f85800e076dc357d7961beaed"
+    },
+    {
+      "presetId": "v03_stamped_louvers",
+      "revisionSha256": "d7937ff16dac5d310992128fb59623b3225498fcfd8fa639cda108867bc003b1"
+    },
+    {
+      "presetId": "v04_stationary_louvers",
+      "revisionSha256": "81c28412eabaa17200ebdef95982e8a3fcff0e8b651a0d3cc589239aefc89838"
+    },
+    {
+      "presetId": "v05_perforated_grille",
+      "revisionSha256": "71a8579a58571e8e3eb4ed1d7a35931082fa3579a9476e4fad2dc01faaa75fd2"
+    },
+    {
+      "presetId": "v06_hexagonal_grille",
+      "revisionSha256": "a2c17fb0c681b4ba64ba6c66efb745e82d2cc7a0ea53b00261ea20bf0f117e6a"
+    },
+    {
+      "presetId": "v07_round_fan_grille",
+      "revisionSha256": "d527704c364ee5d5da85d8e46f29e97d415df30ce0db23819f07ea744d40b21f"
+    },
+    {
+      "presetId": "v08_concentric_grille",
+      "revisionSha256": "be68e6ba429168e9416b64c74e0f690f6065b25a1a91a5857edaa8baf2efcce2"
+    },
+    {
+      "presetId": "v09_radial_vent",
+      "revisionSha256": "5e23a9efabb51085d794c24f7cbc22da07eedf3917a333a1c2d339763ac4334e"
+    },
+    {
+      "presetId": "v10_filter_grille",
+      "revisionSha256": "359ef541de0f03613f6df7b3256aa95da93239a6cf24b987bf87c813bcabfff8"
+    },
+    {
+      "presetId": "v11_cooling_fins",
+      "revisionSha256": "031178749d8701735b0b386297de4dbe97dea8634fe34a98a9919ba86149337f"
+    },
+    {
+      "presetId": "v12_drain_grille",
+      "revisionSha256": "b897a9ad96c66fce510287e4302f289906e305667d8901d2965ac11d610c88df"
+    },
+    {
+      "presetId": "i01_flush_cover",
+      "revisionSha256": "b9d9b04ae6c165b4cf0141fdbdd8094ce7f27502b1cce9ed42c7ca19a1bdeee1"
+    },
+    {
+      "presetId": "i02_raised_cover",
+      "revisionSha256": "de8bc69752bca54b3ec885d83d67e161c368f3c3e9cfc32a7c128ed8cbfddf00"
+    },
+    {
+      "presetId": "i03_recessed_cover",
+      "revisionSha256": "6f87029f7f384b8ee137f564a5a200ce36af80d9ca07623e05eaf47fe8fc4444"
+    },
+    {
+      "presetId": "i04_service_hatch",
+      "revisionSha256": "eefa1ece1b3de8283b3d945ab539278dcf36b2fb94b4532137b9fc31c9c0468c"
+    },
+    {
+      "presetId": "i05_inspection_hatch",
+      "revisionSha256": "54be37502f68e3e13c50bd0278fcf099f20fbbfe353db5e58d1a2b38463c4706"
+    },
+    {
+      "presetId": "i06_circular_manhole",
+      "revisionSha256": "c40ea0dd4d92e0f8e3410d2ecfa0e8d0032c3605ae7247b68885d7dfdb39b22d"
+    },
+    {
+      "presetId": "i07_bolted_panel",
+      "revisionSha256": "713b578bdbd5bc125569a02967a19e7e3f5ea68a641eaf6d9af175df3e7dafa9"
+    },
+    {
+      "presetId": "i08_riveted_panel",
+      "revisionSha256": "c67c5ff11a2d7a61b158ab1a2621191c3b9fa9fd2ea947384d2d2dd57f418e9e"
+    },
+    {
+      "presetId": "i09_sealed_panel",
+      "revisionSha256": "af7df9f90c972037a2ef8b5fde5b69477aedf25024eb429382dd4f0f4edf1cc3"
+    },
+    {
+      "presetId": "i10_hinged_access_door",
+      "revisionSha256": "f03a50fbcb38e61d47df06fb300d089c2b2dbdb0a749027586284789d0641ad9"
+    },
+    {
+      "presetId": "i11_quick_release_panel",
+      "revisionSha256": "8e302cf009eeebb751b58031280469ba1d51577d533e5cd9187513fb5721f732"
+    },
+    {
+      "presetId": "i12_electronics_cover",
+      "revisionSha256": "bd11a993daad91509dbd8c9b6d795d74097d11d66c5349d33f8b3f8bb02c4873"
+    },
+    {
+      "presetId": "i13_rack_front_panel",
+      "revisionSha256": "ce35f3db11e1e0d10d2f0d35b0622dd6ed33439f3238fc0f336177c0dd5c6925"
+    },
+    {
+      "presetId": "i14_connector_panel",
+      "revisionSha256": "fbbf75deb697fe5a3de764cbfa4f9cb858c36a15316cafcb33d3a52588d5b31c"
+    },
+    {
+      "presetId": "i15_control_panel",
+      "revisionSha256": "bd2e80a76ad8fd9f5278720ca31970fdc586ab820f66b34cce58cf765483c88e"
+    },
+    {
+      "presetId": "i16_structural_rib_panel",
+      "revisionSha256": "b06b1be34a4999e2660937fc0ef5f4b4a8ee87ffdc0b80742eca798637921621"
+    },
+    {
+      "presetId": "i17_machined_pocket_panel",
+      "revisionSha256": "7bc99d18d18d7510116a529889d6baf0f9536194d3e784ae612aa085ec236ba8"
+    },
+    {
+      "presetId": "i18_equipment_mount_plate",
+      "revisionSha256": "7d14d3cbccff2b4531d81e8bcb47ecf68a82d3dbd90d9fd7b63cb8d3aebe36c7"
+    },
+    {
+      "presetId": "a01_smooth_aluminium_aircraft_skin",
+      "revisionSha256": "ace4f6d4ffd245cf469a776d35876b1283b9c42d2d5f6b5ac469c09e37e2608d"
+    },
+    {
+      "presetId": "a02_painted_aircraft_skin",
+      "revisionSha256": "9d3bd6bc5fcd4f8e7810eff0aa0862200bf2e61e56ccf6eb02a3f3b68c53268c"
+    },
+    {
+      "presetId": "a03_flush_riveted_skin",
+      "revisionSha256": "76cdc6121de1bf935c57f0bcdd77533d4b9b0ec9cd86c49547d0e11a7654cf15"
+    },
+    {
+      "presetId": "a04_dome_riveted_skin",
+      "revisionSha256": "449dccc1c42f72e029033f44652b928548e9cc5a42ab4cebfdae99df03b6bbfb"
+    },
+    {
+      "presetId": "a05_overlapping_skin_panels",
+      "revisionSha256": "f70275ccf3c916c4ce619ccfa7f72aaac257c7640519a494b64183b439eb94f9"
+    },
+    {
+      "presetId": "a06_staggered_riveted_seam",
+      "revisionSha256": "4ff45b485d5fedba7b62dd1545fe6f5a7fbd18efda5e8d405bfb6419692a1c1e"
+    },
+    {
+      "presetId": "a07_aircraft_inspection_panel",
+      "revisionSha256": "36a09c215d7575ba1ff9ca2dcb3292c18987aff1410f8452b4f452379a57745b"
+    },
+    {
+      "presetId": "a08_quick_release_access_hatch",
+      "revisionSha256": "5922402ddee90a2ae478b1a1c38471c826ac13aa6cf8972fcbf57d47db2aecfe"
+    },
+    {
+      "presetId": "a09_countersunk_fastener_panel",
+      "revisionSha256": "82b119494a3f2e3ada9254898707b7aa155efa4609b6e5259417debc140d7c58"
+    },
+    {
+      "presetId": "a10_aerospace_composite_skin",
+      "revisionSha256": "faf625d33b37e69591b73409ee3f9e1e7c9db4e2727cec94a78f915e09809ead"
+    },
+    {
+      "presetId": "a11_acoustic_liner_surface",
+      "revisionSha256": "b6801d0e6608bd113f3b830b8f94e0e1d7d0256caf47cebaae4b098b9714f26c"
+    },
+    {
+      "presetId": "a12_honeycomb_core_surface",
+      "revisionSha256": "4c0ce8dd06e12e1b96e12228c9d04b738b3c5c748eab44ad71dfcbbb243fad31"
+    },
+    {
+      "presetId": "a13_isogrid_structural_panel",
+      "revisionSha256": "6955603279d43aa099178ebeacc6cb421780c81de7b5275b572a556b778f71ca"
+    },
+    {
+      "presetId": "a14_orthogrid_structural_panel",
+      "revisionSha256": "cda4de07d17ee0b93fa39f6d455f8e424ee8001d1f480252055ed5a384721327"
+    },
+    {
+      "presetId": "s01_gold_mli_blanket",
+      "revisionSha256": "c37a878c7f4ca20ebc7763ec03600f600afffe19623ec0d8097644e6fa614ec8"
+    },
+    {
+      "presetId": "s02_silver_mli_blanket",
+      "revisionSha256": "a4c74066c1f2f6099fb2dbffc470d955a5e4eec2d00350263413e62cf072058e"
+    },
+    {
+      "presetId": "s03_dark_outer_thermal_blanket",
+      "revisionSha256": "549a055ef01f4eca0a9e6e359519effd29a383d6188303c67295d3bf60ef9212"
+    },
+    {
+      "presetId": "s04_mli_seam_attachment_strip",
+      "revisionSha256": "7e97e8b630c2c72d3cfd2181f61d49603d5f09f55212e3563ae5d5bfa4a77fee"
+    },
+    {
+      "presetId": "s05_stitched_thermal_blanket",
+      "revisionSha256": "55a14673d298452899d78b1fa2b9b4688e2baed1b15d092d4c2dfd41dc84e060"
+    },
+    {
+      "presetId": "s06_white_radiator_panel",
+      "revisionSha256": "be7626f28d1eacd0132a36fbef0e2a341c095c3c7a439fa4ea2f7df674d0a281"
+    },
+    {
+      "presetId": "s07_optical_solar_reflector_tiles",
+      "revisionSha256": "039923b886ec6fc412713aac6418afe03c0aeb4f4e57a82fd7b069e52b4965f5"
+    },
+    {
+      "presetId": "s08_solar_cell_module",
+      "revisionSha256": "5af389948daad885bd341f785907d711fec5df9ba85fe97046f21569ead11850"
+    },
+    {
+      "presetId": "s09_solar_array_panel",
+      "revisionSha256": "0e2d1838f996b18b124595c08582b4aca8bd54701b2e054bb270b7046e906173"
+    },
+    {
+      "presetId": "s10_ceramic_thermal_protection_tiles",
+      "revisionSha256": "db3c3915dd7df32d0c3595efad8f5a69db873eae1de567e8fd9788757040b803"
+    },
+    {
+      "presetId": "s11_ablative_heat_shield_appearance",
+      "revisionSha256": "ff7b9a96deca7d5938d70e3e88d60576ade51317c637bbc0860b69dd80cd3b75"
+    },
+    {
+      "presetId": "s12_spacecraft_isogrid_panel",
+      "revisionSha256": "56df7c5af55fc53c9d9164a64ae176ca1dff069ecaa8fa5a4ae0964de10e28aa"
+    },
+    {
+      "presetId": "s13_avionics_equipment_panel",
+      "revisionSha256": "23ed711eeac308715d20df0102748122fe1aacb829bbb5a25f490f1f2249642f"
+    },
+    {
+      "presetId": "s14_spacecraft_modular_equipment_deck",
+      "revisionSha256": "4bd01bc0837ed8e65bc4f68ce8551ce75be1f03d08b2561a40b195d2091a9f12"
+    },
+    {
+      "presetId": "u01_industrial_hazard_stripes",
+      "revisionSha256": "dd1309fece972d794518490e87a6990ff01b7703dabf17bfe3df28809fd89b3c"
+    },
+    {
+      "presetId": "u02_identification_plate",
+      "revisionSha256": "3145703d845f23d378b10a96b37c48d11691d9521b47696587fa38821d9e94cf"
+    },
+    {
+      "presetId": "u03_technical_marking_grid",
+      "revisionSha256": "2bb664b64a863737eeba86143b932a1a88231db1d020c86dbf3a85d8e3b6c225"
+    },
+    {
+      "presetId": "u04_scale_gauge_markings",
+      "revisionSha256": "0c980989df657c8fa57c1fd65cdc31bbe1327e89b54ad1c02c61b9db0074373c"
+    },
+    {
+      "presetId": "u05_industrial_floor_zones",
+      "revisionSha256": "78b91a7152506c214cd4d46dd370b042e839c66f45b73c46c2188dcadd057eba"
+    },
+    {
+      "presetId": "u06_label_decal_layout",
+      "revisionSha256": "6107caf493004612eb3bc93fd266c486b5db1d7720caf42a6278a9eb5a6bb95f"
+    }
+  ]
+}

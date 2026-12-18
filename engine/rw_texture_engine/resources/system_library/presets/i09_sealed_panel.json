@@ -1,0 +1,27 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i09_sealed_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_sealed",
+    "revisionSha256": "c053c278f8d63f77f1d03185a67e1418632e0eb86e248650ff0321367235443a"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "detailColor": [
+      0.045,
+      0.05,
+      0.055
+    ],
+    "detailMetalness": 0,
+    "detailRoughness": 0.72
+  },
+  "presentation": {
+    "name": "Sealed Panel",
+    "category": "Industrial Panels",
+    "description": "I09 · Raised perimeter seal on panel. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

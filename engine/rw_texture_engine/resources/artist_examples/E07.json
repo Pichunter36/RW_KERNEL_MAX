@@ -1,0 +1,101 @@
+{
+  "schema": "rw.texture.recipe/0.3",
+  "domain": "texture2d",
+  "id": "lesson_e07",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "noise",
+      "op": "noise.value@1",
+      "inputs": {
+        "cells": {
+          "value": [
+            8,
+            8
+          ]
+        },
+        "seedOffset": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "multiply",
+      "op": "math.multiply@1",
+      "inputs": {
+        "a": {
+          "node": "noise",
+          "port": "out"
+        },
+        "b": {
+          "value": 0.5
+        }
+      }
+    },
+    {
+      "id": "clamp",
+      "op": "math.clamp@1",
+      "inputs": {
+        "x": {
+          "node": "multiply",
+          "port": "out"
+        },
+        "low": {
+          "value": 0
+        },
+        "high": {
+          "value": 1
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "value",
+      "semantic": "data",
+      "encoding": "data16.r",
+      "source": {
+        "node": "clamp",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "clamp",
+        "port": "out",
+        "conversion": {
+          "policy": "valueMask@1"
+        }
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Noise and Multiply",
+    "category": "Examples / Foundation",
+    "nodePositions": {
+      "noise": [
+        0,
+        0
+      ],
+      "multiply": [
+        280,
+        0
+      ],
+      "clamp": [
+        560,
+        0
+      ]
+    }
+  }
+}

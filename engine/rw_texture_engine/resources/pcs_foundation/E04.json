@@ -1,0 +1,62 @@
+{
+  "schema": "rw.texture.recipe/0.4",
+  "domain": "texture2d",
+  "id": "lesson_e04",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      100
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "dot",
+      "op": "pattern.dot@2",
+      "inputs": {
+        "cells": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": [
+                8,
+                8
+              ]
+            }
+          }
+        },
+        "radius": {
+          "control": {
+            "local": {
+              "kind": "literal",
+              "value": 0.25
+            }
+          }
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data16.r",
+      "source": {
+        "node": "dot",
+        "port": "mask"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Dot",
+    "category": "Examples / Foundation",
+    "nodePositions": {
+      "dot": [
+        0,
+        0
+      ]
+    }
+  }
+}

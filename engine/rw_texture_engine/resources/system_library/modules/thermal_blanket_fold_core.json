@@ -1,0 +1,119 @@
+{
+  "schema": "rw.texture.systemModule/1",
+  "name": "Thermal Blanket Fold Core",
+  "moduleId": "thermal_blanket_fold_core",
+  "version": "1.0.0",
+  "contextPolicy": "domainRelative",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "sys_thermal_blanket_fold_core",
+    "tile": {
+      "defaultSizeMm": [
+        300,
+        200
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "foldCells",
+        "type": "U.ivec2",
+        "default": [
+          5,
+          12
+        ],
+        "label": "Fold Cells XY",
+        "group": "Layout"
+      },
+      {
+        "id": "foldAmplitudeMm",
+        "type": "U.float",
+        "default": 1.2,
+        "label": "Fold Relief",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 4,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "foldSeed",
+        "type": "U.int",
+        "default": 23,
+        "label": "Fold Seed Offset",
+        "group": "Layout",
+        "min": 0,
+        "max": 65535
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "uv",
+        "op": "coord.uv@1",
+        "inputs": {}
+      },
+      {
+        "id": "folds",
+        "op": "noise.fbm@1",
+        "inputs": {
+          "uv": {
+            "node": "uv",
+            "port": "out"
+          },
+          "cells": {
+            "param": "foldCells"
+          },
+          "octaves": {
+            "value": 2
+          },
+          "lacunarity": {
+            "value": 2
+          },
+          "gain": {
+            "value": 0.5
+          },
+          "seedOffset": {
+            "param": "foldSeed"
+          }
+        }
+      },
+      {
+        "id": "foldHeight",
+        "op": "height.fromScalar@1",
+        "inputs": {
+          "source": {
+            "node": "folds",
+            "port": "out"
+          },
+          "amplitudeMm": {
+            "param": "foldAmplitudeMm"
+          },
+          "baseMm": {
+            "value": 0
+          }
+        }
+      }
+    ],
+    "outputs": [],
+    "compositeExports": [
+      {
+        "id": "height",
+        "type": "F.height",
+        "source": {
+          "node": "foldHeight",
+          "port": "height"
+        }
+      },
+      {
+        "id": "folds",
+        "type": "F.float",
+        "source": {
+          "node": "folds",
+          "port": "out"
+        }
+      }
+    ]
+  }
+}

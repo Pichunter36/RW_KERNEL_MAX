@@ -1,0 +1,28 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "a06_staggered_riveted_seam",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "aircraft_double_seam",
+    "revisionSha256": "dfed449648d0ac077afcf13c7d815f6076b23f80c0f472c68fbbe92654ed4105"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelHeightMm": 0.1,
+    "detailHeightMm": 0.5,
+    "detailColor": [
+      0.62,
+      0.64,
+      0.66
+    ],
+    "detailMetalness": 1
+  },
+  "presentation": {
+    "name": "Staggered Riveted Seam",
+    "category": "Aviation Surfaces",
+    "description": "A06 · Offset double rivet rows across shallow seam. Visual appearance only; not engineering simulation."
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "utility_stripe",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_utility_stripe",
+    "tile": {
+      "defaultSizeMm": [
+        200,
+        120
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "baseColor",
+        "type": "U.color3",
+        "default": [
+          0.06,
+          0.065,
+          0.07
+        ],
+        "label": "Base Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "markColor",
+        "type": "U.color3",
+        "default": [
+          0.85,
+          0.58,
+          0.035
+        ],
+        "label": "Mark Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "roughness",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "markHeightMm",
+        "type": "U.float",
+        "default": 0.02,
+        "label": "Mark Relief",
+        "group": "Physical Profile",
+        "min": 0,
+        "max": 0.1,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "stripeCount",
+        "type": "U.int",
+        "default": 10,
+        "label": "Stripe Count",
+        "group": "Layout",
+        "min": 1,
+        "max": 64,
+        "step": 1
+      },
+      {
+        "id": "angleRad",
+        "type": "U.float",
+        "default": 0.785398,
+        "label": "Stripe Angle (rad)",
+        "group": "Layout",
+        "min": -3.141593,
+        "max": 3.141593,
+        "step": 0.01,
+        "unit": "rad"
+      },
+      {
+        "id": "duty",
+        "type": "U.float",
+        "default": 0.5,
+        "label": "Stripe Fraction",
+        "group": "Layout",
+        "min": 0.05,
+        "max": 0.95,
+        "step": 0.01
+      }
+    ],
+    "dependencies": {},
+    "nodes": [
+      {
+        "id": "uv",
+        "op": "coord.uv@1",
+        "inputs": {}
+      },
+      {
+        "id": "rotated",
+        "op": "coord.transform@1",
+        "inputs": {
+          "uv": {
+            "node": "uv",
+            "port": "out"
+          },
+          "scale": {
+            "value": [
+              1,
+              1
+            ]
+          },
+          "rotationRad": {
+            "param": "angleRad"
+          },
+          "offset": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "pivot": {
+            "value": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      {
+        "id": "mark",
+        "op": "pattern.stripe@2",
+        "inputs": {
+          "uv": {
+            "node": "rotated",
+            "port": "out"
+          },
+          "count": {
+            "param": "stripeCount"
+          },
+          "duty": {
+            "param": "duty"
+          },
+          "axis": {
+            "value": "u"
+          }
+        }
+      },
+      {
+        "id": "coverage",
+        "op": "mask.toScalar@1",
+        "inputs": {
+          "mask": {
+            "node": "mark",
+            "port": "mask"
+          }
+        }
+      },
+      {
+        "id": "markColor",
+        "op": "mask.colorize@1",
+        "inputs": {
+          "mask": {
+            "node": "mark",
+            "port": "mask"
+          },
+          "background": {
+            "param": "baseColor"
+          },
+          "foreground": {
+            "param": "markColor"
+          }
+        }
+      },
+      {
+        "id": "height",
+        "op": "height.fromScalar@1",
+        "inputs": {
+          "source": {
+            "node": "coverage",
+            "port": "out"
+          },
+          "amplitudeMm": {
+            "param": "markHeightMm"
+          },
+          "baseMm": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "height",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "height",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": 0
+          },
+          "maxHeightMm": {
+            "value": 0.1
+          }
+        }
+      },
+      {
+        "id": "rough",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "roughness"
+          }
+        }
+      },
+      {
+        "id": "metal",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "value": 0
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "markColor",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "rough",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      },
+      {
+        "id": "markingMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "mark",
+          "port": "mask"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

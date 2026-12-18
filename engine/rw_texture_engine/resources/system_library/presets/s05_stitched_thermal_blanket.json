@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s05_stitched_thermal_blanket",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "thermal_blanket_stitch",
+    "revisionSha256": "f17175bb169c104783b4c11e9a3dd136a760ae1d29a25fc23a4bbdacd13f14ff"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "metalness": 0,
+    "foilDark": [
+      0.12,
+      0.13,
+      0.14
+    ],
+    "foilLight": [
+      0.3,
+      0.31,
+      0.32
+    ],
+    "roughness": 0.75
+  },
+  "presentation": {
+    "name": "Stitched Thermal Blanket",
+    "category": "Spacecraft Surfaces",
+    "description": "S05 · Folded outer blanket, strip and stitch row. Visual appearance only; not engineering simulation."
+  }
+}

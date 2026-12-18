@@ -1,0 +1,802 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "vent_perforated",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_vent_perforated",
+    "tile": {
+      "defaultSizeMm": [
+        300,
+        200
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "panelHeightMm",
+        "type": "U.float",
+        "default": 1.5,
+        "label": "Panel Relief",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 5,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "panelBevelMm",
+        "type": "U.float",
+        "default": 2,
+        "label": "Panel Edge Width",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 15,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "panelSizeMm",
+        "type": "U.vec2",
+        "default": [
+          280,
+          180
+        ],
+        "label": "Panel Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "headRadiusMm",
+        "type": "U.float",
+        "default": 6,
+        "label": "Head Radius",
+        "group": "Dimensions",
+        "min": 4,
+        "max": 15,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "headSpanMm",
+        "type": "U.vec2",
+        "default": [
+          240,
+          150
+        ],
+        "label": "Fastener Center Span",
+        "group": "Layout",
+        "unit": "mm"
+      },
+      {
+        "id": "headHeightMm",
+        "type": "U.float",
+        "default": 1.4,
+        "label": "Head Relief",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 3,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "zoneSizeMm",
+        "type": "U.vec2",
+        "default": [
+          200,
+          110
+        ],
+        "label": "Working Zone Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "periodMm",
+        "type": "U.vec2",
+        "default": [
+          10,
+          16
+        ],
+        "label": "Repeat Cell XY",
+        "group": "Layout",
+        "unit": "mm"
+      },
+      {
+        "id": "featureSizeMm",
+        "type": "U.vec2",
+        "default": [
+          5,
+          5
+        ],
+        "label": "Periodic Feature Size",
+        "group": "Dimensions",
+        "unit": "mm"
+      },
+      {
+        "id": "detailHeightMm",
+        "type": "U.float",
+        "default": 1.5,
+        "label": "Feature Height / Depth",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 5,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "detailBevelMm",
+        "type": "U.float",
+        "default": 0.6,
+        "label": "Hole Edge Transition",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 10,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "backgroundColor",
+        "type": "U.color3",
+        "default": [
+          0.1,
+          0.11,
+          0.12
+        ],
+        "label": "Background Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "panelColor",
+        "type": "U.color3",
+        "default": [
+          0.48,
+          0.51,
+          0.54
+        ],
+        "label": "Panel Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "roughness",
+        "type": "U.float",
+        "default": 0.42,
+        "label": "Panel Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "metalness",
+        "type": "U.float",
+        "default": 1,
+        "label": "Panel Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "detailColor",
+        "type": "U.color3",
+        "default": [
+          0.06,
+          0.07,
+          0.08
+        ],
+        "label": "Feature Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "detailRoughness",
+        "type": "U.float",
+        "default": 0.55,
+        "label": "Feature Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "detailMetalness",
+        "type": "U.float",
+        "default": 0,
+        "label": "Feature Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "headColor",
+        "type": "U.color3",
+        "default": [
+          0.65,
+          0.67,
+          0.69
+        ],
+        "label": "Fastener Color (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "panelCornerRadiusMm",
+        "type": "U.float",
+        "default": 4,
+        "label": "Corner Radius",
+        "group": "Dimensions",
+        "unit": "mm",
+        "min": 0,
+        "max": 100,
+        "step": 0.1
+      }
+    ],
+    "dependencies": {
+      "panel": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_46b71c896f40a1a5b2d5a82168384e134b62e51b02f17ab1901c0abee1e93172",
+          "acceptedRevision": 1
+        }
+      },
+      "mount": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_3ca1bdfbe875fe597b4346d64e4a365f7fd0abeec06834a396073e387b77e6e3",
+          "acceptedRevision": 1
+        }
+      },
+      "periodic": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_9aaacaa9ffcaea156740c9524344af25c62f9fe20d76c5b3dae80e8eb40f8a57",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "panel",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "panel"
+          },
+          "p.sizeMm": {
+            "param": "panelSizeMm"
+          },
+          "p.cornerRadiusMm": {
+            "param": "panelCornerRadiusMm"
+          }
+        }
+      },
+      {
+        "id": "panelDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "panel",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "panelProfile",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "panelDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "panelHeightMm"
+          },
+          "bevelWidthMm": {
+            "param": "panelBevelMm"
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": false
+          }
+        }
+      },
+      {
+        "id": "mount",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "mount"
+          },
+          "p.headRadiusMm": {
+            "param": "headRadiusMm"
+          },
+          "p.headSpanMm": {
+            "param": "headSpanMm"
+          }
+        }
+      },
+      {
+        "id": "headClipped",
+        "op": "shape2.intersection@1",
+        "inputs": {
+          "a": {
+            "node": "mount",
+            "port": "heads"
+          },
+          "b": {
+            "node": "panel",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "headDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "headClipped",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "headProfile",
+        "op": "profile.raised@1",
+        "inputs": {
+          "sdf": {
+            "node": "headDistance",
+            "port": "sdf"
+          },
+          "heightMm": {
+            "param": "headHeightMm"
+          },
+          "bevelWidthMm": {
+            "value": 0.55
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "zone",
+        "op": "shape2.roundedRect@1",
+        "inputs": {
+          "centerMm": {
+            "value": [
+              0,
+              0
+            ]
+          },
+          "sizeMm": {
+            "param": "zoneSizeMm"
+          },
+          "cornerRadiusMm": {
+            "value": 3
+          }
+        }
+      },
+      {
+        "id": "boundedZone",
+        "op": "shape2.intersection@1",
+        "inputs": {
+          "a": {
+            "node": "zone",
+            "port": "shape"
+          },
+          "b": {
+            "node": "panel",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "zoneDistance",
+        "op": "shape2.distance@1",
+        "inputs": {
+          "shape": {
+            "node": "boundedZone",
+            "port": "shape"
+          }
+        }
+      },
+      {
+        "id": "zoneMask",
+        "op": "sdf.mask@1",
+        "inputs": {
+          "sdf": {
+            "node": "zoneDistance",
+            "port": "sdf"
+          },
+          "featherMm": {
+            "value": 0
+          }
+        }
+      },
+      {
+        "id": "periodic",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "periodic"
+          },
+          "p.periodicShape": {
+            "value": "circleStaggered"
+          },
+          "p.periodMm": {
+            "param": "periodMm"
+          },
+          "p.featureSizeMm": {
+            "param": "featureSizeMm"
+          }
+        }
+      },
+      {
+        "id": "periodicProfile",
+        "op": "profile.recess@1",
+        "inputs": {
+          "sdf": {
+            "node": "periodic",
+            "port": "distance"
+          },
+          "heightMm": {
+            "param": "detailHeightMm"
+          },
+          "bevelWidthMm": {
+            "param": "detailBevelMm"
+          },
+          "profileMode": {
+            "value": "smooth"
+          },
+          "allowApproximate": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "zoneFeature",
+        "op": "mask.intersection@1",
+        "inputs": {
+          "a": {
+            "node": "periodicProfile",
+            "port": "feature"
+          },
+          "b": {
+            "node": "zoneMask",
+            "port": "mask"
+          }
+        }
+      },
+      {
+        "id": "fullRelief",
+        "op": "height.add@1",
+        "inputs": {
+          "a": {
+            "node": "panelProfile",
+            "port": "height"
+          },
+          "b": {
+            "node": "periodicProfile",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "clippedRelief",
+        "op": "height.blend@1",
+        "inputs": {
+          "a": {
+            "node": "panelProfile",
+            "port": "height"
+          },
+          "b": {
+            "node": "fullRelief",
+            "port": "height"
+          },
+          "mask": {
+            "node": "zoneMask",
+            "port": "mask"
+          },
+          "opacity": {
+            "value": 1
+          }
+        }
+      },
+      {
+        "id": "assembledHeight",
+        "op": "height.add@1",
+        "inputs": {
+          "a": {
+            "node": "clippedRelief",
+            "port": "height"
+          },
+          "b": {
+            "node": "headProfile",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "panelColor",
+        "op": "mask.colorize@1",
+        "inputs": {
+          "mask": {
+            "node": "panelProfile",
+            "port": "feature"
+          },
+          "background": {
+            "param": "backgroundColor"
+          },
+          "foreground": {
+            "param": "panelColor"
+          }
+        }
+      },
+      {
+        "id": "detailCoverage",
+        "op": "mask.toScalar@1",
+        "inputs": {
+          "mask": {
+            "node": "zoneFeature",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "detailColor",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "detailColor"
+          }
+        }
+      },
+      {
+        "id": "colorDetail",
+        "op": "color.mix@1",
+        "inputs": {
+          "a": {
+            "node": "panelColor",
+            "port": "out"
+          },
+          "b": {
+            "node": "detailColor",
+            "port": "out"
+          },
+          "t": {
+            "node": "detailCoverage",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "roughness",
+        "op": "math.remap@1",
+        "inputs": {
+          "x": {
+            "node": "detailCoverage",
+            "port": "out"
+          },
+          "inMin": {
+            "value": 0
+          },
+          "inMax": {
+            "value": 1
+          },
+          "outMin": {
+            "param": "roughness"
+          },
+          "outMax": {
+            "param": "detailRoughness"
+          },
+          "clamp": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "metalness",
+        "op": "math.remap@1",
+        "inputs": {
+          "x": {
+            "node": "detailCoverage",
+            "port": "out"
+          },
+          "inMin": {
+            "value": 0
+          },
+          "inMax": {
+            "value": 1
+          },
+          "outMin": {
+            "param": "metalness"
+          },
+          "outMax": {
+            "param": "detailMetalness"
+          },
+          "clamp": {
+            "value": true
+          }
+        }
+      },
+      {
+        "id": "headCoverage",
+        "op": "mask.toScalar@1",
+        "inputs": {
+          "mask": {
+            "node": "headProfile",
+            "port": "feature"
+          }
+        }
+      },
+      {
+        "id": "headColor",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "headColor"
+          }
+        }
+      },
+      {
+        "id": "colorHeads",
+        "op": "color.mix@1",
+        "inputs": {
+          "a": {
+            "node": "colorDetail",
+            "port": "out"
+          },
+          "b": {
+            "node": "headColor",
+            "port": "out"
+          },
+          "t": {
+            "node": "headCoverage",
+            "port": "out"
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "assembledHeight",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "assembledHeight",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": -12
+          },
+          "maxHeightMm": {
+            "value": 15
+          }
+        }
+      },
+      {
+        "id": "metalWithHeads",
+        "op": "math.max@1",
+        "inputs": {
+          "a": {
+            "node": "metalness",
+            "port": "out"
+          },
+          "b": {
+            "node": "headCoverage",
+            "port": "out"
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "colorHeads",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "roughness",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metalWithHeads",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      },
+      {
+        "id": "panelMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "panelProfile",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "edgeMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "panelProfile",
+          "port": "edge"
+        }
+      },
+      {
+        "id": "featureMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "zoneFeature",
+          "port": "out"
+        }
+      },
+      {
+        "id": "fastenerMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "headProfile",
+          "port": "feature"
+        }
+      },
+      {
+        "id": "openingMask",
+        "semantic": "mask",
+        "encoding": "data8.r",
+        "source": {
+          "node": "zoneFeature",
+          "port": "out"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

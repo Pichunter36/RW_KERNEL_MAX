@@ -1,0 +1,25 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "v03_stamped_louvers",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "vent_louvers",
+    "revisionSha256": "eb5854d37f0998f328f54dac897efe9e6660e9e237cbc48e1d64ba67d7ee55fa"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "slotWidthMm": 8,
+    "slotPitchMm": 11,
+    "detailHeightMm": 2.2,
+    "detailBevelMm": 3,
+    "slotCount": 9
+  },
+  "presentation": {
+    "name": "Stamped Louvers",
+    "category": "Ventilation & Cooling",
+    "description": "V03 · Rounded raised slats and projected gaps. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

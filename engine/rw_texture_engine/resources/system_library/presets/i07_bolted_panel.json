@@ -1,0 +1,27 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i07_bolted_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_raised",
+    "revisionSha256": "3e18640bca7e632daf5bdd48b9f8a3b5be561393bde6ee98d49e1979b045c38d"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "headRadiusMm": 9,
+    "headHeightMm": 2.8,
+    "panelHeightMm": 2,
+    "headSpanMm": [
+      236,
+      146
+    ]
+  },
+  "presentation": {
+    "name": "Bolted Panel",
+    "category": "Industrial Panels",
+    "description": "I07 · Heavy hex head bolted panel. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

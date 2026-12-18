@@ -1,0 +1,47 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "u02_identification_plate",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_inspection",
+    "revisionSha256": "e76eba4f1a2a38d1ab62aca46464f413dd2ec3e8732895b35df53a431a4b55e7"
+  },
+  "tileSizeMm": [
+    180,
+    100
+  ],
+  "defaults": {
+    "panelSizeMm": [
+      160,
+      80
+    ],
+    "headSpanMm": [
+      136,
+      56
+    ],
+    "zoneSizeMm": [
+      118,
+      48
+    ],
+    "insertSizeMm": [
+      110,
+      40
+    ],
+    "headRadiusMm": 4,
+    "panelCornerRadiusMm": 3,
+    "panelHeightMm": 0.5,
+    "detailHeightMm": 0.1,
+    "headHeightMm": 0.4,
+    "detailColor": [
+      0.7,
+      0.73,
+      0.75
+    ],
+    "detailMetalness": 1
+  },
+  "presentation": {
+    "name": "Identification Plate",
+    "category": "Utility & Markings",
+    "description": "U02 · Blank inset plate with mounting points; text authored separately. Visual appearance only; not engineering simulation."
+  }
+}

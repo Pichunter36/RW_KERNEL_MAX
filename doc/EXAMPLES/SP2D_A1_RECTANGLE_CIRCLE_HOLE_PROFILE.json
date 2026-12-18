@@ -1,0 +1,35 @@
+{
+  "contract": "RW_KERNEL_PROFILE2D_2.0",
+  "profileUid": "profile_semantic_wall",
+  "units": "mm",
+  "coordinateFrame": "LOCAL_UV",
+  "elements": [
+    {
+      "elementUid": "element_wall_outer",
+      "operation": "ADD",
+      "loopUid": "wall_outer",
+      "points": [],
+      "shape": {
+        "shapeUid": "shape_wall_rect",
+        "kind": "rectangle",
+        "centerU": 0,
+        "centerV": 0,
+        "width": 120,
+        "height": 80
+      }
+    },
+    {
+      "elementUid": "element_hole_circle_1",
+      "operation": "SUBTRACT",
+      "loopUid": "hole_circle_1",
+      "points": [],
+      "shape": {
+        "shapeUid": "shape_hole_circle",
+        "kind": "circle",
+        "centerU": 0,
+        "centerV": 0,
+        "radius": 15
+      }
+    }
+  ]
+}

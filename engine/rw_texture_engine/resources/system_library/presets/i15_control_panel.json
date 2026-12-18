@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i15_control_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_control",
+    "revisionSha256": "23606e4f640c5fa62ecf22386e57108a3996543984dd4ed601b7b8b99cd8b5e3"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "panelColor": [
+      0.15,
+      0.17,
+      0.19
+    ],
+    "metalness": 0,
+    "detailColor": [
+      0.025,
+      0.035,
+      0.04
+    ]
+  },
+  "presentation": {
+    "name": "Control Panel",
+    "category": "Industrial Panels",
+    "description": "I15 · Recessed display and raised button row. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

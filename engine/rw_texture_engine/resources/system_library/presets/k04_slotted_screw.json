@@ -1,0 +1,24 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "k04_slotted_screw",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "fastener_slot",
+    "revisionSha256": "896560fc6b5faf5b2395f97e6d5b29633f82935d1760240b105f4ce740d6603b"
+  },
+  "tileSizeMm": [
+    20,
+    20
+  ],
+  "defaults": {
+    "radiusMm": 5,
+    "heightMm": 1.4,
+    "driveRadiusMm": 3,
+    "driveDepthMm": 0.6
+  },
+  "presentation": {
+    "name": "Slotted Screw",
+    "category": "Fasteners",
+    "description": "K04 · Circular head with oblong slot recess. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

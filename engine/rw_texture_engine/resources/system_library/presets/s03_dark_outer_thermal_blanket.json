@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "s03_dark_outer_thermal_blanket",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "thermal_blanket",
+    "revisionSha256": "10bd72c3207dca19827dc4cf098596200f78ab961105ffd13298ccee66e9ed27"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "foilDark": [
+      0.025,
+      0.028,
+      0.03
+    ],
+    "foilLight": [
+      0.08,
+      0.085,
+      0.09
+    ],
+    "metalness": 0,
+    "roughness": 0.65
+  },
+  "presentation": {
+    "name": "Dark Outer Thermal Blanket",
+    "category": "Spacecraft Surfaces",
+    "description": "S03 · Dark dielectric outer film. Visual appearance only; not engineering simulation."
+  }
+}

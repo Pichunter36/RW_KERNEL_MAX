@@ -1,0 +1,249 @@
+{
+  "schema": "rw.texture.systemFamily/1",
+  "familyId": "thermal_blanket",
+  "version": "1.0.0",
+  "recipe": {
+    "schema": "rw.texture.recipe/0.2",
+    "domain": "texture2d",
+    "id": "psl_thermal_blanket",
+    "tile": {
+      "defaultSizeMm": [
+        300,
+        200
+      ],
+      "boundary": "clamp"
+    },
+    "parameters": [
+      {
+        "id": "foldCells",
+        "type": "U.ivec2",
+        "default": [
+          5,
+          12
+        ],
+        "label": "Fold Cells XY",
+        "group": "Layout"
+      },
+      {
+        "id": "foldAmplitudeMm",
+        "type": "U.float",
+        "default": 1.2,
+        "label": "Fold Relief",
+        "group": "Physical Profile",
+        "min": 0.01,
+        "max": 4,
+        "step": 0.1,
+        "unit": "mm"
+      },
+      {
+        "id": "foldSeed",
+        "type": "U.int",
+        "default": 23,
+        "label": "Fold Seed Offset",
+        "group": "Layout",
+        "min": 0,
+        "max": 65535
+      },
+      {
+        "id": "foilDark",
+        "type": "U.color3",
+        "default": [
+          0.48,
+          0.28,
+          0.065
+        ],
+        "label": "Foil Low (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "foilLight",
+        "type": "U.color3",
+        "default": [
+          0.84,
+          0.58,
+          0.18
+        ],
+        "label": "Foil High (linear)",
+        "group": "Finish"
+      },
+      {
+        "id": "roughness",
+        "type": "U.float",
+        "default": 0.36,
+        "label": "Foil Roughness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      {
+        "id": "metalness",
+        "type": "U.float",
+        "default": 1,
+        "label": "Effective Metalness",
+        "group": "Finish",
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    ],
+    "dependencies": {
+      "fold": {
+        "kind": "RECIPE",
+        "ref": {
+          "scope": "SELF",
+          "resourceUid": "system_recipe_revision_95dbb48facaf669bc92c6d8f55d516814cf9c5f4428d895edf6031dde38a6cd0",
+          "acceptedRevision": 1
+        }
+      }
+    },
+    "nodes": [
+      {
+        "id": "fold",
+        "op": "recipe.call@1",
+        "inputs": {
+          "recipe": {
+            "dependency": "fold"
+          },
+          "p.foldCells": {
+            "param": "foldCells"
+          },
+          "p.foldAmplitudeMm": {
+            "param": "foldAmplitudeMm"
+          },
+          "p.foldSeed": {
+            "param": "foldSeed"
+          }
+        }
+      },
+      {
+        "id": "dark",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "foilDark"
+          }
+        }
+      },
+      {
+        "id": "light",
+        "op": "field.constant.color3@1",
+        "inputs": {
+          "value": {
+            "param": "foilLight"
+          }
+        }
+      },
+      {
+        "id": "foil",
+        "op": "color.mix@1",
+        "inputs": {
+          "a": {
+            "node": "dark",
+            "port": "out"
+          },
+          "b": {
+            "node": "light",
+            "port": "out"
+          },
+          "t": {
+            "node": "fold",
+            "port": "folds"
+          }
+        }
+      },
+      {
+        "id": "rough",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "roughness"
+          }
+        }
+      },
+      {
+        "id": "metal",
+        "op": "field.constant.float@1",
+        "inputs": {
+          "value": {
+            "param": "metalness"
+          }
+        }
+      },
+      {
+        "id": "normal",
+        "op": "height.normal@1",
+        "inputs": {
+          "height": {
+            "node": "fold",
+            "port": "height"
+          }
+        }
+      },
+      {
+        "id": "encoded",
+        "op": "height.encode@1",
+        "inputs": {
+          "height": {
+            "node": "fold",
+            "port": "height"
+          },
+          "minHeightMm": {
+            "value": 0
+          },
+          "maxHeightMm": {
+            "value": 8
+          }
+        }
+      }
+    ],
+    "outputs": [
+      {
+        "id": "baseColor",
+        "semantic": "baseColor",
+        "encoding": "srgb8.rgb",
+        "source": {
+          "node": "foil",
+          "port": "out"
+        }
+      },
+      {
+        "id": "normal",
+        "semantic": "normalTS",
+        "encoding": "normal8.rgb",
+        "source": {
+          "node": "normal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "roughness",
+        "semantic": "roughness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "rough",
+          "port": "out"
+        }
+      },
+      {
+        "id": "metalness",
+        "semantic": "metalness",
+        "encoding": "data8.r",
+        "source": {
+          "node": "metal",
+          "port": "out"
+        }
+      },
+      {
+        "id": "height",
+        "semantic": "height",
+        "encoding": "data16.r",
+        "source": {
+          "node": "encoded",
+          "port": "out"
+        }
+      }
+    ],
+    "compositeExports": []
+  }
+}

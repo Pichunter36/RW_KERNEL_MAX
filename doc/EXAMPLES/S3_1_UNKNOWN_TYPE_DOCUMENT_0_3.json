@@ -1,0 +1,65 @@
+{
+  "schema": "rw.kernel.max.document/0.3",
+  "nextId": 1,
+  "revision": 1,
+  "objects": [
+    {
+      "id": "obj_0001",
+      "name": "Future Fog Volume",
+      "typeId": "future.vdb.volume",
+      "providerId": "extension.vdb",
+      "schemaVersion": 7,
+      "payload": {
+        "density": 0.4,
+        "grid": {
+          "dimensions": [
+            128,
+            64,
+            128
+          ],
+          "storage": "external/fog.vdb"
+        },
+        "customExtension": {
+          "unrecognized": [
+            1,
+            true,
+            "preserve me"
+          ]
+        }
+      },
+      "metadata": {
+        "author": "RW_KERNEL_MAX S3.1 fixture"
+      },
+      "parent": null,
+      "visible": true,
+      "position": [
+        15,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "displayColor": [
+        0.4,
+        0.6,
+        0.7
+      ],
+      "futureField": {
+        "format": "unknown-root-extension"
+      }
+    }
+  ]
+}

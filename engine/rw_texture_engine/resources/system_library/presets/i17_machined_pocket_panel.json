@@ -1,0 +1,28 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "i17_machined_pocket_panel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "panel_pocket",
+    "revisionSha256": "55aedae37ea88cc92f5660c37409e49ed88674f3ee0d4294f44ffc7b6daef59a"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "detailHeightMm": 3,
+    "detailBevelMm": 3,
+    "detailColor": [
+      0.39,
+      0.41,
+      0.43
+    ],
+    "detailMetalness": 1
+  },
+  "presentation": {
+    "name": "Machined Pocket Panel",
+    "category": "Industrial Panels",
+    "description": "I17 · Large inset machined pocket. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

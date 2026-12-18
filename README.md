@@ -1,0 +1,7 @@
+# RW_KERNEL_MAX · BLOCK II · DEV_103
+
+**Source build:** `0.7.0-dev.17/R8-RC358-S236_103` · DEV_103 · S236 · F1 authoring preparation scope. DEV_89 targeted engineering/GPU checkpoint PASS; DEV_90 ordinary installation confirmed by owner report. D1–D27, SDK, public ABI, authored formats, Cargo.lock and 110 formal cases unchanged (5 confirmed / 105 NOT_RUN).
+
+Current F1 source: typed Generator Uniform-to-Field broadcast on the established 82 local-value sockets, native authoring/wire catalog and additional pattern/noise numerical review; selective typed Bundle composition and physical property carriers, shared prepared artifact bank and mapping preflight, exact Generator revision and local Material/Module object closure validation including reused DAG subtrees, transaction-scoped verified revision reuse with existing budgets, atomic module context merge. Historical MAT139–S202 source/portable regression restored to the actual existing GAS/ordinary runtime; no GPU changes. F1 remains open: residual PCS capabilities, full dimensional carriers, native and live authoring/revision qualification. See [HANDOFF](doc/current/HANDOFF.md), [QUALIFICATION](doc/current/QUALIFICATION.md), [BUILD](doc/current/BUILD.md) and [MASTER PLAN](doc/architecture/MASTER_PLAN.md).
+
+Clean source only. No old logs or reports shipped. Internal gates retained; full owner Checkpoint at next major functional boundary or actual Windows/GPU blocker.

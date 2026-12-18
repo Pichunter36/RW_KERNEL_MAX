@@ -1,0 +1,320 @@
+{
+  "schema": "rw.texture.recipe/0.2",
+  "domain": "texture2d",
+  "id": "layered_round_panel",
+  "tile": {
+    "defaultSizeMm": [
+      100,
+      60
+    ],
+    "boundary": "clamp"
+  },
+  "parameters": [
+    {
+      "id": "depth",
+      "type": "U.float",
+      "default": 2,
+      "label": "Panel Height",
+      "min": 1,
+      "max": 4,
+      "unit": "mm",
+      "group": "Profile"
+    },
+    {
+      "id": "bevel",
+      "type": "U.float",
+      "default": 3,
+      "label": "Round Ramp Width",
+      "min": 0.5,
+      "max": 8,
+      "unit": "mm",
+      "group": "Profile"
+    },
+    {
+      "id": "slotDepth",
+      "type": "U.float",
+      "default": 1,
+      "label": "Slot Depth",
+      "min": 0.1,
+      "max": 2,
+      "unit": "mm",
+      "group": "Profile"
+    }
+  ],
+  "dependencies": {},
+  "nodes": [
+    {
+      "id": "shape",
+      "op": "shape2.roundedRect@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "sizeMm": {
+          "value": [
+            74,
+            44
+          ]
+        },
+        "cornerRadiusMm": {
+          "value": 7
+        }
+      }
+    },
+    {
+      "id": "distance",
+      "op": "shape2.distance@1",
+      "inputs": {
+        "shape": {
+          "node": "shape",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "op": "profile.raised@1",
+      "inputs": {
+        "sdf": {
+          "node": "distance",
+          "port": "sdf"
+        },
+        "heightMm": {
+          "param": "depth"
+        },
+        "bevelWidthMm": {
+          "param": "bevel"
+        },
+        "profileMode": {
+          "value": "round"
+        },
+        "allowApproximate": {
+          "value": false
+        }
+      }
+    },
+    {
+      "id": "normal",
+      "op": "height.normal@1",
+      "inputs": {
+        "height": {
+          "node": "combined",
+          "port": "height"
+        }
+      }
+    },
+    {
+      "id": "encode",
+      "op": "height.encode@1",
+      "inputs": {
+        "height": {
+          "node": "combined",
+          "port": "height"
+        },
+        "minHeightMm": {
+          "value": -2
+        },
+        "maxHeightMm": {
+          "value": 4
+        }
+      }
+    },
+    {
+      "id": "color",
+      "op": "mask.colorize@1",
+      "inputs": {
+        "mask": {
+          "node": "profile",
+          "port": "feature"
+        },
+        "background": {
+          "value": [
+            0.08,
+            0.08,
+            0.08
+          ]
+        },
+        "foreground": {
+          "value": [
+            0.45,
+            0.45,
+            0.45
+          ]
+        }
+      }
+    },
+    {
+      "id": "slot",
+      "op": "shape2.slot@1",
+      "inputs": {
+        "centerMm": {
+          "value": [
+            0,
+            0
+          ]
+        },
+        "lengthMm": {
+          "value": 36
+        },
+        "widthMm": {
+          "value": 10
+        },
+        "rotationDeg": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "id": "slotDistance",
+      "op": "shape2.distance@1",
+      "inputs": {
+        "shape": {
+          "node": "slot",
+          "port": "shape"
+        }
+      }
+    },
+    {
+      "id": "recess",
+      "op": "profile.recess@1",
+      "inputs": {
+        "sdf": {
+          "node": "slotDistance",
+          "port": "sdf"
+        },
+        "heightMm": {
+          "param": "slotDepth"
+        },
+        "bevelWidthMm": {
+          "value": 2
+        },
+        "profileMode": {
+          "value": "smooth"
+        },
+        "allowApproximate": {
+          "value": false
+        }
+      }
+    },
+    {
+      "id": "combined",
+      "op": "height.add@1",
+      "inputs": {
+        "a": {
+          "node": "profile",
+          "port": "height"
+        },
+        "b": {
+          "node": "recess",
+          "port": "height"
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "baseColor",
+      "semantic": "baseColor",
+      "encoding": "srgb8.rgb",
+      "source": {
+        "node": "color",
+        "port": "out"
+      }
+    },
+    {
+      "id": "normalTS",
+      "semantic": "normalTS",
+      "encoding": "normal8.rgb",
+      "source": {
+        "node": "normal",
+        "port": "out"
+      }
+    },
+    {
+      "id": "height",
+      "semantic": "height",
+      "encoding": "data16.r",
+      "source": {
+        "node": "encode",
+        "port": "out"
+      }
+    },
+    {
+      "id": "mask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "profile",
+        "port": "feature"
+      }
+    },
+    {
+      "id": "edge",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "profile",
+        "port": "edge"
+      }
+    },
+    {
+      "id": "slotMask",
+      "semantic": "mask",
+      "encoding": "data8.r",
+      "source": {
+        "node": "recess",
+        "port": "feature"
+      }
+    }
+  ],
+  "presentation": {
+    "name": "Layered \u00b7 Round Panel + Recess",
+    "description": "Round elliptical ramp on raised panel, additive recessed slot; normal from combined physical height. Height encoding [-2,4] mm.",
+    "category": "Hard-Surface Components",
+    "nodePositions": {
+      "shape": [
+        0,
+        0
+      ],
+      "distance": [
+        220,
+        0
+      ],
+      "profile": [
+        440,
+        0
+      ],
+      "normal": [
+        0,
+        180
+      ],
+      "encode": [
+        220,
+        180
+      ],
+      "color": [
+        440,
+        180
+      ],
+      "slot": [
+        0,
+        360
+      ],
+      "slotDistance": [
+        220,
+        360
+      ],
+      "recess": [
+        440,
+        360
+      ],
+      "combined": [
+        0,
+        540
+      ]
+    }
+  }
+}

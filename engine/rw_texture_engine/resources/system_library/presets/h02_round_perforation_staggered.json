@@ -1,0 +1,32 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "h02_round_perforation_staggered",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "sheet_perforation",
+    "revisionSha256": "4fa8cf3578dadf0432172d2494679de041445690270f4e7ec9c13bb35bf36e33"
+  },
+  "tileSizeMm": [
+    40,
+    64
+  ],
+  "defaults": {
+    "periodMm": [
+      10,
+      16
+    ],
+    "featureSizeMm": [
+      5,
+      5
+    ],
+    "heightMm": 1,
+    "roughness": 0.42,
+    "periodicShape": "circleStaggered",
+    "bevelMm": 0.5
+  },
+  "presentation": {
+    "name": "Round Perforation — Staggered",
+    "category": "Perforated Metal & Mesh",
+    "description": "H02 · Rectangular full repeat with two half-offset rows; not necessarily 60-degree lattice. Visual surface approximation; dimensions in mm."
+  }
+}

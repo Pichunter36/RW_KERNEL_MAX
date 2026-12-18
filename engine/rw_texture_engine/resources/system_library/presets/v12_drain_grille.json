@@ -1,0 +1,29 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "v12_drain_grille",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "vent_drain",
+    "revisionSha256": "a60db108e4aa57c357b8570af70e37d133e1c794f4d8534fc55fd743db4ac95f"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {
+    "periodMm": [
+      20,
+      14
+    ],
+    "featureSizeMm": [
+      4,
+      3
+    ],
+    "detailHeightMm": 2
+  },
+  "presentation": {
+    "name": "Drain Grille",
+    "category": "Ventilation & Cooling",
+    "description": "V12 · Bounded welded-grid projection. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

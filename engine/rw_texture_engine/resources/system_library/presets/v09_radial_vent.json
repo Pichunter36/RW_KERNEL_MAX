@@ -1,0 +1,19 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "v09_radial_vent",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "vent_radial",
+    "revisionSha256": "34891c6cdd6fdebc203f51741b9f382835ed89fdbb692246a3d93374b9113cea"
+  },
+  "tileSizeMm": [
+    300,
+    200
+  ],
+  "defaults": {},
+  "presentation": {
+    "name": "Radial Vent",
+    "category": "Ventilation & Cooling",
+    "description": "V09 · Twelve radial capsule openings. Projected 2.5D appearance; not manufacturing geometry."
+  }
+}

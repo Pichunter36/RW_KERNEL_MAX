@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "m17_hot_rolled_steel",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "metal_granular",
+    "revisionSha256": "04c30136c68148035d59748210f13e9e81d229f3b55f0e96716c3b26785abc0c"
+  },
+  "tileSizeMm": [
+    16,
+    16
+  ],
+  "defaults": {
+    "microMode": "hotRolled",
+    "periodMm": [
+      2,
+      2
+    ],
+    "axis": "u",
+    "reliefMm": 0.03,
+    "colorLow": [
+      0.13,
+      0.15,
+      0.17
+    ],
+    "colorHigh": [
+      0.36,
+      0.38,
+      0.4
+    ],
+    "roughLow": 0.53,
+    "roughHigh": 0.76,
+    "metalness": 0.65
+  },
+  "presentation": {
+    "name": "Hot Rolled Steel",
+    "category": "Metals & Machining",
+    "description": "M17 · Dark mill-scale appearance; fractional metalness is single-layer approximation. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}

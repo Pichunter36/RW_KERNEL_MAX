@@ -1,0 +1,22 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "j02_lap_joint",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "joint_lap",
+    "revisionSha256": "aed52e0df77873d7057f3d689d34867099d954cc39da2a37160bcba568754d2d"
+  },
+  "tileSizeMm": [
+    100,
+    40
+  ],
+  "defaults": {
+    "heightMm": 1.2,
+    "bevelMm": 0.6
+  },
+  "presentation": {
+    "name": "Lap Joint",
+    "category": "Joints, Seams & Seals",
+    "description": "J02 · One exposed step over a substrate; not actual overlapping sheet geometry. Metric visual surface; not a certified hardware or manufacturing model."
+  }
+}

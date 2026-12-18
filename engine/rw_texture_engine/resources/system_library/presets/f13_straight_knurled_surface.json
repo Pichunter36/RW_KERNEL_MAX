@@ -1,0 +1,31 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "f13_straight_knurled_surface",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "formed_continuous",
+    "revisionSha256": "d9bf8a3abe12fe89986a2c252a1018ddc0846e1fb63434839b79b629f18c2fb4"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "periodMm": [
+      2,
+      2
+    ],
+    "featureSizeMm": [
+      1.7,
+      1.7
+    ],
+    "heightMm": 0.4,
+    "roughness": 0.42,
+    "periodicRelief": "straightKnurl"
+  },
+  "presentation": {
+    "name": "Straight Knurled Surface",
+    "category": "Formed & Embossed Sheets",
+    "description": "F13 · Straight triangular raised ridges. Visual surface approximation; dimensions in mm."
+  }
+}

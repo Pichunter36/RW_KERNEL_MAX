@@ -1,0 +1,40 @@
+{
+  "schema": "rw.texture.systemPreset/1",
+  "presetId": "p11_technical_elastomer",
+  "version": "1.0.0",
+  "familyRef": {
+    "familyId": "polymer_finish",
+    "revisionSha256": "2ba0af9eb5b66215bcb12fa663f60a010fb7dfc7fef4f07a12e722a648ab42e3"
+  },
+  "tileSizeMm": [
+    8,
+    8
+  ],
+  "defaults": {
+    "microMode": "elastomer",
+    "periodMm": [
+      0.5,
+      0.5
+    ],
+    "axis": "u",
+    "reliefMm": 0.018,
+    "colorLow": [
+      0.045,
+      0.05,
+      0.055
+    ],
+    "colorHigh": [
+      0.065,
+      0.07,
+      0.075
+    ],
+    "roughLow": 0.63,
+    "roughHigh": 0.78,
+    "metalness": 0
+  },
+  "presentation": {
+    "name": "Technical Elastomer",
+    "category": "Composites & Polymers",
+    "description": "P11 · Fine soft molded relief. Metric repeat cell; clean appearance preset, not a measured material specification."
+  }
+}
